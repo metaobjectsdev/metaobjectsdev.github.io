@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Releases and roadmap | MetaObjects</title>
+  <meta name="description" content="What each MetaObjects release has delivered from 1.0 through 1.3, what is in progress for 1.4.0, and what is planned next for 1.4.x and 1.5.">
+
+  <link rel="icon" href="/images/mo-logo-only.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta property="og:title" content="Releases and roadmap | MetaObjects">
+  <meta property="og:description" content="What MetaObjects has delivered in 1.0 through 1.3, what is in progress for 1.4.0, and what is planned next for 1.4.x and 1.5.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://metaobjects.dev/roadmap.html">
+  <meta property="og:image" content="https://metaobjects.dev/images/mo-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://metaobjects.dev/roadmap.html">
+
+  <style>
+    /* Page-scoped styles — do not touch the shared landing styles. */
+    .page { max-width: var(--reading-width); margin: 0 auto; padding: 3.5rem 1.5rem 4rem; }
+    .page-eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--medium-gray); margin: 0 0 0.75rem; }
+    .page h1 { font-size: 2.4rem; line-height: 1.15; color: var(--primary-blue);
+      margin: 0 0 1rem; letter-spacing: -0.02em; }
+    .page-lede { font-size: 1.12rem; line-height: 1.65; color: var(--dark-gray); margin: 0 0 1.75rem; }
+    .page h2 { font-size: 1.5rem; line-height: 1.25; color: var(--primary-blue);
+      margin: 3rem 0 1rem; letter-spacing: -0.01em; }
+    .page h3 { font-size: 1.1rem; color: var(--primary-blue); margin: 0; }
+    .page p { margin: 0 0 1.2rem; }
+    .page ul { margin: 0 0 1.25rem; padding-left: 1.35rem; }
+    .page li { margin: 0 0 0.55rem; }
+    .page strong { color: var(--primary-blue); }
+    .page hr { border: none; border-top: 1px solid var(--rule); margin: 2.75rem 0; }
+
+    .source-note { background: var(--light-gray); border: 1px solid var(--rule);
+      border-left: 3px solid var(--accent-gold); border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem; margin: 0 0 2.25rem; font-size: 0.94rem; line-height: 1.6;
+      color: var(--dark-gray); }
+    .source-note p { margin: 0; }
+
+    .jump-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0 0 2rem;
+      font-family: var(--font-mono); font-size: 0.85rem; }
+
+    .release-card { border: 1px solid var(--rule); border-radius: 10px;
+      padding: 1.4rem 1.5rem; margin: 0 0 1.35rem; background: var(--white); }
+    .release-card--active { border-left: 3px solid var(--accent-gold);
+      background: var(--light-gray); }
+    .release-head { display: flex; flex-wrap: wrap; align-items: baseline;
+      justify-content: space-between; gap: 0.5rem 1rem; margin: 0 0 0.9rem;
+      padding-bottom: 0.7rem; border-bottom: 1px solid var(--rule); }
+    .release-title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+    .release-meta { font-family: var(--font-mono); font-size: 0.8rem; color: var(--medium-gray); }
+    .release-card ul { margin: 0 0 0.9rem; }
+    .release-card ul:last-child { margin-bottom: 0; }
+    .release-links { font-size: 0.88rem; color: var(--medium-gray); margin: 0; }
+    .release-links a { font-weight: 600; }
+
+    .roadmap-group { margin: 0 0 1.75rem; }
+    .roadmap-group-head { display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.5rem 1rem; margin: 0 0 0.75rem; }
+    .roadmap-group-head h3 { font-size: 1.08rem; }
+    .roadmap-list { list-style: none; padding: 0; margin: 0 0 0.9rem;
+      border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+    .roadmap-list li { margin: 0; padding: 0.8rem 1.15rem; border-bottom: 1px solid var(--rule);
+      font-size: 0.95rem; line-height: 1.55; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 0.35rem 1rem; align-items: baseline; }
+    .roadmap-list li:last-child { border-bottom: none; }
+    .roadmap-item-text { flex: 1 1 280px; }
+    .roadmap-issue { font-family: var(--font-mono); font-size: 0.82rem; white-space: nowrap; }
+
+    .page-cta { background: var(--light-gray); border: 1px solid var(--rule);
+      border-radius: 10px; padding: 1.5rem 1.75rem; margin: 2.5rem 0 0; }
+    .page-cta p { margin: 0 0 0.75rem; font-size: 0.96rem; }
+    .page-cta p:last-child { margin: 0; }
+
+    @media (max-width: 600px) {
+      .page h1 { font-size: 1.85rem; }
+      .release-card { padding: 1.15rem 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand">
+      <img src="/images/mo-logo-only.png" alt="" class="brand-mark">
+      <span class="brand-name">MetaObjects</span>
+    </a>
+    <nav>
+      <a href="/getting-started.html" class="nav-link">Get started</a>
+      <a href="/requirements.html" class="nav-link">Requirements</a>
+      <a href="/story.html" class="nav-link">Story</a>
+      <a href="/videos.html" class="nav-link">Videos</a>
+      <a href="/roadmap.html" class="nav-link" aria-current="page">Roadmap</a>
+      <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link">GitHub</a>
+      <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link nav-cta">Spec</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="page">
+      <p class="page-eyebrow">Releases &amp; roadmap · MetaObjects 1.x</p>
+      <h1>Releases and roadmap</h1>
+      <p class="page-lede">
+        A plain-English summary of what each MetaObjects 1.x minor release has delivered, what is
+        currently in progress for 1.4.0, and the key work queued for 1.4.x and 1.5.
+      </p>
+
+      <div class="source-note">
+        <p>
+          <strong>Live status lives on GitHub.</strong> This page is a summary. Feature status,
+          priority, and target milestones are tracked in
+          <a href="https://github.com/metaobjectsdev/metaobjects/milestones">GitHub milestones</a>
+          and
+          <a href="https://github.com/metaobjectsdev/metaobjects/issues?q=is%3Aissue+label%3AFR"><code>FR</code> issues</a>;
+          release direction and design-spec links live in
+          <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/spec/roadmap.md"><code>spec/roadmap.md</code></a>.
+        </p>
+      </div>
+
+      <nav class="jump-links" aria-label="On this page">
+        <a href="#delivered">Delivered (1.0–1.3)</a>
+        <a href="#in-progress">In progress (1.4.0)</a>
+        <a href="#next">Next (1.4.x &amp; 1.5)</a>
+      </nav>
+
+      <h2 id="delivered">Delivered</h2>
+
+      <section class="release-card" id="release-1-3">
+        <div class="release-head">
+          <div class="release-title">
+            <h3>1.3</h3>
+            <span class="status status-stable">Released</span>
+          </div>
+          <span class="release-meta">1.3.0 – 1.3.4 · Dec 2026 · metamodelVersion 1.3</span>
+        </div>
+        <ul>
+          <li><strong>Rust joins as the sixth port.</strong> Core loader, template renderer, codegen, and CLI crates join the release path alongside TypeScript, C#, Java, Kotlin, and Python, including repositories, services, HTTP routes, reports, projections, and prompt helpers.</li>
+          <li><strong>Declared operations and lifecycles (experimental).</strong> Added <code>api.*</code>, <code>operation.*</code>, <code>binding.*</code>, and <code>transition.*</code> vocabulary with loader checks, a cross-port <code>verify</code> rules gate, and generated service layers that enforce transitions.</li>
+          <li><strong>JSON Schema and OpenAPI 3.1 contract emitters.</strong> Generate JSON Schema and OpenAPI 3.1 documents from the model, alongside an interactive model explorer built natively in every port without requiring Node.</li>
+          <li><strong>Shared-model requirements and six-port agent ledgers.</strong> Capability requirements inherit across shared models, and every port emits <code>requirements.toon</code> and <code>agent/requirements.md</code> together with native <code>agent-docs</code> output.</li>
+          <li><strong>Expanded modeling, reporting, and view vocabulary.</strong> Added <code>field.duration</code>, derived arithmetic measures (<code>measure.derived</code>), view-expression nodes (<code>origin.function</code>, <code>@union</code>, <code>@grain</code>, <code>case</code>, <code>now</code>, <code>cast</code>), cross-field <code>validator.exactlyOne</code>, custom naming strategies, and default rejection of unknown fields on API writes.</li>
+          <li><strong>Runtime and codegen performance (1.3.3–1.3.4).</strong> Faster <code>meta gen</code> runs, batched Postgres schema reads for <code>meta verify --db</code> and <code>meta migrate</code>, parameterized EF Core filters in C#, cached row-reading plans in Java, and faster template rendering and row reads across ports.</li>
+        </ul>
+        <p class="release-links">
+          <a href="https://github.com/metaobjectsdev/metaobjects/releases/tag/v1.3.0">v1.3.0 release</a> ·
+          <a href="https://github.com/metaobjectsdev/metaobjects/releases/tag/v1.3.4">v1.3.4 release</a> ·
+          <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/CHANGELOG.md">CHANGELOG.md</a>
+        </p>
+      </section>
+
+      <section class="release-card" id="release-1-2">
+        <div class="release-head">
+          <div class="release-title">
+            <h3>1.2</h3>
+            <span class="status status-stable">Released</span>
+          </div>
+          <span class="release-meta">1.2.0 – 1.2.3 · Oct–Nov 2026</span>
+        </div>
+        <ul>
+          <li><strong>Cross-repository model sharing in all five ports.</strong> Java, Kotlin, and C# joined TypeScript and Python in consuming shared models at build time, and <code>meta deps sync</code> installs shared models from npm and Python packages as well as repositories.</li>
+          <li><strong>Prisma ORM target for TypeScript.</strong> Declare <code>orm: "prisma"</code> to generate Prisma schemas and data access from the same model.</li>
+          <li><strong>Jinja prompt templates in Python and TypeScript.</strong> Author prompt templates in Jinja alongside Mustache, checked against the same typed payload rules.</li>
+          <li><strong>Report export in CSV, JSON, and XML.</strong> Served reports answer <code>format=csv</code>, <code>format=json</code>, and <code>format=xml</code> downloads across all five ports.</li>
+          <li><strong>Uniform default <code>verify</code>, route hardening, and incremental <code>gen</code> (1.2.1–1.2.3).</strong> A bare <code>verify</code> runs the same default gate set in every port; 1.2.1–1.2.2 hardened generated create and update routes so clients cannot write unvalidated or read-only fields; 1.2.3 skips regeneration when inputs are unchanged and verifies codegen in memory.</li>
+        </ul>
+        <p class="release-links">
+          <a href="https://github.com/metaobjectsdev/metaobjects/releases/tag/v1.2.0">v1.2.0 release</a> ·
+          <a href="https://github.com/metaobjectsdev/metaobjects/releases/tag/v1.2.3">v1.2.3 release</a> ·
+          <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/CHANGELOG.md">CHANGELOG.md</a>
+        </p>
+      </section>
+
+      <section class="release-card" id="release-1-1">
+        <div class="release-head">
+          <div class="release-title">
+            <h3>1.1</h3>
+            <span class="status status-stable">Released</span>
+          </div>
+          <span class="release-meta">1.1.0 – 1.1.4 · Oct 2026 · metamodelVersion 1.1 / 1.2</span>
+        </div>
+        <ul>
+          <li><strong>Cross-port requirement checks and generated requirement tests.</strong> Every port's <code>verify</code> enforces capability requirement links (<code>@implementedBy</code> and <code>--require-implementers</code>), and all five ports ship ejectable <code>requirement-tests</code> generators that scaffold one test stub per claim carrying its <code>@statement</code> and <code>@counterexample</code>.</li>
+          <li><strong>Core reporting across all five ports.</strong> Added dimensions, measures, segments, and reports compiled to SQL views by <code>meta migrate</code>, read by every port's runtime, and served on read-only list routes with <code>@spine</code> zero-row handling, measure defaults, and calendar-aligned relative windows (1.1.4, moving <code>metamodelVersion</code> to <code>1.2</code>).</li>
+          <li><strong>Cube data-model exporter.</strong> TypeScript's <code>cube-model</code> generator emits Cube data-model files (cubes, joins, dimensions, measures, segments, and rollups) directly from the reporting vocabulary.</li>
+          <li><strong>Unified naming, canonical decimals, and <code>handEdits</code> control.</strong> One physical-naming configuration (<code>snake_case</code> default) and canonical decimal wire format across all five ports, per-generator <code>handEdits: keep | overwrite</code>, and SQLite/MySQL runtime drivers in Python plus SQLite in Java.</li>
+          <li><strong>Import by default, eject to customize.</strong> Reference generators can be imported directly as shipped or ejected whole with their emitters across TypeScript, C#, Java, Kotlin, and Python; documentation runs through the same generator pipeline as code.</li>
+        </ul>
+        <p class="release-links">
+          <a href="https://github.com/metaobjectsdev/metaobjects/releases/tag/v1.1.0">v1.1.0 release</a> ·
+          <a href="https://github.com/metaobjectsdev/metaobjects/releases/tag/v1.1.4">v1.1.4 release</a> ·
+          <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/CHANGELOG.md">CHANGELOG.md</a>
+        </p>
+      </section>
+
+      <section class="release-card" id="release-1-0">
+        <div class="release-head">
+          <div class="release-title">
+            <h3>1.0</h3>
+            <span class="status status-stable">Released</span>
+          </div>
+          <span class="release-meta">1.0.0 – 1.0.13 · Sep–Oct 2026 · metamodelVersion 1.0</span>
+        </div>
+        <ul>
+          <li><strong>Stable Metamodel 1.0 across four registries.</strong> Initial 1.0.0 release on npm, PyPI, and NuGet (and 8.0.0 on Maven Central), freezing <code>metamodelVersion 1.0</code>, the CLI contract, and the wire format under a published compatibility policy.</li>
+          <li><strong>Capability requirements with acceptance criteria.</strong> <code>requirement.functional</code> and <code>requirement.architectural</code> shipped as Metamodel 1.0 vocabulary across all five ports, carrying each claim's <code>@statement</code> and <code>@counterexample</code> acceptance criteria (introduced in 0.24.0–0.24.2 and frozen in 1.0) with <code>@implementedBy</code> links checked by <code>meta verify</code>.</li>
+          <li><strong>Opt-in codegen and generator ownership (1.0.4–1.0.9).</strong> <code>meta init</code> scaffolds an empty generator folder so teams pick only the generators they need via <code>meta gen --list --probe</code> and eject them into their repository across TypeScript, C#, Java, Kotlin, and Python.</li>
+          <li><strong>Reusable libraries and <code>GET /_meta</code> (1.0.4–1.0.5).</strong> Opt-in design libraries combine model metadata and requirements with overlay customization, alongside a cross-port <code>GET /_meta</code> metadata endpoint contract and read-only projection REST routes.</li>
+          <li><strong>Safer migrations, MySQL, and canonical formatting (1.0.7–1.0.12).</strong> Added <code>--rename-column</code> and <code>--rename-table</code> flags and populated-table warnings in <code>meta migrate</code>, a TypeScript MySQL dialect, unmanaged-store recipes, and <code>meta fmt</code> across every CLI.</li>
+        </ul>
+        <p class="release-links">
+          <a href="https://github.com/metaobjectsdev/metaobjects/releases/tag/v1.0.0">v1.0.0 release</a> ·
+          <a href="https://github.com/metaobjectsdev/metaobjects/releases/tag/v1.0.13">v1.0.13 release</a> ·
+          <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/CHANGELOG.md">CHANGELOG.md</a>
+        </p>
+      </section>
+
+      <h2 id="in-progress">In progress — 1.4.0</h2>
+
+      <section class="release-card release-card--active">
+        <div class="release-head">
+          <div class="release-title">
+            <h3>1.4.0</h3>
+            <span class="status status-active">In progress · Unreleased</span>
+          </div>
+          <span class="release-meta">metamodelVersion 1.4 · all six ports</span>
+        </div>
+        <p>
+          One deploy model for systems, credentials, and APIs: platform-neutral metadata describes
+          what runs and what talks to what, while environment-specific choices — platform, product,
+          sizing, key names, and secret stores — live in <code>.metaobjects/settings.json</code>.
+        </p>
+        <ul>
+          <li><strong>Core systems, credentials, and APIs.</strong> Adds <code>organization.*</code>, <code>system.software</code>, <code>app.*</code>, <code>resource.*</code>, <code>role.*</code>, and <code>grant.*</code> nodes, typed <code>credential.*</code> links resolved against secret stores in settings, <code>api.eventing</code> and <code>api.batch</code> alongside <code>api.operational</code>, and declarative reference restrictions (<code>ref</code> facet with <code>within</code>).</li>
+          <li><strong>One deploy model for Compose, systemd, Railway, and Cloudflare.</strong> The shared <code>delivery</code> pack (<code>location.*</code>, <code>environment.stage</code>, <code>deployment.*</code>, <code>provision.resource</code>) drives platform outputs for Docker Compose, systemd, Railway, and Cloudflare from one contract, replacing platform-specific deployment subtypes, while the <code>config</code> pack resolves secret stores from settings.</li>
+          <li><strong>Whole-model project rules in <code>meta verify</code>.</strong> Providers can register custom whole-model verification rules with settings context inside <code>meta verify</code> (<a href="https://github.com/metaobjectsdev/metaobjects/issues/761">#761</a>), alongside default-path requirement ledger scaffolding and <code>WARN_REQUIREMENT_LEDGER_EMPTY</code>.</li>
+        </ul>
+        <p class="release-links">
+          <a href="https://github.com/metaobjectsdev/metaobjects/milestone/5">1.4.0 milestone</a> ·
+          <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/spec/decisions/ADR-0070-systems-estates-and-apis.md">ADR-0070 design</a> ·
+          <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/spec/roadmap.md">spec/roadmap.md</a>
+        </p>
+      </section>
+
+      <h2 id="next">Next</h2>
+      <p>
+        Planned work is grouped into milestones <code>1.4.x</code> and <code>1.5</code>, with
+        longer-horizon items held in <code>1.x (later)</code>. Unreleased items carry no promised
+        dates; track progress on GitHub.
+      </p>
+
+      <div class="roadmap-group">
+        <div class="roadmap-group-head">
+          <h3>1.4.x — follow-up fixes and advisories</h3>
+          <a href="https://github.com/metaobjectsdev/metaobjects/milestone/7" class="roadmap-issue">1.4.x milestone →</a>
+        </div>
+        <ul class="roadmap-list">
+          <li>
+            <span class="roadmap-item-text"><strong>Unconsumed-generator advisory fixes</strong> — remove two remaining false "turn off" cases when scans cannot prove a category is unused.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/767" class="roadmap-issue">#767</a>
+          </li>
+          <li>
+            <span class="roadmap-item-text"><strong>Rules-file glob check</strong> — verify that every rules file's path glob matches at least one file in the repository.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/766" class="roadmap-issue">#766</a>
+          </li>
+          <li>
+            <span class="roadmap-item-text"><strong>Model querying with <code>meta export</code></strong> — document <code>meta export</code> as the ad-hoc query path for agents and support adopter-registered providers.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/478" class="roadmap-issue">#478</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="roadmap-group">
+        <div class="roadmap-group-head">
+          <h3>1.5 — key design-pending items</h3>
+          <a href="https://github.com/metaobjectsdev/metaobjects/milestone/8" class="roadmap-issue">1.5 milestone →</a>
+        </div>
+        <ul class="roadmap-list">
+          <li>
+            <span class="roadmap-item-text"><strong>API inventory</strong> — unified exposure and authentication inventory across HTTP, messaging, and batch surfaces.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/772" class="roadmap-issue">#772</a>
+          </li>
+          <li>
+            <span class="roadmap-item-text"><strong>Ontology export</strong> — export a loaded model as semantic-web artifacts (OWL/RDF, SHACL, and JSON-LD under evaluation).</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/773" class="roadmap-issue">#773</a>
+          </li>
+          <li>
+            <span class="roadmap-item-text"><strong>Key issue and rotation</strong> — automatically issue and rotate declared credentials against configured secret stores.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/774" class="roadmap-issue">#774</a>
+          </li>
+          <li>
+            <span class="roadmap-item-text"><strong>Volume mounts</strong> — declare volume mounts in the deploy model so platform packs emit them directly.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/775" class="roadmap-issue">#775</a>
+          </li>
+          <li>
+            <span class="roadmap-item-text"><strong>Rate limiters</strong> — rate-limiter resources in deploy packs and rate-limit attributes on declared operations.</span>
+            <span class="roadmap-issue"><a href="https://github.com/metaobjectsdev/metaobjects/issues/776">#776</a> · <a href="https://github.com/metaobjectsdev/metaobjects/issues/762">#762</a></span>
+          </li>
+          <li>
+            <span class="roadmap-item-text"><strong>Logging</strong> — structured log formats, deployment log destinations, and generated logger setup.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/777" class="roadmap-issue">#777</a>
+          </li>
+        </ul>
+        <p>
+          Milestone <code>1.5</code> also tracks additional planned vocabulary and tooling items
+          (including CLI bindings, message contracts, row scopes, audited writes, and extension
+          packs). See the
+          <a href="https://github.com/metaobjectsdev/metaobjects/milestones">GitHub milestones page</a>
+          for the complete, live list across <code>1.4.0</code>, <code>1.4.x</code>, <code>1.5</code>,
+          and <code>1.x (later)</code>.
+        </p>
+      </div>
+
+      <hr>
+
+      <div class="page-cta">
+        <p>
+          <strong>Status lives on GitHub.</strong> This page is a summary updated at milestones; for
+          live issue status, design specs, and release notes, follow the repository directly.
+        </p>
+        <p>
+          <a href="https://github.com/metaobjectsdev/metaobjects/milestones">All milestones</a> ·
+          <a href="https://github.com/metaobjectsdev/metaobjects/issues?q=is%3Aissue+label%3AFR">Feature issues (<code>FR</code>)</a> ·
+          <a href="https://github.com/metaobjectsdev/metaobjects/releases">GitHub releases</a> ·
+          <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/CHANGELOG.md">CHANGELOG.md</a>
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>
+        <strong>MetaObjects</strong> · <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a> · <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a> · <a href="/roadmap.html">Roadmap</a> · <a href="/llms.txt">llms.txt</a>
+      </p>
+      <p class="site-footer-meta">
+        Commercial inquiries: <a href="https://metaobjects.com">metaobjects.com</a> · Created by <a href="https://dougmealing.com">Doug Mealing</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
