@@ -283,6 +283,10 @@
         </div>
         <ul class="roadmap-list">
           <li>
+            <span class="roadmap-item-text"><strong>Data classification of fields (personal, secret, financial)</strong> — field-level classification in metadata to drive log and trace redaction, export controls, encryption rules, and agent visibility.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/791" class="roadmap-issue">#791</a>
+          </li>
+          <li>
             <span class="roadmap-item-text"><strong>API inventory</strong> — unified exposure and authentication inventory across HTTP, messaging, and batch surfaces.</span>
             <a href="https://github.com/metaobjectsdev/metaobjects/issues/772" class="roadmap-issue">#772</a>
           </li>
@@ -303,14 +307,40 @@
             <span class="roadmap-issue"><a href="https://github.com/metaobjectsdev/metaobjects/issues/776">#776</a> · <a href="https://github.com/metaobjectsdev/metaobjects/issues/762">#762</a></span>
           </li>
           <li>
-            <span class="roadmap-item-text"><strong>Logging</strong> — structured log formats, deployment log destinations, and generated logger setup.</span>
+            <span class="roadmap-item-text"><strong>Observability: logging</strong> — structured log formats, deployment log destinations, and generated logger setup.</span>
             <a href="https://github.com/metaobjectsdev/metaobjects/issues/777" class="roadmap-issue">#777</a>
+          </li>
+          <li>
+            <span class="roadmap-item-text"><strong>Observability: metrics</strong> — counters, histograms, gauges, and labels declared in metadata for generated instrumentation, with exporters kept in settings.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/792" class="roadmap-issue">#792</a>
+          </li>
+          <li>
+            <span class="roadmap-item-text"><strong>Observability: tracing</strong> — distributed spans, context propagation, and correlation across HTTP, messaging, and batch surfaces, with exporters and sampling in settings.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/793" class="roadmap-issue">#793</a>
+          </li>
+          <li>
+            <span class="roadmap-item-text"><strong>Observability: health and readiness checks</strong> — liveness, health, and readiness endpoints with matching probe configuration emitted by every deploy pack.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/794" class="roadmap-issue">#794</a>
+          </li>
+          <li>
+            <span class="roadmap-item-text"><strong>Observability: alerts and service-level targets</strong> — latency, availability, and error-budget alerts and SLO monitors on declared operations, with notification sinks in settings.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/795" class="roadmap-issue">#795</a>
+          </li>
+          <li>
+            <span class="roadmap-item-text"><strong>Data retention and erasure</strong> — row lifetimes on entities and generated subject-erasure flows across related tables.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/779" class="roadmap-issue">#779</a>
+          </li>
+          <li>
+            <span class="roadmap-item-text"><strong>Backups and restore as deploy metadata</strong> — backup schedules, retention, and restore wiring declared per resource so each platform deploy pack emits them.</span>
+            <a href="https://github.com/metaobjectsdev/metaobjects/issues/780" class="roadmap-issue">#780</a>
           </li>
         </ul>
         <p>
           Milestone <code>1.5</code> also tracks additional planned vocabulary and tooling items
           (including CLI bindings, message contracts, row scopes, audited writes, and extension
-          packs). See the
+          packs), while <code>1.x (later)</code> tracks longer-horizon areas including feature
+          flags, caching, notifications, webhooks, file storage, translation, multi-tenancy, API
+          versioning, usage quotas, and sign-in providers. See the
           <a href="https://github.com/metaobjectsdev/metaobjects/milestones">GitHub milestones page</a>
           for the complete, live list across <code>1.4.0</code>, <code>1.4.x</code>, <code>1.5</code>,
           and <code>1.x (later)</code>.
