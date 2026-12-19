@@ -70,7 +70,7 @@
     <div class="wrap pitch">
       <h1><span>Agents own the ontology.</span> <span>Drift fails the build.</span></h1>
       <div class="side">
-        <p class="lede">The ontology is a typed model of your software: its concepts, how they relate and the rules they keep. Your agent edits it, your code is generated from it, and the build fails when they stop matching.</p>
+        <p class="lede">One ontology behind your code and prompts.</p>
         <div class="actions">
           <a href="/getting-started.html" class="btn btn-primary">Get started</a>
           <a href="#assess" class="btn btn-secondary">Check your repo first</a>
@@ -186,19 +186,17 @@
     </div>
 
     <div class="wrap home">
-      <!-- What an ontology is: the definition, the problem it answers, and where the word comes from -->
+      <!-- What an ontology is: the definition and the practice, in the manifesto's words, kept short -->
       <section class="sec" id="ontology">
         <h2>What an ontology is</h2>
         <div class="duo">
           <div class="text">
-            <p class="lead-in">An ontology is a typed model of your software's concepts, how they relate and the rules they keep, which coding agents read, generate from and are checked against.</p>
-            <p>Every application states the same facts many times: in the database, the API, the types, the validation and the prompts sent to a language model. Whoever changes one copy, a person or an agent, can miss the others, and nothing fails. The cheaper code is to write, the more copies there are to keep in agreement.</p>
-            <p>So state each fact once. Code is generated wherever the ontology fully describes it, the build checks it, and you write the rest by hand. We call the practice <strong>Ontology-Driven Development</strong>. MetaObjects is the open-source tool we build it with.</p>
+            <p class="lead-in">A typed model of your software's concepts, how they relate and the rules they keep, which coding agents read, generate from and are checked against.</p>
+            <p>State each fact once. Code is generated wherever the ontology fully describes it, the build fails when they stop matching, and you write the rest by hand. We call the practice <strong>Ontology-Driven Development</strong>.</p>
           </div>
           <dl class="rows">
             <div><dt>More than a schema</dt><dd>A schema describes one database or one API. The ontology also holds how things relate, the rules, the prompts filled from your data and the features the software is supposed to have.</dd></div>
-            <div><dt>Context that can fail a build</dt><dd>Rules files, memories and notes are advice: nothing fails when the code stops matching them. The ontology is plain YAML or JSON in your repo, and your build is checked against it.</dd></div>
-            <div><dt>The word, pointed at software</dt><dd>Enterprise data platforms use an ontology to describe a business's objects, links and actions, so that software and AI can act on its data. This one describes the software itself. It needs no OWL, RDF or reasoner.</dd></div>
+            <div><dt>A check that can fail</dt><dd>Rules files and notes are advice. The ontology is plain YAML or JSON in your repo, and the build fails when your code stops matching it.</dd></div>
           </dl>
         </div>
       </section>

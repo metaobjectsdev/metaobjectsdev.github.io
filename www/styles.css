@@ -255,7 +255,7 @@ h1 code, h2 code, h3 code { font-size: .86em; }
 .pitch h1 { font-size: var(--fs-h1); line-height: .98; letter-spacing: -.036em; color: var(--on-field); text-wrap: balance; }
 .pitch h1 span { display: block; }
 .side { padding-bottom: 4px; }
-.lede { font-size: var(--fs-lg); line-height: 1.42; font-weight: 500; }
+.lede { font-size: var(--fs-lg); line-height: 1.42; font-weight: 500; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; align-items: center; }
 .facts { margin-top: 16px; font-size: var(--fs-sm); line-height: 1.45; font-weight: 500; }
 
