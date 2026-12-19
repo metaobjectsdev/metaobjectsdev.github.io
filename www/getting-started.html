@@ -209,39 +209,39 @@ codegen/generators/ is EMPTY on purpose: no code is generated until you choose i
         <tbody>
           <tr>
             <td><strong>TypeScript</strong></td>
-            <td><span class="status status-stable">npm <span data-registry="npm">0.24.5</span>, reference</span></td>
-            <td>npm <code>@metaobjectsdev/*@<span data-registry="npm">0.24.5</span></code> (the reference implementation). Drizzle + Zod + Fastify + Hono codegen, Kysely runtime, and <code>meta migrate</code> for Postgres / SQLite / Cloudflare D1 — the TS toolchain owns schema migrations. 2,500+ tests across the workspace.</td>
+            <td><span class="status status-stable">npm <span data-registry="npm">1.3.4</span>, reference</span></td>
+            <td>npm <code>@metaobjectsdev/*@<span data-registry="npm">1.3.4</span></code> (the reference implementation). Drizzle + Zod + Fastify + Hono codegen, Kysely runtime, and <code>meta migrate</code> for Postgres / SQLite / Cloudflare D1 — the TS toolchain owns schema migrations. 2,500+ tests across the workspace.</td>
           </tr>
           <tr>
             <td><strong>Java</strong></td>
-            <td><span class="status status-stable">Maven Central <span data-registry="maven">7.24.5</span></span></td>
-            <td><code>com.metaobjects:metaobjects-*:<span data-registry="maven">7.24.5</span></code> on Maven Central. Spring REST + DTO + Repository + filter-allowlist codegen via <code>codegen-spring</code>; OMDB runtime persistence (CRUD / query / typed jsonb / Spring-tx); render + payload + verify + output-parser codegen.</td>
+            <td><span class="status status-stable">Maven Central <span data-registry="maven">8.3.4</span></span></td>
+            <td><code>com.metaobjects:metaobjects-*:<span data-registry="maven">8.3.4</span></code> on Maven Central. Spring REST + DTO + Repository + filter-allowlist codegen via <code>codegen-spring</code>; OMDB runtime persistence (CRUD / query / typed jsonb / Spring-tx); render + payload + verify + output-parser codegen.</td>
           </tr>
           <tr>
             <td><strong>Kotlin</strong></td>
-            <td><span class="status status-stable">Maven Central <span data-registry="maven">7.24.5</span></span></td>
-            <td><code>com.metaobjects:metaobjects-codegen-kotlin:<span data-registry="maven">7.24.5</span></code> + <code>metadata-ktx</code> Kotlin facade. KotlinPoet codegen: Exposed Tables, Spring controllers, payload VOs, output parsers, stored-proc helpers. Persistence-conformance against Testcontainers Postgres.</td>
+            <td><span class="status status-stable">Maven Central <span data-registry="maven">8.3.4</span></span></td>
+            <td><code>com.metaobjects:metaobjects-codegen-kotlin:<span data-registry="maven">8.3.4</span></code> + <code>metadata-ktx</code> Kotlin facade. KotlinPoet codegen: Exposed Tables, Spring controllers, payload VOs, output parsers, stored-proc helpers. Persistence-conformance against Testcontainers Postgres.</td>
           </tr>
           <tr>
             <td><strong>C#.NET</strong></td>
-            <td><span class="status status-stable">NuGet <span data-registry="nuget">0.24.5</span></span></td>
-            <td>NuGet <code>MetaObjects</code> / <code>MetaObjects.Render</code> / <code>MetaObjects.Codegen</code> + the <code>dotnet meta</code> tool (<code>MetaObjects.Cli</code>), all <code data-registry="nuget">0.24.5</code>. EF Core entities + <code>AppDbContext</code> + ASP.NET minimal-API routes codegen, or plain POCOs with no EF mapping; render engine + payload-VO codegen + <code>verify</code>.</td>
+            <td><span class="status status-stable">NuGet <span data-registry="nuget">1.3.4</span></span></td>
+            <td>NuGet <code>MetaObjects</code> / <code>MetaObjects.Render</code> / <code>MetaObjects.Codegen</code> + the <code>dotnet meta</code> tool (<code>MetaObjects.Cli</code>), all <code data-registry="nuget">1.3.4</code>. EF Core entities + <code>AppDbContext</code> + ASP.NET minimal-API routes codegen, or plain POCOs with no EF mapping; render engine + payload-VO codegen + <code>verify</code>.</td>
           </tr>
           <tr>
             <td><strong>Python</strong></td>
-            <td><span class="status status-stable">PyPI <span data-registry="pypi">0.24.5</span></span></td>
-            <td>PyPI <code>metaobjects</code> <code data-registry="pypi">0.24.5</code> + the <code>metaobjects</code> CLI. Loader + canonical serializer + render + verify + codegen (Pydantic + FastAPI) + ObjectManager runtime. Held to the shared cross-port conformance corpora.</td>
+            <td><span class="status status-stable">PyPI <span data-registry="pypi">1.3.4</span></span></td>
+            <td>PyPI <code>metaobjects</code> <code data-registry="pypi">1.3.4</code> + the <code>metaobjects</code> CLI. Loader + canonical serializer + render + verify + codegen (Pydantic + FastAPI) + ObjectManager runtime. Held to the shared cross-port conformance corpora.</td>
           </tr>
           <tr>
             <td><strong>Rust</strong></td>
-            <td><span class="status status-stable">crates.io</span></td>
-            <td>crates.io <code>metaobjects</code> / <code>metaobjects-render</code> / <code>metaobjects-codegen</code> + the <code>cargo meta</code> command (<code>cargo install metaobjects-cli</code>), the sixth port since 1.3.0. Loader + canonical serializer + render and reply parser + codegen (model, repository, service and axum route crates, a typed client, prompt helpers) + <code>verify</code> for generated code and templates.</td>
+            <td><span class="status status-stable">crates.io 1.3.4</span></td>
+            <td>crates.io <code>metaobjects</code> / <code>metaobjects-render</code> / <code>metaobjects-codegen</code> / <code>metaobjects-cli</code> (the <code>cargo meta</code> command), all <code>1.3.4</code> — the sixth port since 1.3.0. Loader + canonical serializer + render and reply parser + codegen (model, repository, service and axum route crates, a typed client, CLI commands, prompt helpers, native model explorer) + <code>verify</code> for generated code and templates.</td>
           </tr>
         </tbody>
       </table>
       </div>
       <p class="note">
-        <span data-count="corpora">21</span> shared conformance corpora at <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/fixtures"><code>fixtures/</code></a> (metamodel with <span data-count="fixtures">313</span> fixtures, render, verify, extract, persistence with 24 query scenarios against Testcontainers Postgres, API contract in cross-port reference <em>and</em> generated lanes, YAML and more) validate every implementation against the same expectations. All ports implement <code>metamodelVersion</code> <code data-registry="metamodel">0.13</code>, the metadata contract, versioned separately from the package lines. Quickstarts: <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/typescript.md">TypeScript</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/java.md">Java</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/kotlin.md">Kotlin</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/csharp.md">C#.NET</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/python.md">Python</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/rust.md">Rust</a>.
+        <span data-count="corpora">49</span> shared conformance corpora at <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/fixtures"><code>fixtures/</code></a> (metamodel with <span data-count="fixtures">584</span> fixtures, render, verify, extract, persistence with 56 query scenarios against Testcontainers Postgres, API contract in cross-port reference <em>and</em> generated lanes, YAML and more) validate every implementation against the same expectations. All ports implement <code>metamodelVersion</code> <code data-registry="metamodel">1.3</code>, the metadata contract, versioned separately from the package lines. Quickstarts: <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/typescript.md">TypeScript</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/java.md">Java</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/kotlin.md">Kotlin</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/csharp.md">C#.NET</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/python.md">Python</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/rust.md">Rust</a>.
       </p>
     </section>
 

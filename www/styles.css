@@ -373,8 +373,8 @@ h1 code, h2 code, h3 code { font-size: .86em; }
 .duo > .text > h3 { margin: 30px 0 0; }
 .duo > .text > h3:first-child { margin-top: 0; }
 .duo > .text > h3 + * { margin-top: 12px; }
-.sec > :where(.duo, .paths, .closing) { margin-top: 26px; }
-.sec > h2 + :where(.duo, .paths) { margin-top: 0; }
+.sec > :where(.duo, .paths, .closing, .split) { margin-top: 26px; }
+.sec > h2 + :where(.duo, .paths, .split) { margin-top: 0; }
 .duo .rows > div { grid-template-columns: minmax(0, 1fr); }
 
 /* a quiet callout: the step from page to surface, no coloured edge */
@@ -409,7 +409,7 @@ th:first-child, td:first-child { padding-left: 18px; }
 th:last-child, td:last-child { padding-right: 18px; }
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr:hover td { background: var(--page); }
-td code, th code, .small code, .media-cap code { font-size: var(--fs-xs); }
+td code, th code, .small code, .media-cap code, .split code { font-size: var(--fs-xs); }
 td:first-child { font-weight: 600; }
 td .with { display: block; font-weight: 400; color: var(--muted); }
 .table-card table { min-width: 620px; }
@@ -606,9 +606,11 @@ blockquote { padding: 2px 0 2px 20px; border-left: 3px solid var(--accent); font
 /* requirements: what ships beside what you write */
 .rows--wide > div { grid-template-columns: 280px minmax(0, 1fr); }
 .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.split--equal { align-items: stretch; }
 .split .note { margin-top: 0; }
 .split h3 { font-size: var(--fs-lg); margin: 0; }
 .split ul, .split p { max-width: none; font-size: var(--fs-sm); line-height: 1.55; }
+.release-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .note--yours { background: var(--accent-soft); box-shadow: none; }
 
 /* roadmap: a release is its version in a rail, what it delivered beside it */
