@@ -397,6 +397,37 @@ mvn metaobjects:verify</code></pre>
         <p class="small wide">Every model and generated block on this site is cut from <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/examples">a committed example</a>, and the cuts are checked against the real generated files on every release. YAML and JSON are equivalent. The shared tests every port is held to are in <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/fixtures/conformance">fixtures/conformance/</a>, and <a href="/generators.html#modeling">validators, views and projections</a> show how far a model goes.</p>
       </section>
 
+      <!-- New in 1.3 / Coming in 1.4: compact summary from /roadmap.html -->
+      <section class="sec" id="whats-new">
+        <h2>New in 1.3 and coming in 1.4</h2>
+        <p>Current release: <strong>1.3.4</strong> across all six ports. <strong>1.4.0</strong> is in progress.</p>
+        <div class="split split--equal">
+          <section class="note">
+            <header class="release-card-head">
+              <h3>New in 1.3</h3>
+              <span class="status status-stable">Released</span>
+            </header>
+            <ul>
+              <li><strong>Rust joins as the sixth port.</strong> <code>metaobjects</code>, <code>metaobjects-codegen</code>, <code>metaobjects-render</code> and <code>metaobjects-cli</code> are published on crates.io (1.3.4) alongside TypeScript, Java, Kotlin, C# and Python.</li>
+              <li><strong>JSON Schema, OpenAPI 3.1 and a native model explorer.</strong> Generate OpenAPI 3.1 and JSON Schema contracts from the model, plus an interactive model explorer built natively in every port without requiring Node.</li>
+              <li><strong>Declared operations and lifecycles (experimental).</strong> Model <code>api.*</code>, <code>operation.*</code>, <code>binding.*</code> and <code>transition.*</code> with loader checks, a cross-port <code>verify</code> rules gate, and transition-enforcing service layers.</li>
+            </ul>
+          </section>
+          <section class="note">
+            <header class="release-card-head">
+              <h3>Coming in 1.4</h3>
+              <span class="status status-active">In progress</span>
+            </header>
+            <ul>
+              <li><strong>Core systems, credentials and APIs.</strong> Model organizations, systems, apps, resources, roles, grants, secret-backed credentials and <code>api.eventing</code> / <code>api.batch</code> alongside <code>api.operational</code>.</li>
+              <li><strong>One deploy model for four platforms.</strong> Shared <code>delivery</code> and <code>config</code> packs emit Docker Compose, systemd, Railway and Cloudflare outputs while keeping environment choices in <code>.metaobjects/settings.json</code>.</li>
+              <li><strong>Whole-model project rules in <code>meta verify</code>.</strong> Register custom whole-model verification rules with settings context, alongside default-path requirement ledger scaffolding.</li>
+            </ul>
+          </section>
+        </div>
+        <p class="linkrow"><a href="/roadmap.html">Full releases and roadmap</a> <a href="/roadmap.html#next">What is planned for 1.4.x and 1.5</a></p>
+      </section>
+
       <!-- Start: the commands, the quickstarts, the introduction -->
       <section class="sec" id="quickstart">
         <h2>Start</h2>

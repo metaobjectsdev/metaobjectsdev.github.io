@@ -118,6 +118,11 @@
               <td>Pydantic v2 models, with no SQLAlchemy or Django import</td>
               <td>The <code>entity</code> generator.</td>
             </tr>
+            <tr>
+              <td><strong>Rust</strong> <span class="with">sqlx, Diesel, SeaORM</span></td>
+              <td>Serde structs, enums and <code>validate()</code> methods, with no <code>sqlx</code> import</td>
+              <td>The <code>entity</code> generator; leave out <code>repository</code>.</td>
+            </tr>
           </tbody>
         </table>
         </div>
@@ -159,19 +164,25 @@
               <td><strong>Kotlin</strong></td>
               <td><a href="https://github.com/JetBrains/Exposed">Exposed</a>, <a href="https://ktor.io">Ktor</a> + jOOQ, <a href="https://github.com/Kotlin/kotlinx.serialization">kotlinx.serialization</a></td>
               <td>Idiomatic Kotlin SQL DSL (Exposed). Solid web stack (Ktor). First-class coroutines.</td>
-              <td>KotlinPoet-generated data classes + Exposed Tables from the same metamodel that drives the Java / TS / Python / C# stacks. Held to the same reading of the model as the other ports by the shared conformance corpora.</td>
+              <td>KotlinPoet-generated data classes + Exposed Tables from the same metamodel that drives the Java / TS / Python / C# / Rust stacks. Held to the same reading of the model as the other ports by the shared conformance corpora.</td>
             </tr>
             <tr>
               <td><strong>C#.NET</strong></td>
               <td><a href="https://learn.microsoft.com/en-us/ef/core/">EF Core</a>, <a href="https://www.learndapper.com/">Dapper</a>, <a href="https://nhibernate.info/">NHibernate</a></td>
               <td>Microsoft-supported, deeply integrated with ASP.NET (EF Core). Lightweight micro-ORM speed (Dapper).</td>
-              <td>Plain POCOs beside your own EF Core context, or a generated <code>AppDbContext</code> + ASP.NET routes. Plus the cross-port REST API contract: your C# server agrees with the TS / Java / Kotlin / Python services on filter operators, pagination envelopes and 404 shapes.</td>
+              <td>Plain POCOs beside your own EF Core context, or a generated <code>AppDbContext</code> + ASP.NET routes. Plus the cross-port REST API contract: your C# server agrees with the TS / Java / Kotlin / Python / Rust services on filter operators, pagination envelopes and 404 shapes.</td>
             </tr>
             <tr>
               <td><strong>Python</strong></td>
               <td><a href="https://www.sqlalchemy.org/">SQLAlchemy</a>, <a href="https://docs.djangoproject.com/en/stable/topics/db/models/">Django ORM</a>, <a href="https://docs.pydantic.dev/">Pydantic</a> + <a href="https://fastapi.tiangolo.com/">FastAPI</a>, <a href="https://sqlmodel.tiangolo.com/">SQLModel</a></td>
               <td>Mature ORM (SQLAlchemy). Batteries-included framework (Django). Excellent validation (Pydantic).</td>
               <td>Pydantic schemas + FastAPI routers from the same metamodel that drives every other port. They sit beside SQLAlchemy or Django ORM, with the same verify gates as every other port.</td>
+            </tr>
+            <tr>
+              <td><strong>Rust</strong></td>
+              <td><a href="https://github.com/launchbadge/sqlx">sqlx</a>, <a href="https://diesel.rs">Diesel</a>, <a href="https://www.sea-ql.org/SeaORM/">SeaORM</a>, <a href="https://github.com/tokio-rs/axum">axum</a></td>
+              <td>Compile-time checked SQL (sqlx, Diesel). Async-native entity modeling (SeaORM). Ergonomic async HTTP (axum).</td>
+              <td>Generated crates for serde models with <code>validate()</code>, <code>sqlx</code> repositories, services, opt-in <code>axum</code> routes, a typed <code>reqwest</code> client, <code>clap</code> commands and prompt helpers from the same model as the other five ports.</td>
             </tr>
             <tr>
               <td><strong>Schema-first API tools</strong></td>
@@ -203,7 +214,7 @@
             <tr><td>Per-language codegen</td>            <td class="yes">6 languages</td>      <td class="yes">TS only</td>             <td class="yes">single-lang</td>      <td class="yes">clients, stubs, model types</td></tr>
             <tr><td>Cross-language source of truth</td>           <td class="yes">six ports, conformance-tested</td>     <td class="no">no</td>                  <td class="no">no</td>                <td class="partial">API shape only</td></tr>
             <tr><td>Schema migrations</td>                         <td class="yes">diff + emit + apply: Postgres, SQLite, D1 (Node CLI)</td>           <td class="yes">yes</td>                <td class="yes">yes</td>              <td class="no">no</td></tr>
-            <tr><td>Typed validation at the wire boundary</td>     <td class="yes">Zod / Pydantic / Jakarta / DataAnnotations</td> <td class="partial">runtime only</td>   <td class="partial">annotations</td>  <td class="partial">schema-only</td></tr>
+            <tr><td>Typed validation at the wire boundary</td>     <td class="yes">Zod / Pydantic / Jakarta / DataAnnotations / Rust <code>validate()</code></td> <td class="partial">runtime only</td>   <td class="partial">annotations</td>  <td class="partial">schema-only</td></tr>
             <tr><td>Runtime metadata (drive behavior dynamically)</td> <td class="yes">TS / Java / Kotlin / Python</td>                <td class="no">no</td>                  <td class="partial">reflection</td>   <td class="no">no</td></tr>
             <tr><td>Drift detection (build-time)</td>              <td class="yes"><code>verify</code> in every port</td>      <td class="partial">migration diff</td> <td class="partial">migration diff</td><td class="partial">regenerate + <code>git diff</code>, which you script</td></tr>
             <tr><td>Breaking-change check against the last release</td> <td class="partial"><code>oasdiff</code> on the OpenAPI document it emits</td> <td>&mdash;</td> <td>&mdash;</td> <td class="yes">yes (<code>oasdiff</code>, <code>buf breaking</code>)</td></tr>
@@ -214,7 +225,7 @@
             <tr class="ai-row"><td>Machine-readable metadata (grep-friendly)</td> <td class="yes">YAML/JSON, named constants</td> <td class="partial">DSL or schema.prisma</td> <td class="no">annotations / decorators</td> <td class="yes">YAML/JSON</td></tr>
             <tr class="ai-row"><td>Generated code is plain (no proxy/decorator magic)</td> <td class="yes">plain native code</td> <td class="yes">yes</td>         <td class="no">proxy/runtime magic</td><td class="yes">yes</td></tr>
             <tr class="ai-row"><td>Deterministic regen (same in → same out)</td> <td class="yes">conformance-gated</td><td class="yes">yes</td>                <td class="yes">yes</td>              <td class="yes">yes</td></tr>
-            <tr class="ai-row"><td>Small surface area for agent context window</td><td class="yes"><span data-count="baseTypes">14</span> base types + extensions</td> <td class="partial">single-lang ORM API</td> <td class="no">large framework surface</td><td class="yes">small spec</td></tr>
+            <tr class="ai-row"><td>Small surface area for agent context window</td><td class="yes"><span data-count="baseTypes">21</span> base types + extensions</td> <td class="partial">single-lang ORM API</td> <td class="no">large framework surface</td><td class="yes">small spec</td></tr>
           </tbody>
         </table>
         </div>
@@ -299,7 +310,9 @@
             <tr><td>Checking generated code and prompt templates</td><td>All six languages</td></tr>
             <tr><td>Template languages</td><td>Mustache in all six; Jinja in Python and TypeScript</td></tr>
             <tr><td>Typed prompt payloads, rendering and response parsers</td><td>All six languages</td></tr>
-            <tr><td>Requirement links and the <code>requirement-tests</code> generator</td><td>TypeScript, Python, Java, Kotlin and C#. The authoring lint for requirements runs in TypeScript.</td></tr>
+            <tr><td>Requirement links and the <code>requirement-tests</code> generator</td><td>TypeScript, Python, Java, Kotlin and C#. The authoring lint for requirements runs in TypeScript. All six languages emit <code>requirements.toon</code> and <code>agent/requirements.md</code>.</td></tr>
+            <tr><td>Interactive model explorer (<code>docs-site</code>)</td><td>All six languages, built natively without requiring Node</td></tr>
+            <tr><td>Declared operations and lifecycles (experimental)</td><td>Loader checks, cross-port <code>verify</code> rules gate, and transition-enforcing service layers (experimental in 1.3)</td></tr>
             <tr><td>Schema migrations and the live-database check</td><td>Postgres, SQLite and Cloudflare D1, from the Node <code>meta</code> CLI, for an app in any language. On MySQL, SQL Server, Oracle and other databases, generate the types and validators and keep the migrations you have.</td></tr>
             <tr><td>Databases the generated code is tested against</td><td>Postgres in every port; SQLite and MySQL for parts of it. The generated C# <code>AppDbContext</code> uses Postgres column types.</td></tr>
             <tr><td>Publishing and consuming a shared model</td><td>TypeScript, Python, Java, Kotlin and C#, over a folder path or an npm, Python, Maven or NuGet package</td></tr>

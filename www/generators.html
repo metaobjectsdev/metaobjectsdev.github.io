@@ -113,6 +113,7 @@
             <tr><td>Python</td><td>A function returning a generator, named as a <code>module:symbol</code> entry in <code>metaobjects.config.yaml</code>.</td></tr>
             <tr><td>Java, Kotlin</td><td>Extend <code>FileEmittingGenerator</code> and read the model through <code>ModelWalk</code>.</td></tr>
             <tr><td>C#</td><td>An <code>IGenerator</code> class listed in <code>codegen/Generators.cs</code>.</td></tr>
+            <tr><td>Rust</td><td><code>cargo meta eject</code> writes a <code>codegen/</code> crate you own; add your generator against <code>metaobjects-codegen</code> in <code>codegen/main.rs</code>.</td></tr>
           </tbody>
         </table>
         </div>
@@ -150,7 +151,7 @@
           <div><dt>Runtime metadata</dt><dd>Load the model at runtime to drive CRUD, validation, relationships and dynamic admin UIs, in TypeScript, Java, Kotlin and Python. <a href="/videos.html#runtime-ui">Watch a UI driven by the model</a>.</dd></div>
           <div><dt>Drift detection</dt><dd>Every port's <code>verify</code> covers generated code and prompt templates, and the Node <code>meta</code> CLI checks a live Postgres, SQLite or D1 schema. <a href="/checks.html">What fails the build</a> lists each check and its command.</dd></div>
           <div><dt>Prompt construction</dt><dd>A typed payload, prompt text in a file resolved per provider, and deterministic rendering that you can snapshot-test and that keeps exact-prefix prompt-cache hits. Prompts that declare a response get a typed parser. All of it ships in all six ports. <a href="/articles/prompts-are-code.html">Read: Prompts are code now, and OpenAI says so</a>.</dd></div>
-          <div><dt>Requirements and testing</dt><dd>A capability is a node in the model, and <code>verify</code> checks that what it names exists. The gate runs in TypeScript, Python, Java, Kotlin and C#, and each of them ships a <code>requirement-tests</code> generator. <a href="/requirements.html">How capability requirements work</a>.</dd></div>
+          <div><dt>Requirements and testing</dt><dd>A capability is a node in the model, and <code>verify</code> checks that what it names exists. The gate runs in TypeScript, Python, Java, Kotlin and C#, each of them ships a <code>requirement-tests</code> generator, and all six ports emit <code>requirements.toon</code> and <code>agent/requirements.md</code>. <a href="/requirements.html">How capability requirements work</a>.</dd></div>
           <div><dt>Libraries</dt><dd>Design you won't differentiate on, such as <code>"libraries": ["iam"]</code>, declared once and opted into by name. The library models load in all six ports, and <code>meta eject</code> copies one into your repo to own. <code>ai</code> (LLM-call tracing, generated in TypeScript, Java and Python) is stable; <code>iam</code> (users, groups, roles, grants) is in preview.</dd></div>
           <div><dt>Sharing a model across your own projects</dt><dd>One project publishes part of its model and another consumes a hash-locked snapshot; <code>meta verify --deps</code> says when the publisher's model moves. TypeScript, Python, Java, Kotlin and C# projects publish and consume, over a folder path or an npm, Python, Maven or NuGet package.</dd></div>
         </dl>
@@ -180,7 +181,7 @@
           <pre class="example-code" data-snippet="deep-projection"></pre>
         </figure>
 
-        <p class="small">Run it yourself: every metadata and generated-code block on this site is cut from <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/examples">a committed example</a> that loads and generates a full typed stack with zero errors and zero warnings, and the cuts are checked against the real generated files on every release. Every construct it uses (projections, origins, currency views, field-level validators) is <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/fixtures/conformance">conformance-gated</a> in TypeScript, Java, Kotlin, C# and Python.</p>
+        <p class="small">Run it yourself: every metadata and generated-code block on this site is cut from <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/examples">a committed example</a> that loads and generates a full typed stack with zero errors and zero warnings, and the cuts are checked against the real generated files on every release. Every construct it uses (projections, origins, currency views, field-level validators) is <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/fixtures/conformance">conformance-gated</a> in all six ports.</p>
       </section>
 
       <section class="doc-sec" id="next" aria-label="Next">
