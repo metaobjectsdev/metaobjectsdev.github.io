@@ -21,7 +21,7 @@ This file is the project's committed home for project-intrinsic agent knowledge:
 ## Content that mirrors the CLI
 
 Several code blocks on `www/getting-started.html` reproduce real CLI output: the scaffold
-tree, `meta init`'s closing line, the `meta gen --list --probe` and `meta eject` excerpts, the
+tree, the two lines `meta init` reports, the `meta gen --list --probe` and `meta eject` excerpts, the
 wired `metaobjects.config.ts`, the `meta gen` and `meta migrate` runs, and the curl calls.
 Nothing checks that they still match, so they drift silently when the CLI changes. The
 scaffold's authoritative source is the monorepo's
@@ -32,12 +32,28 @@ it prints. A stale `/tmp/node_modules` shadows packages the project did not inst
 there can pass on a page that fails for a newcomer. **Capture with `--format text`**, or from a real
 terminal: the CLI's default format is TTY-aware, so a piped capture prints the machine format
 (TOON), which no human following the page will see. Don't work from memory or the CHANGELOG.
+The page was last captured against `@metaobjectsdev/cli@1.3.4`, and its lede says so: change
+that number only after a new capture. An excerpt keeps the CLI's lines verbatim and in order,
+and marks every cut with a `# …` comment.
 
 Since 1.0.4 (ADR-0034 Amendment 2) `meta init` scaffolds `codegen/generators/` EMPTY with
-`generators: []`, no dependencies, and no `src/db.ts`. The page's doctrinal claim is that the
+`generators: []` and no `src/db.ts`. The page's doctrinal claim is that the
 generators an adopter CHOOSES (`meta gen --list --probe`, then `meta eject <names>`) are copied
 into their repo to **own and edit**, and `meta gen` runs those local copies rather than the
-packaged ones. `www/video/getting-started.vtt` captions a recording made before 1.0.4, when
+packaged ones. What 1.3.4 changed around that flow:
+
+- `init` adds `@libsql/kysely-libsql` to `package.json` (the SQLite driver `meta migrate` and
+  `meta verify --db` use), writes a root `AGENTS.md` and `.gitignore`, and sets
+  `outputLayout: "package"`, so output lands in `src/generated/<package>/`.
+- `tsconfig.codegen.json` is written by the first `meta eject`, not by `init`, and eject also
+  copies template modules into `codegen/templates/`.
+- Each catalog row prints the import that runs a generator as shipped, and `meta gen` warns
+  when an ejected copy is still identical to the shipped one. The page keeps the eject path and
+  explains the warning.
+- The install line `meta eject` prints no longer includes `typescript`; the page's own install
+  block adds it, because the typecheck step needs it.
+
+`www/video/getting-started.vtt` captions a recording made before 1.0.4, when
 `init` still scaffolded the generators; `www/videos.html` says so beside it.
 
 ## Editing the `pre.gs-code` blocks
