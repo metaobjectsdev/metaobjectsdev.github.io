@@ -1,18 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prompts are code now, and OpenAI says so | MetaObjects</title>
   <meta name="description" content="The first generation of prompt management treated prompts like CMS content. OpenAI is shutting that down and telling customers to move prompts into typed, version-controlled, build-verified code. Here's what prompts-as-code actually looks like.">
-
+  <meta name="theme-color" content="#3A5788">
   <link rel="icon" href="/images/mo-logo-only.png" type="image/png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/site.js" defer></script>
 
   <meta property="og:title" content="Prompts are code now, and OpenAI says so">
   <meta property="og:description" content="OpenAI is shutting down managed prompts and telling customers to move them into typed, version-controlled, build-verified code. What prompts-as-code actually looks like.">
@@ -21,63 +20,55 @@
   <meta property="og:image" content="https://metaobjects.dev/images/mo-logo.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://metaobjects.dev/articles/prompts-are-code.html">
-
-  <style>
-    /* Article-only prose styles — scoped, do not touch the shared landing styles */
-    .article { max-width: var(--reading-width); margin: 0 auto; padding: 3.5rem 1.5rem 4rem; }
-    .article-eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em;
-      text-transform: uppercase; color: var(--medium-gray); margin: 0 0 0.75rem; }
-    .article h1 { font-size: 2.4rem; line-height: 1.15; color: var(--primary-blue);
-      margin: 0 0 1rem; letter-spacing: -0.02em; }
-    .article-meta { font-size: 0.92rem; color: var(--medium-gray); margin: 0 0 2.5rem;
-      padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
-    .article-meta a { font-weight: 600; }
-    .article h2 { font-size: 1.5rem; line-height: 1.25; color: var(--primary-blue);
-      margin: 2.75rem 0 1rem; letter-spacing: -0.01em; }
-    .article p { margin: 0 0 1.25rem; }
-    .article ul, .article ol { margin: 0 0 1.4rem; padding-left: 1.4rem; }
-    .article li { margin: 0 0 0.5rem; }
-    .article strong { color: var(--primary-blue); }
-    .article blockquote { margin: 1.6rem 0; padding: 0.4rem 0 0.4rem 1.4rem;
-      border-left: 3px solid var(--accent-gold); color: var(--dark-gray);
-      font-size: 1.12rem; font-style: italic; }
-    .article pre { background: var(--code-bg); color: var(--code-fg); border-radius: 8px;
-      padding: 1.25rem 1.4rem; overflow-x: auto; font-family: var(--font-mono);
-      font-size: 0.86rem; line-height: 1.6; margin: 0 0 1.6rem; box-shadow: var(--shadow); }
-    .article pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
-    .article hr { border: none; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
-    .article-cta { background: var(--light-gray); border: 1px solid var(--rule);
-      border-radius: 10px; padding: 1.5rem 1.75rem; margin: 2.5rem 0 0; }
-    .article-cta p { margin: 0; font-size: 0.98rem; }
-    .article-cta .cmds { font-family: var(--font-mono); font-size: 0.85rem;
-      display: block; margin-top: 0.75rem; color: var(--royal-blue); }
-    .article-back { display: inline-block; margin-bottom: 2rem; font-family: var(--font-mono);
-      font-size: 0.85rem; }
-    @media (max-width: 600px) { .article h1 { font-size: 1.8rem; } }
-  </style>
 </head>
 <body>
-  <header class="site-header">
-    <a href="/" class="brand">
-      <img src="/images/mo-logo-only.png" alt="" class="brand-mark">
-      <span class="brand-name">MetaObjects</span>
-    </a>
-    <nav>
-      <a href="/roadmap.html" class="nav-link">Roadmap</a>
-      <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link">GitHub</a>
-      <a href="/#ai" class="nav-link">For AI</a>
-      <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link nav-cta">Spec</a>
-    </nav>
-  </header>
+  <a class="skip" href="#main">Skip to the content</a>
 
-  <main>
-    <article class="article">
-      <a href="/" class="article-back">← metaobjects.dev</a>
+  <div class="field">
+    <header class="site-header">
+      <a href="/" class="brand">
+        <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#fff"/><path d="M8 21V10l7 7 7-7v11" fill="none" stroke="#3A5788" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">MetaObjects</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <nav id="site-nav" aria-label="Site">
+        <a href="/getting-started.html" class="nav-link">Get started</a>
+        <a href="/requirements.html" class="nav-link">Requirements</a>
+        <a href="/story.html" class="nav-link">Story</a>
+        <a href="/videos.html" class="nav-link">Videos</a>
+        <a href="/roadmap.html" class="nav-link">Roadmap</a>
+        <a href="/reference/" class="nav-link">Reference</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link">Spec</a>
+        <a href="/#ai" class="nav-link">For AI</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link nav-icon" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </nav>
+    </header>
 
-      <p class="article-eyebrow">Prompt construction · AI-era drift</p>
+    <div class="page-head">
+      <p class="crumbs">Prompt construction: AI-era drift</p>
       <h1>Prompts are code now, and OpenAI says so</h1>
-      <p class="article-meta">By <a href="https://dougmealing.com">Doug Mealing</a> · June 2026 · ~6 min read</p>
+      <p class="page-meta">By <a href="https://dougmealing.com">Doug Mealing</a>, June 2026. About 6 minutes to read.</p>
+    </div>
+  </div>
 
+  <main id="main" class="doc doc--index">
+    <details class="toc" open>
+      <summary>On this page <span class="now"></span></summary>
+      <ol>
+        <li><a href="#lesson">We already learned this lesson once</a></li>
+        <li><a href="#platforms">The prompt platforms don't type your variables</a></li>
+        <li><a href="#practice">What prompts-as-code looks like in practice</a></li>
+        <li><a href="#adopt">You don't have to replace your stack to do this</a></li>
+        <li><a href="#install">Install</a></li>
+      </ol>
+    </details>
+
+    <article class="doc-body prose">
       <p>On November 30, 2026, OpenAI is shutting down its managed Prompts API. Their <a href="https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object">migration guide</a> tells customers what to do instead:</p>
 
       <ul>
@@ -90,7 +81,7 @@
 
       <p>The first generation of prompt management treated prompts like CMS content: strings stored in someone else's cloud, edited in a dashboard and fetched at runtime. Its biggest backer is now walking away from that, and what it recommends instead (typed inputs, version control, build-time checks, cache-stable rendering) is how we already handle <strong>code</strong>.</p>
 
-      <h2>We already learned this lesson once</h2>
+      <h2 id="lesson">We already learned this lesson once</h2>
 
       <p>Twenty years ago, SQL scattered through string concatenation gave us injection bugs and data access that was hard to refactor, so we moved queries behind typed interfaces. Configuration scattered through environments gave us "works on my machine", so we moved it into declarative, versioned files.</p>
 
@@ -107,7 +98,7 @@
 
       <p>Almost no current tool does these.</p>
 
-      <h2>The prompt platforms don't type your variables</h2>
+      <h2 id="platforms">The prompt platforms don't type your variables</h2>
 
       <p>I went through the docs of every major prompt-management platform: Langfuse, LangSmith, PromptLayer, Agenta, Braintrust. They are good at what they were built for: versioned templates, deployment labels, A/B testing, dashboards and non-engineer editing.</p>
 
@@ -124,7 +115,7 @@
 
       <p>That last gap matters most, because prompt drift is almost never a prompt-only event. The field was renamed <em>in the domain model</em>, and the prompt was the surface nobody checked.</p>
 
-      <h2>What prompts-as-code looks like in practice</h2>
+      <h2 id="practice">What prompts-as-code looks like in practice</h2>
 
       <p><a href="/">MetaObjects</a> was built around this problem. It is an open-source (Apache 2.0) metadata standard: you declare your data model once, in plain YAML in your repo, and it generates idiomatic code in TypeScript, C#, Java, Kotlin, and Python — entities, schema, API routes, <em>and prompts</em>, all from the same model.</p>
 
@@ -132,7 +123,10 @@
 
       <p>A prompt declares its input as a typed payload, a value object whose members bind to the same entities that drive your database and API, so the prompt's shape is part of the model rather than a lookalike beside it. It names its text by a logical reference, so the text stays a versioned file in your repo rather than a row in someone's cloud:</p>
 
-      <pre class="example-code" data-snippet="showcase-prompt"></pre>
+      <figure class="code">
+        <figcaption><b class="lang">Model</b><span class="what">A typed payload bound to <code>Subscriber</code>, and the prompt that takes it</span></figcaption>
+        <pre class="example-code" data-snippet="showcase-prompt"></pre>
+      </figure>
 
       <p>Naming the members is what makes a prompt's cost visible. Fill a template from an untyped bag and the answer to &ldquo;what do we send this model?&rdquo; is <em>whatever the caller had lying around</em>. Someone passes the whole user object because it was in scope, thirty fields ride along on every call forever, and nothing records that it happened. When the payload is declared, <strong>adding a field to a prompt is a line in a pull request</strong>, with a name on it, in a review, next to the reason. Payload bloat shows up as a diff you approve or reject, not as a mystery you diagnose from a bill.</p>
 
@@ -142,7 +136,10 @@
 
       <p>Because the payload is <em>declared</em>, the build can check it. Rename <code>Subscriber.name</code> and the payload above cannot be left behind: <code>extends: Subscriber.name</code> stops resolving, so the rename is <em>forced</em> into it. What is not forced is the template still writing the old variable, and nothing else was watching that. <code>meta verify</code> says so and exits non-zero:</p>
 
-      <pre class="example-code" data-snippet="verify-transcript"></pre>
+      <figure class="code">
+        <figcaption><b class="lang">Output</b><span class="what"><code>meta verify</code>, with the template still writing the old variable</span></figcaption>
+        <pre class="example-code" data-snippet="verify-transcript"></pre>
+      </figure>
 
       <p>At that point a prompt stops being a string and becomes code: <strong>the renamed field is a build error</strong>, not a quality regression you discover three weeks later.</p>
 
@@ -150,7 +147,7 @@
 
       <p>The <em>traces</em> are typed too: LLM calls persist into your own database with the request and response as typed value objects (the same declared payload) instead of opaque JSON blobs. (And if you like your Langfuse dashboards, keep them: the recorder exports to Langfuse and OpenTelemetry while the typed copy lands in your DB.)</p>
 
-      <h2>You don't have to replace your stack to do this</h2>
+      <h2 id="adopt">You don't have to replace your stack to do this</h2>
 
       <p>You can adopt this alongside what you already run:</p>
 
@@ -162,21 +159,30 @@
 
       <p>This is the same move SQL and configuration made: a prompt's <em>inputs and outputs</em> become part of your type system, your build and your version control. Once AI writes half the code, keeping the pieces in agreement is the hard part, and noticing problems in a dashboard after the fact doesn't do that. OpenAI is now telling its customers the same thing.</p>
 
-      <div class="article-cta">
-        <p><strong>MetaObjects is Apache-2.0 open source, installable today in five languages.</strong>
-        <span class="cmds">npm i @metaobjectsdev/cli&nbsp;&nbsp;·&nbsp;&nbsp;pip install metaobjects&nbsp;&nbsp;·&nbsp;&nbsp;dotnet add package MetaObjects&nbsp;&nbsp;·&nbsp;&nbsp;Maven Central</span>
-        Start at <a href="/">metaobjects.dev</a> or read the <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec">spec</a>.</p>
-      </div>
+      <aside class="next note" id="install" aria-label="Install">
+        <p><strong>MetaObjects is Apache-2.0 open source, installable today in five languages.</strong></p>
+        <ul class="cmds">
+          <li><code>npm i @metaobjectsdev/cli</code></li>
+          <li><code>pip install metaobjects</code></li>
+          <li><code>dotnet add package MetaObjects</code></li>
+          <li>Maven Central</li>
+        </ul>
+        <p>Start at <a href="/">metaobjects.dev</a> or read the <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec">spec</a>.</p>
+      </aside>
     </article>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <p>
-        <strong>MetaObjects</strong> · <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a> · <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a> · <a href="/roadmap.html">Roadmap</a> · <a href="/llms.txt">llms.txt</a>
+      <p class="site-footer-links">
+        <strong>MetaObjects</strong>
+        <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a>
+        <a href="/roadmap.html">Roadmap</a>
+        <a href="/llms.txt">llms.txt</a>
       </p>
       <p class="site-footer-meta">
-        Commercial inquiries: <a href="https://metaobjects.com">metaobjects.com</a> · Created by <a href="https://dougmealing.com">Doug Mealing</a>
+        Led and maintained by <a href="https://dougmealing.com">Doug Mealing</a>. <a href="/#help">Contribute</a>. Paid help: <a href="https://metaobjects.com">metaobjects.com</a>
       </p>
     </div>
   </footer>

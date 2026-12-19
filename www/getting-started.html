@@ -52,7 +52,7 @@
     </div>
   </div>
 
-  <main id="main" class="doc gs">
+  <main id="main" class="doc doc--index">
     <details class="toc" open>
       <summary>On this page <span class="now"></span></summary>
       <ol>
@@ -70,9 +70,9 @@
       </ol>
     </details>
 
-    <div class="gs-body">
-    <section class="gs-sec" id="assess">
-      <h2><span class="num">0</span> <span>Already have an app? Assess it first — nothing to install</span></h2>
+    <div class="doc-body">
+    <section class="doc-sec" id="assess">
+      <h2 class="step"><span class="num">0</span> <span>Already have an app? Assess it first — nothing to install</span></h2>
       <p>Adopting into an existing codebase? Before you install anything, have your agent run the
         <strong>fit &amp; migration assessment</strong> against your repo. It's read-only and propose-only. A quick pass (5–30 minutes of agent time) reads your
         code, migrations and git history and answers in the conversation: how much of MetaObjects this project should
@@ -87,8 +87,8 @@
         straight to step 1.</p>
     </section>
 
-    <section class="gs-sec" id="install">
-      <h2><span class="num">1</span> <span>Install &amp; scaffold</span></h2>
+    <section class="doc-sec" id="install">
+      <h2 class="step"><span class="num">1</span> <span>Install &amp; scaffold</span></h2>
         <div class="gs-step">
           <h3>Set up the project and the agent context</h3>
           <p>Add the TypeScript CLI and scaffold the workspace. <code>meta init</code> also teaches your coding agent how to use MetaObjects:</p>
@@ -130,8 +130,8 @@ npx meta init</pre>
         </div>
     </section>
 
-    <section class="gs-sec" id="tell">
-      <h2><span class="num">2</span> <span>Then just tell it what you want</span></h2>
+    <section class="doc-sec" id="tell">
+      <h2 class="step"><span class="num">2</span> <span>Then just tell it what you want</span></h2>
       <p>You describe outcomes; Claude Code knows the
         MetaObjects way — <strong>change the model, generate the code</strong> — because the skills it loaded say so.
         You never ask it to hand-write a route or a table.</p>
@@ -161,8 +161,8 @@ npx meta init</pre>
         or just want to see it.</p>
     </section>
 
-    <section class="gs-sec" id="language">
-      <h2><span class="num">3</span> <span>Pick your language</span></h2>
+    <section class="doc-sec" id="language">
+      <h2 class="step"><span class="num">3</span> <span>Pick your language</span></h2>
       <p>The model is language-neutral — the same <code>metaobjects/</code> drives every port. You pick the
         toolchain for the language you ship. This guide uses TypeScript; swap the row for yours:</p>
       <div class="table-card"><table class="stack-table">
@@ -182,8 +182,8 @@ npx meta init</pre>
         so the bare goal finds it). <code>--generators</code> only narrows a run to names that list already holds.</p>
     </section>
 
-    <section class="gs-sec" id="model">
-      <h2><span class="num">4</span> <span>Author a model</span></h2>
+    <section class="doc-sec" id="model">
+      <h2 class="step"><span class="num">4</span> <span>Author a model</span></h2>
       <p>Whether the agent writes it or you do, a model is just a small file in <code>metaobjects/</code>.
         Here's the one from above — <code>metaobjects/meta.tasks.yaml</code>:</p>
       <figure class="code">
@@ -207,8 +207,8 @@ metadata:
         ignored.</p>
     </section>
 
-    <section class="gs-sec" id="generators">
-      <h2><span class="num">5</span> <span>Choose your generators</span></h2>
+    <section class="doc-sec" id="generators">
+      <h2 class="step"><span class="num">5</span> <span>Choose your generators</span></h2>
       <p>Ask the catalog what your model can generate. <code>--probe</code> runs every generator against
         <em>your</em> metadata and reports how many files each would emit:</p>
       <figure class="code">
@@ -292,8 +292,8 @@ export default defineConfig({
         prompt renderers and parsers. <code>meta eject form</code> is all it takes to own one.</p>
     </section>
 
-    <section class="gs-sec" id="generate">
-      <h2><span class="num">6</span> <span>Generate</span></h2>
+    <section class="doc-sec" id="generate">
+      <h2 class="step"><span class="num">6</span> <span>Generate</span></h2>
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">A real run</span></figcaption>
         <pre class="gs-code">$ npx meta gen
@@ -345,8 +345,8 @@ export const TaskInsertSchema = z.object({
       </figure>
     </section>
 
-    <section class="gs-sec" id="database">
-      <h2><span class="num">7</span> <span>Wire your database</span></h2>
+    <section class="doc-sec" id="database">
+      <h2 class="step"><span class="num">7</span> <span>Wire your database</span></h2>
       <p>The generated routes import a <code>db</code> from the module <code>dbImport</code> names —
         <code>src/db.ts</code> here. MetaObjects will not pick a driver for you: <code>@libsql/client</code>,
         <code>better-sqlite3</code>, <code>pg</code> and <code>postgres.js</code> are your call, not a dependency it adds
@@ -388,8 +388,8 @@ npx tsc --noEmit</pre>
       </figure>
     </section>
 
-    <section class="gs-sec" id="use">
-      <h2><span class="num">8</span> <span>Use it — and add your own logic</span></h2>
+    <section class="doc-sec" id="use">
+      <h2 class="step"><span class="num">8</span> <span>Use it — and add your own logic</span></h2>
       <p>Import the generated code into your app:</p>
       <figure class="code">
         <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/server.ts</code></span></figcaption>
@@ -424,8 +424,8 @@ $ curl -X POST localhost:3000/tasks -H <span class="s">'content-type: applicatio
         line.</p>
     </section>
 
-    <section class="gs-sec" id="sync">
-      <h2><span class="num">9</span> <span>Keep it in sync</span></h2>
+    <section class="doc-sec" id="sync">
+      <h2 class="step"><span class="num">9</span> <span>Keep it in sync</span></h2>
       <p>As the model evolves, <code>meta verify</code> fails the build the moment generated code, the
         database schema, or a prompt template drifts from it:</p>
       <figure class="code">
@@ -438,7 +438,7 @@ npx meta verify --db file:dev.sqlite    <span class="c"># live database schema v
         <a href="/llms.txt">metaobjects.dev/llms.txt</a> for version-pinned context.</p>
     </section>
 
-    <section class="gs-sec" id="deeper">
+    <section class="doc-sec" id="deeper">
       <h2>Go deeper</h2>
       <div class="btn-row">
         <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="btn btn-primary">Read the spec</a>

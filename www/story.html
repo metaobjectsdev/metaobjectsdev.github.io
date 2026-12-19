@@ -1,18 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>25 years in production. Now AI-first. — The MetaObjects story | MetaObjects</title>
   <meta name="description" content="MetaObjects was built in 2001 and run in production for 25 years across secure messaging, payments, online gaming, and pharmaceutical-regulatory systems. Set aside in 2022, it's back, rebuilt AI-first, and I'm talking about it publicly.">
-
+  <meta name="theme-color" content="#3A5788">
   <link rel="icon" href="/images/mo-logo-only.png" type="image/png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/site.js" defer></script>
 
   <meta property="og:title" content="25 years in production. Now AI-first. — The MetaObjects story">
   <meta property="og:description" content="Built in 2001, in production for 25 years across real systems, set aside in 2022, and now rebuilt AI-first.">
@@ -21,55 +20,55 @@
   <meta property="og:image" content="https://metaobjects.dev/images/mo-logo.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://metaobjects.dev/story.html">
-
-  <style>
-    /* Story prose styles — scoped, mirrors the article page; do not touch shared landing styles */
-    .article { max-width: var(--reading-width); margin: 0 auto; padding: 3.5rem 1.5rem 4rem; }
-    .article-eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.04em;
-      text-transform: uppercase; color: var(--medium-gray); margin: 0 0 0.75rem; }
-    .article h1 { font-size: 2.4rem; line-height: 1.15; color: var(--primary-blue);
-      margin: 0 0 1rem; letter-spacing: -0.02em; }
-    .article-meta { font-size: 0.92rem; color: var(--medium-gray); margin: 0 0 2.5rem;
-      padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
-    .article-meta a { font-weight: 600; }
-    .article p { margin: 0 0 1.25rem; }
-    .article strong { color: var(--primary-blue); }
-    .article blockquote { margin: 1.6rem 0; padding: 0.4rem 0 0.4rem 1.4rem;
-      border-left: 3px solid var(--accent-gold); color: var(--dark-gray);
-      font-size: 1.12rem; font-style: italic; }
-    .article-cta { background: var(--light-gray); border: 1px solid var(--rule);
-      border-radius: 10px; padding: 1.5rem 1.75rem; margin: 2.75rem 0 0;
-      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-    .article-cta p { margin: 0; flex: 1 1 100%; font-size: 0.98rem; color: var(--dark-gray); }
-    .article-back { display: inline-block; margin-bottom: 2rem; font-family: var(--font-mono);
-      font-size: 0.85rem; }
-    @media (max-width: 600px) { .article h1 { font-size: 1.8rem; } }
-  </style>
 </head>
 <body>
-  <header class="site-header">
-    <a href="/" class="brand">
-      <img src="/images/mo-logo-only.png" alt="" class="brand-mark">
-      <span class="brand-name">MetaObjects</span>
-    </a>
-    <nav>
-      <a href="/getting-started.html" class="nav-link">Get started</a>
-      <a href="/videos.html" class="nav-link">Videos</a>
-      <a href="/roadmap.html" class="nav-link">Roadmap</a>
-      <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link">GitHub</a>
-      <a href="/#ai" class="nav-link">For AI</a>
-      <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link nav-cta">Spec</a>
-    </nav>
-  </header>
+  <a class="skip" href="#main">Skip to the content</a>
 
-  <main>
-    <article class="article">
-      <a href="/" class="article-back">← metaobjects.dev</a>
+  <div class="field">
+    <header class="site-header">
+      <a href="/" class="brand">
+        <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#fff"/><path d="M8 21V10l7 7 7-7v11" fill="none" stroke="#3A5788" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">MetaObjects</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <nav id="site-nav" aria-label="Site">
+        <a href="/getting-started.html" class="nav-link">Get started</a>
+        <a href="/requirements.html" class="nav-link">Requirements</a>
+        <a href="/story.html" class="nav-link" aria-current="page">Story</a>
+        <a href="/videos.html" class="nav-link">Videos</a>
+        <a href="/roadmap.html" class="nav-link">Roadmap</a>
+        <a href="/reference/" class="nav-link">Reference</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link">Spec</a>
+        <a href="/#ai" class="nav-link">For AI</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link nav-icon" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </nav>
+    </header>
 
-      <p class="article-eyebrow">The story</p>
+    <div class="page-head">
+      <p class="crumbs">The story</p>
       <h1>25 years in production. Now AI-first.</h1>
-      <p class="article-meta">By <a href="https://dougmealing.com">Doug Mealing</a> · 2001–2026</p>
+      <p class="page-meta">By <a href="https://dougmealing.com">Doug Mealing</a>, 2001–2026</p>
+    </div>
+  </div>
 
+  <main id="main" class="doc doc--index story">
+    <aside class="rail" aria-labelledby="dates">
+      <h2 class="rail-title" id="dates">The dates</h2>
+      <ol class="timeline">
+        <li><b>2001</b> Built, to generate the plumbing every project repeated</li>
+        <li><b>2012</b> On Maven Central</li>
+        <li><b>2016</b> On GitHub, Apache-2.0</li>
+        <li><b>2022</b> Set aside</li>
+        <li><b>2026</b> Rebuilt AI-first. 1.0 shipped on 9 September</li>
+      </ol>
+    </aside>
+
+    <article class="doc-body prose">
       <p>I built MetaObjects in 2001 because the same plumbing repeated on every project: persistence, DAOs, DTOs, form bindings, validation, the MVC wiring. The ORMs that would later take part of that off our plates didn't exist yet. So I built one thing that read a single metadata model and generated the whole stack around it. You define the entity once and the generators produce the layers.</p>
 
       <p>I never marketed it. For 25 years it was how I shipped quickly and kept systems consistent as they grew. It shipped a Salesforce-integrated secure-messaging platform, a credit-card processing gateway, and a high-uptime online poker system. It ran <strong>pharmaceutical regulatory software</strong> at enterprise scale, customized per customer by overlaying metadata, with no code changes. One approach became a <strong>US patent</strong>.</p>
@@ -79,22 +78,28 @@
       <p>Then I started using AI to write code, and it <strong>drifted</strong>. Each piece looked right on its own, but across the system it used different field names for the same concept, types that changed at every boundary, and APIs that sounded plausible and didn't exist. The vendors didn't fix it. That's when I realized I'd been looking at the wrong problem in 2022. Generating code was never the hard part. Keeping it <strong>coherent as a system grows</strong> was. A shared model does that, and AI turns out to be a far better consumer of metadata than humans ever were.</p>
 
       <p>So MetaObjects is back, rebuilt AI-first. Earlier versions were already open source (on Maven Central from 2012, on GitHub under Apache-2.0 from 2016); what's new is the AI-first rebuild, and that I'm talking about it publicly. 1.0 shipped on 2026-09-09, on npm, PyPI, NuGet and Maven Central. This is how I build now: fast, with heavy AI assistance, across a whole family of products. That is the situation that wrecks consistency, and MetaObjects is what keeps mine consistent. I define the model once, generate every layer from it, and let drift break the build. My other products run on it.</p>
-
-      <div class="article-cta">
-        <p>The full origin story (25 years, the production systems, the AI-drift turning point) is on my site.</p>
-        <a href="https://dougmealing.com/writing/metaobjects-ai-drift/" class="btn btn-secondary">Read the full origin essay →</a>
-        <a href="/getting-started.html" class="btn btn-primary">Get started →</a>
-      </div>
     </article>
+
+    <aside class="next note" aria-label="Read on">
+      <p>The full origin story (25 years, the production systems, the AI-drift turning point) is on my site.</p>
+      <div class="btn-row">
+        <a href="/getting-started.html" class="btn btn-primary">Get started</a>
+        <a href="https://dougmealing.com/writing/metaobjects-ai-drift/" class="btn btn-secondary">Read the full origin essay</a>
+      </div>
+    </aside>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <p>
-        <strong>MetaObjects</strong> · <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a> · <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a> · <a href="/roadmap.html">Roadmap</a> · <a href="/llms.txt">llms.txt</a>
+      <p class="site-footer-links">
+        <strong>MetaObjects</strong>
+        <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a>
+        <a href="/roadmap.html">Roadmap</a>
+        <a href="/llms.txt">llms.txt</a>
       </p>
       <p class="site-footer-meta">
-        Commercial inquiries: <a href="https://metaobjects.com">metaobjects.com</a> · Created by <a href="https://dougmealing.com">Doug Mealing</a>
+        Led and maintained by <a href="https://dougmealing.com">Doug Mealing</a>. <a href="/#help">Contribute</a>. Paid help: <a href="https://metaobjects.com">metaobjects.com</a>
       </p>
     </div>
   </footer>
