@@ -130,7 +130,7 @@
 
       <p>Naming the members is what makes a prompt's cost visible. Fill a template from an untyped bag and the answer to &ldquo;what do we send this model?&rdquo; is <em>whatever the caller had lying around</em>. Someone passes the whole user object because it was in scope, thirty fields ride along on every call forever, and nothing records that it happened. When the payload is declared, <strong>adding a field to a prompt is a line in a pull request</strong>, with a name on it, in a review, next to the reason. Payload bloat shows up as a diff you approve or reject, not as a mystery you diagnose from a bill.</p>
 
-      <p>From that one declaration you get a generated, typed <code>render</code> function per language, deterministic and byte-identical across all five ports (a shared conformance corpus checks it), so snapshot tests pass and your exact-prefix prompt cache stays warm. Nothing reformats your prompt behind your back.</p>
+      <p>From that one declaration you get a generated, typed <code>render</code> function per language, deterministic and byte-identical across all six ports (a shared conformance corpus checks it), so snapshot tests pass and your exact-prefix prompt cache stays warm. Nothing reformats your prompt behind your back.</p>
 
       <p>The cache is worth spelling out, because a broken one has no symptom. Provider prompt caching matches your prompt <em>from the first byte</em>, and the first byte that differs ends the match — everything after it is billed as new input, where a hit would have cost up to about a tenth as much. So a reordered key, a trailing space, or a template helper that starts pretty-printing does not throw, does not return a worse answer, and does not show up in a log or a test. <strong>It shows up on the invoice four weeks later, as a number nobody can attribute to a change.</strong> Deterministic rendering rules out that class of bug.</p>
 
@@ -160,12 +160,13 @@
       <p>This is the same move SQL and configuration made: a prompt's <em>inputs and outputs</em> become part of your type system, your build and your version control. Once AI writes half the code, keeping the pieces in agreement is the hard part, and noticing problems in a dashboard after the fact doesn't do that. OpenAI is now telling its customers the same thing.</p>
 
       <aside class="next note" id="install" aria-label="Install">
-        <p><strong>MetaObjects is Apache-2.0 open source, installable today in five languages.</strong></p>
+        <p><strong>MetaObjects is Apache-2.0 open source, installable today in six languages.</strong></p>
         <ul class="cmds">
           <li><code>npm i @metaobjectsdev/cli</code></li>
           <li><code>pip install metaobjects</code></li>
           <li><code>dotnet add package MetaObjects</code></li>
           <li>Maven Central</li>
+          <li><code>cargo install metaobjects-cli</code></li>
         </ul>
         <p>Start at <a href="/">metaobjects.dev</a> or read the <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec">spec</a>.</p>
       </aside>

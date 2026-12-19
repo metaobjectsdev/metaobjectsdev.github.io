@@ -48,7 +48,7 @@
         for tasks,"</em> <em>"add a priority field and update everything."</em> Because <code>meta&nbsp;init</code> installs
         the MetaObjects skills, it knows the model is the source of truth. It edits the model, picks the generators the
         job needs, and <strong>generates the code</strong>; it never hand-writes the boilerplate. Every command and
-        output below was run and checked against <code>@metaobjectsdev/cli@1.1.4</code>.</p>
+        output below was run and checked against <code>@metaobjectsdev/cli@1.3.4</code>.</p>
     </div>
   </div>
 
@@ -107,9 +107,10 @@ npx meta init</pre>
 │   └── meta.common.json         <span class="c">#   empty starter file (shared abstracts)</span>
 ├── codegen/generators/          <span class="c"># ← EMPTY on purpose — generators you choose</span>
 ├── metaobjects.config.ts        <span class="c"># ← dialect, and generators: [] until you pick</span>
-├── tsconfig.codegen.json        <span class="c"># typechecks the generators you own</span>
-├── CLAUDE.md                    <span class="c"># wired to auto-load the context below</span>
-├── .metaobjects/                <span class="c"># tool state + agent docs (AGENTS.md, CLAUDE.md)</span>
+├── AGENTS.md                    <span class="c"># both wired to auto-load the context below,</span>
+├── CLAUDE.md                    <span class="c">#   whichever your agent reads</span>
+├── .gitignore                   <span class="c"># node_modules, local SQLite files, build output</span>
+├── .metaobjects/                <span class="c"># tool state + the agent context (AGENTS.md)</span>
 └── .claude/skills/              <span class="c"># six skills your agent now has:</span>
     ├── metaobjects-authoring/   <span class="c">#   write &amp; edit models</span>
     ├── metaobjects-codegen/     <span class="c">#   choose generators, run codegen</span>
@@ -118,14 +119,17 @@ npx meta init</pre>
     ├── metaobjects-verify/      <span class="c">#   drift checks</span>
     └── metaobjects-audit/       <span class="c">#   check adoption depth</span></pre>
           </figure>
-          <p>It also sets <code>"type": "module"</code> in <code>package.json</code>: everything
-            MetaObjects scaffolds and generates is ESM.</p>
+          <p>It also makes two changes to <code>package.json</code>. It sets <code>"type": "module"</code>,
+            because everything MetaObjects scaffolds and generates is ESM. And it adds
+            <code>@libsql/kysely-libsql</code>, the SQLite driver <code>meta migrate</code> and
+            <code>meta verify --db</code> use, which your next <code>npm i</code> fetches.</p>
           <p><strong>Nothing is generated yet, and that is deliberate.</strong> MetaObjects doesn't decide which
             code your application needs. You do, or the agent working in your repo does. <code>meta init</code>
-            says so on its way out:</p>
+            says so before it lists the next steps:</p>
           <figure class="code">
-            <figcaption><span class="lang">Output</span> <span class="what">The closing line of <code>meta init</code></span></figcaption>
-            <pre class="gs-code">codegen/generators/ is EMPTY on purpose: no code is generated until you choose it.</pre>
+            <figcaption><span class="lang">Output</span> <span class="what">What <code>meta init</code> reports</span></figcaption>
+            <pre class="gs-code">Initialized metaobjects/ + .metaobjects/ + metaobjects.config.ts
+codegen/generators/ is EMPTY on purpose: no code is generated until you choose it.</pre>
           </figure>
         </div>
     </section>
@@ -172,14 +176,17 @@ npx meta init</pre>
           <tr><td>C# / .NET</td><td><code>dotnet tool install --global MetaObjects.Cli</code>, then <code>dotnet meta init</code></td><td><code>dotnet meta gen ./metaobjects --out ./Generated --namespace App</code></td></tr>
           <tr><td>Java / Kotlin</td><td><code>com.metaobjects:metaobjects-maven-plugin</code> (Maven Central)</td><td><code>mvn metaobjects:generate</code></td></tr>
           <tr><td>Python (3.11+)</td><td><code>pip install metaobjects</code></td><td><code>metaobjects gen</code></td></tr>
+          <tr><td>Rust</td><td><code>cargo install metaobjects-cli</code>, then <code>cargo meta init</code></td><td><code>cargo meta gen</code></td></tr>
         </tbody>
       </table></div>
-      <p>Every port works the same way: <strong>nothing is generated until you name the generators you
-        want</strong>. There is no default suite to switch off. <code>--list</code> is the catalog in the TypeScript and C# CLIs. Each port keeps the
+      <p>Every port runs the generators you list, and only those. In TypeScript, C#, Java, Kotlin and Python
+        <strong>nothing is generated until you name the generators you want</strong>: there is no default suite to
+        switch off. <code>--list</code> is the catalog in the TypeScript, C# and Rust CLIs. Each port keeps the
         list you chose in a file you own: <code>generators</code> in <code>metaobjects.config.ts</code> (TypeScript),
         <code>codegen/Generators.cs</code> (C#, which <code>dotnet meta init</code> writes empty), <code>metaobjects.config.yaml</code>
-        (Python), and the plugin's <code>&lt;generators&gt;</code> in your <code>pom.xml</code> (Java and Kotlin, set at plugin level
-        so the bare goal finds it). <code>--generators</code> only narrows a run to names that list already holds.</p>
+        (Python), the plugin's <code>&lt;generators&gt;</code> in your <code>pom.xml</code> (Java and Kotlin, set at plugin level
+        so the bare goal finds it), and <code>metaobjects.config.json</code> (Rust, where <code>cargo meta init</code> writes a
+        starting list and deleting a line stops that generator). <code>--generators</code> only narrows a run to names that list already holds.</p>
     </section>
 
     <section class="doc-sec" id="model">
@@ -215,47 +222,70 @@ metadata:
         <figcaption><span class="lang">Shell</span> <span class="what">The generator catalog, run against your model</span></figcaption>
         <pre class="gs-code">$ npx meta gen --list --probe
 Generator catalog — nothing runs until you wire it in `generators: [...]`.
-Each generator is a reference helper, not a guarantee: `meta eject &lt;name&gt;` copies it into
-your repo and the copy is yours to change. What MetaObjects guarantees (migrate, verify,
-render) is not a generator and is not listed here.
+Each generator is a reference helper, not a guarantee. Import it from its package to run
+it as shipped, or `meta eject &lt;name&gt;` to copy it into your repo and change what it emits.
+What MetaObjects guarantees (migrate, verify, render) is not a generator and is not
+listed here.
+<span class="c"># … what to do when your database or framework is not in the list</span>
 
 model  —  the entity modules and the constants beside them
-  barrel             —  Single index.ts re-exporting every generated entity module.  [would emit 1]
-                        requires: entity
-  entity             —  Per-entity Drizzle table + typed model module (the entity module).  [would emit 1]
-  names              —  Per-entity physical database name constants (table/view, schema, columns).  [would emit 1]
+  barrel               —  Single index.ts re-exporting every generated entity module.  [would emit 1]
+                          requires: entity
+                          import { barrel } from "@metaobjectsdev/codegen-ts/generators";
+<span class="c">  # … contract-types</span>
+  entity               —  Per-entity Drizzle table + typed model module (the entity module).  [would emit 1]
+                          import { entityFile } from "@metaobjectsdev/codegen-ts/generators";
+  names                —  Per-entity physical database name constants (table/view, schema, columns).  [would emit 1]
+                          import { namesFile } from "@metaobjectsdev/codegen-ts/generators";
+<span class="c">  # … rules-names</span>
 persistence  —  how rows are read and written
-  queries            —  Per-entity typed query helpers (findById/create/...).  [would emit 1]
-                        requires: entity
+<span class="c">  # … prisma-schema</span>
+  queries              —  Per-entity typed query helpers (findById/create/...).  [would emit 1]
+                          requires: entity
+                          import { queriesFile } from "@metaobjectsdev/codegen-ts/generators";
+<span class="c"># … the service layer</span>
 api  —  the HTTP surface — pick ONE framework
-  routes             —  Per-entity Fastify CRUD routes (drizzle-fastify mountCrudRoutes).  [fastify, would emit 1 once dbImport is set]
-                        requires: entity
-  routes-hono        —  Per-entity Hono CRUD routes (runtime-ts/hono mountCrudRoutes).  [hono, would emit 1]
-<span class="c"># … client, docs and capability generators, then the ai and iam libraries</span></pre>
+<span class="c">  # … contract-schema (JSON Schema), openapi (one OpenAPI 3.1 document), report-export</span>
+  routes               —  Per-entity Fastify CRUD routes (drizzle-fastify mountCrudRoutes).  [fastify, would emit 1 once dbImport is set]
+                          requires: entity
+                          import { routesFile } from "@metaobjectsdev/codegen-ts/generators";
+  routes-hono          —  Per-entity Hono CRUD routes (runtime-ts/hono mountCrudRoutes).  [hono, would emit 1]
+                          requires: entity
+                          import { routesFileHono } from "@metaobjectsdev/codegen-ts/generators";
+<span class="c"># … the service routes, the client, docs and capability generators, then the ai and iam libraries</span></pre>
       </figure>
       <p>That is the layout you see in a terminal. When stdout is not a terminal (piped, or run by an
         agent), <code>meta gen --list</code> prints a structured format instead; pass <code>--format text</code> to get
         the layout above, or <code>--format json</code> for JSON. <code>meta eject</code> behaves the same way.</p>
-      <p>Take the ones you want. <code>meta eject</code> copies each into
-        <code>codegen/generators/</code> and tells you exactly how to wire it:</p>
+      <p>Each row prints the import that runs that generator as shipped. This guide takes the other
+        path the header names, because it is the one that makes the output yours to change:
+        <code>meta eject</code> copies each generator into <code>codegen/generators/</code> and tells you exactly
+        how to wire it:</p>
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">Copy the generators you want into your repo</span></figcaption>
         <pre class="gs-code">$ npx meta eject entity queries routes names barrel
 Ejected "entity" -> codegen/generators/entity.ts. You own it now (ADR-0034 scaffold-and-own).
 In metaobjects.config.ts, "entityFile" must resolve to this file:
   import { entityFile } from "./codegen/generators/entity.js";
+<span class="c"># … what to change if the config already imports it, and what the file needs installed</span>
+The code this generator calls to write its output is yours too: its template modules are in codegen/templates/, not in the codegen package. What stays in the package is the engine (the generator base, the model walks, the naming and type-mapping tables).
+  Copied 24 file(s) into codegen/templates/ (from the installed package; only their import lines differ).
 <span class="c"># … the same for queries, routes, names and barrel; for routes also:</span>
 The code this generator emits imports its HTTP adapter from codegen/runtime/, not from @metaobjectsdev/runtime-ts: the adapter, filter parser, error envelopes and pagination are yours too.
+  Copied 21 file(s) into codegen/runtime/ (verbatim from the installed package).
 
 Install what the ejected generators and their output need:
-<span class="c">  # … the packages below</span>
-These generators read config: apiPrefix, collectionNameOverrides, dbImport, dialect, extStyle, outputLayout, …</pre>
+  npm i -D @metaobjectsdev/codegen-ts@^1.3.4 @types/qs@^6.9.0 &amp;&amp; npm i @metaobjectsdev/metadata@^1.3.4 'drizzle-orm@&gt;=0.36.0 &lt;1.0.0' 'fastify@&gt;=5.0.0 &lt;6.0.0' qs@^6.13.0 'zod@&gt;=3.23.0 &lt;5.0.0'
+These generators read config: apiPrefix, collectionNameOverrides, dbImport, dialect, extStyle, outputLayout, pluralizeCollections, providedEnumModule — set them in metaobjects.config.ts beside `generators`.</pre>
       </figure>
       <p>Those five files are plain TypeScript in your repo, and <strong>yours to
         edit</strong>. <code>meta gen</code> runs those local copies, not the ones inside the package, so changing
-        the shape of the generated code is an ordinary edit to a file you own. Ejecting <code>routes</code> also copies
+        the shape of the generated code is an ordinary edit to a file you own. Eject copies the template modules
+        they call into <code>codegen/templates/</code>, and ejecting <code>routes</code> also copies
         the HTTP adapter the routes call (mount helpers, filter parser, error envelopes, pagination) into
-        <code>codegen/runtime/</code>, so that code is yours too. Install what they all import:</p>
+        <code>codegen/runtime/</code>, so that code is yours too. The first eject also writes
+        <code>tsconfig.codegen.json</code>, which typechecks the generators you own. Install what they all import,
+        with the compiler for the typecheck in step 7:</p>
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">Install what the generators import</span></figcaption>
         <pre class="gs-code">npm i -D <span class="s">@metaobjectsdev/codegen-ts</span> <span class="s">@types/qs</span> <span class="s">typescript</span>
@@ -276,6 +306,7 @@ import { barrel } from <span class="s">"./codegen/generators/barrel.js"</span>;
 export default defineConfig({
   outDir:    <span class="s">"src/generated"</span>,
   dialect:   <span class="s">"sqlite"</span>,    <span class="c">// sqlite | postgres | d1</span>
+  outputLayout: <span class="s">"package"</span>, <span class="c">// one directory per metadata package: src/generated/app/</span>
   extStyle:  <span class="s">"js"</span>,        <span class="c">// ".js" import suffixes — right for Node ESM + tsc</span>
   dbImport:  <span class="s">"../db"</span>,     <span class="c">// where the generated routes import `db` from</span>
   apiPrefix: <span class="s">""</span>,          <span class="c">// set to "/api" to mount the routes under /api</span>
@@ -297,17 +328,21 @@ export default defineConfig({
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">A real run</span></figcaption>
         <pre class="gs-code">$ npx meta gen
+meta: 5 owned generator copies are the shipped reference, unchanged (entity, queries, routes, barrel, names): they will miss the fixes later releases make. `meta eject --undo` removes them and prints the import to restore.
 meta gen — sqlite, src/generated
 
-  <span class="n">NEW</span>        src/generated/Task.ts
-  <span class="n">NEW</span>        src/generated/Task.queries.ts
-  <span class="n">NEW</span>        src/generated/Task.routes.ts
-  <span class="n">NEW</span>        src/generated/Task.names.ts
+  <span class="n">NEW</span>        src/generated/app/Task.ts
+  <span class="n">NEW</span>        src/generated/app/Task.queries.ts
+  <span class="n">NEW</span>        src/generated/app/Task.routes.ts
+  <span class="n">NEW</span>        src/generated/app/Task.names.ts
   <span class="n">NEW</span>        src/generated/index.ts
 
   5 written</pre>
       </figure>
-      <p>That's a real run. You get four things per entity (plus a barrel):</p>
+      <p>That's a real run. Its first line is a reminder, not an error: a copy you never edit misses the
+        fixes later releases make, so keep the copies you mean to change and run the rest as shipped from
+        their package. You get four things per entity, in a directory named for the model's package
+        (<code>app</code>), plus a barrel:</p>
       <ul>
         <li><code>Task.ts</code> — the <strong>entity</strong>: a Drizzle table, Zod insert/update schemas, a typed
           <code>Task</code> constants object (fields, labels, validation rules), and filter/sort allowlists.</li>
@@ -317,30 +352,21 @@ meta gen — sqlite, src/generated
         <li><code>Task.names.ts</code> — the physical table and column names, as constants.</li>
       </ul>
       <figure class="code">
-        <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/generated/Task.ts</code>, an excerpt</span></figcaption>
-        <pre class="gs-code"><span class="c">// src/generated/Task.ts  (excerpt — real output)</span>
-export const tasks = sqliteTable(
-  TaskNames.sources.primary.table,
-  {
-    id: integer(TaskNames.fields.id.column).primaryKey({ autoIncrement: true }),
-    title: text(TaskNames.fields.title.column).notNull(),
-    status: text(TaskNames.fields.status.column, {
-      enum: [<span class="s">"open"</span>, <span class="s">"active"</span>, <span class="s">"done"</span>] as const,
-    }),
-    createdAt: text(TaskNames.fields.createdAt.column)
-      .notNull()
-      .$defaultFn(() =&gt; new Date().toISOString()),
-  },
-  <span class="c">// … plus a CHECK constraint on status</span>
-);
+        <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/generated/app/Task.ts</code>, an excerpt</span></figcaption>
+        <pre class="gs-code"><span class="c">// src/generated/app/Task.ts  (excerpt — real output)</span>
+export const tasks = sqliteTable(TaskNames.sources.primary.table, {
+  id: integer(TaskNames.fields.id.column).primaryKey({ autoIncrement: true }),
+  title: text(TaskNames.fields.title.column).notNull(),
+  status: text(TaskNames.fields.status.column, { enum: [<span class="s">"open"</span>, <span class="s">"active"</span>, <span class="s">"done"</span>] as const }),
+  createdAt: text(TaskNames.fields.createdAt.column).notNull().$defaultFn(() =&gt; new Date().toISOString()),
+}, (table) =&gt; [
+  <span class="c">// … a CHECK constraint on status</span>
+]);
 
 export const TaskInsertSchema = z.object({
   title: z.string().min(1).max(120),
   status: z.enum([<span class="s">"open"</span>, <span class="s">"active"</span>, <span class="s">"done"</span>]).optional(),
-  createdAt: z
-    .string()
-    .optional()
-    .transform(() =&gt; new Date().toISOString()),
+  createdAt: z.string().optional().transform(() =&gt; new Date().toISOString()),
 });</pre>
       </figure>
     </section>
@@ -348,9 +374,10 @@ export const TaskInsertSchema = z.object({
     <section class="doc-sec" id="database">
       <h2 class="step"><span class="num">7</span> <span>Wire your database</span></h2>
       <p>The generated routes import a <code>db</code> from the module <code>dbImport</code> names —
-        <code>src/db.ts</code> here. MetaObjects will not pick a driver for you: <code>@libsql/client</code>,
-        <code>better-sqlite3</code>, <code>pg</code> and <code>postgres.js</code> are your call, not a dependency it adds
-        behind your back. So that file is yours to write:</p>
+        <code>src/db.ts</code> here. MetaObjects does not pick your application's driver: <code>@libsql/client</code>,
+        <code>better-sqlite3</code>, <code>pg</code> and <code>postgres.js</code> are your call. (The
+        <code>@libsql/kysely-libsql</code> that <code>meta init</code> added is what its own
+        <code>migrate</code> and <code>verify --db</code> connect with.) So that file is yours to write:</p>
       <figure class="code">
         <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/db.ts</code></span></figcaption>
         <pre class="gs-code">$ npm i <span class="s">@libsql/client</span>
@@ -373,13 +400,13 @@ meta migrate — sqlite, file:dev.sqlite
   Changes: 1 create-table
 
   Written:
-    .metaobjects/migrations/&lt;timestamp&gt;-init/up.sql
-    .metaobjects/migrations/&lt;timestamp&gt;-init/down.sql
+    /path/to/your-project/.metaobjects/migrations/&lt;timestamp&gt;-init/up.sql
+    /path/to/your-project/.metaobjects/migrations/&lt;timestamp&gt;-init/down.sql
 
 migrate: applied 1 migration(s): &lt;timestamp&gt;-init</pre>
       </figure>
       <p>Now that <code>src/db.ts</code> exists, typecheck everything: create a <code>tsconfig.json</code> once and run the compiler.
-        <code>meta init</code> only scaffolds <code>tsconfig.codegen.json</code>, which covers the generators you own,
+        The <code>tsconfig.codegen.json</code> that <code>meta eject</code> wrote covers the generators you own,
         not <code>src/</code>:</p>
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">Typecheck</span></figcaption>
@@ -395,7 +422,7 @@ npx tsc --noEmit</pre>
         <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/server.ts</code></span></figcaption>
         <pre class="gs-code"><span class="c">// src/server.ts — run it with: npx tsx src/server.ts (npx fetches tsx on first use)</span>
 import Fastify from <span class="s">"fastify"</span>;
-import { taskRoutes } from <span class="s">"./generated/Task.routes.js"</span>;
+import { taskRoutes } from <span class="s">"./generated/app/Task.routes.js"</span>;
 
 const app = Fastify();
 app.register(taskRoutes);   <span class="c">// GET/POST/PATCH/DELETE /tasks, validated</span>
@@ -405,7 +432,7 @@ await app.listen({ port: 3000 });</pre>
         <figcaption><span class="lang">Shell</span> <span class="what">Call the generated endpoints</span></figcaption>
         <pre class="gs-code">$ curl -X POST localhost:3000/tasks -H <span class="s">'content-type: application/json'</span> \
     -d <span class="s">'{"title":"Write the page","status":"open"}'</span>
-{"id":1,"title":"Write the page","status":"open","createdAt":"2026-09-26T14:08:05.053Z"}
+{"id":1,"title":"Write the page","status":"open","createdAt":"2026-12-19T11:26:06.454Z"}
 
 $ curl -X POST localhost:3000/tasks -H <span class="s">'content-type: application/json'</span> -d <span class="s">'{"status":"nope"}'</span>
 {"error":"validation","issues":[{"expected":"string","code":"invalid_type","path":["title"], <span class="c">…</span></pre>
@@ -429,10 +456,10 @@ $ curl -X POST localhost:3000/tasks -H <span class="s">'content-type: applicatio
       <p>As the model evolves, <code>meta verify</code> fails the build the moment generated code, the
         database schema, or a prompt template drifts from it:</p>
       <figure class="code">
-        <figcaption><span class="lang">Shell</span> <span class="what">The three checks</span></figcaption>
-        <pre class="gs-code">npx meta verify                         <span class="c"># the prompt-template gate (the default when no gate is named)</span>
-npx meta verify --codegen               <span class="c"># generated code vs the model</span>
-npx meta verify --db file:dev.sqlite    <span class="c"># live database schema vs the model</span></pre>
+        <figcaption><span class="lang">Shell</span> <span class="what">The checks</span></figcaption>
+        <pre class="gs-code">npx meta verify                         <span class="c"># the default: generated code, templates and requirements</span>
+npx meta verify --codegen               <span class="c"># generated code vs the model, on its own</span>
+npx meta verify --db file:dev.sqlite    <span class="c"># live database schema vs the model (never part of the default)</span></pre>
       </figure>
       <p>Using a different assistant than Claude Code? Point it at
         <a href="/llms.txt">metaobjects.dev/llms.txt</a> for version-pinned context.</p>

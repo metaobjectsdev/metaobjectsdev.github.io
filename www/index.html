@@ -75,7 +75,7 @@
             </ul>
           </details>
         </div>
-        <p class="facts">Open source under <strong>Apache 2.0</strong>. Generates <strong>TypeScript, Java, Kotlin, C# and Python</strong>, plus the SQL schema they share.</p>
+        <p class="facts">Open source under <strong>Apache 2.0</strong>. Generates <strong>TypeScript, Java, Kotlin, C#, Python and Rust</strong>, plus the SQL schema they share.</p>
       </div>
     </div>
   </div>
@@ -221,7 +221,7 @@
               OpenAPI and TypeSpec keep an API contract honest. They don't reach the database schema behind it, or the prompts your LLM features fill from the same data, and rules files and Markdown specs only tell an agent what should be true: nothing fails when the code stops matching them. So one field change still touches the migration, the API types in each language and the prompt inputs, and a coding agent working in one of them can't see the others.
             </p>
             <p>
-              MetaObjects puts them in one typed model: the data, the API contract, the prompt payloads, and the features the software is supposed to have. Each app generates its types, validators and routes from it, in its own language, and in TypeScript the routes, forms and hooks import <code>@metaobjectsdev</code> packages, all Apache&nbsp;2.0; the same model drives migrations and the live-database check. Each app's <code>verify</code> step fails CI when its generated code, a prompt template or a declared feature no longer matches, and the Node <code>meta verify --db</code> does the same for the database in any language. If partners call your API, keep OpenAPI and <code>oasdiff</code> at that edge: MetaObjects does not export OpenAPI yet, and it does not compare a change with your last release.
+              MetaObjects puts them in one typed model: the data, the API contract, the prompt payloads, and the features the software is supposed to have. Each app generates its types, validators and routes from it, in its own language, and in TypeScript the routes, forms and hooks import <code>@metaobjectsdev</code> packages, all Apache&nbsp;2.0; the same model drives migrations and the live-database check. Each app's <code>verify</code> step fails CI when its generated code, a prompt template or a declared feature no longer matches, and the Node <code>meta verify --db</code> does the same for the database in any language. If partners call your API, the <code>openapi</code> generator (TypeScript, since 1.3.0) writes an OpenAPI 3.1 document from the same model, and <code>oasdiff</code> over two emitted documents checks a change against your last release.
             </p>
             <p>
               <strong>Less code to write and review.</strong> You, or your coding agent, write one declaration in the model instead of the same thing once per layer: the types, validators, queries, routes and UI. The generators write the rest. In one app, 18 model objects become 129 generated files. In another, 13 become 117.
@@ -248,7 +248,7 @@
         <section class="sec" id="drift">
           <h2>What fails the build</h2>
           <p>
-            A field renamed in one service misses the worker that reads the same table. A required field reaches the API but not the Python model that mirrors it. A prompt template still says <code>{{userName}}</code> after the payload moved to <code>user.name</code>. Each of these looks fine inside the one codebase an agent is editing. Here is what MetaObjects 1.2 checks, the command that runs the check, what happens when it fails, and where it does not reach.
+            A field renamed in one service misses the worker that reads the same table. A required field reaches the API but not the Python model that mirrors it. A prompt template still says <code>{{userName}}</code> after the payload moved to <code>user.name</code>. Each of these looks fine inside the one codebase an agent is editing. Here is what MetaObjects 1.3 checks, the command that runs the check, what happens when it fails, and where it does not reach.
           </p>
           <div class="table-card">
           <table class="stack-table">
@@ -263,12 +263,12 @@
               <tr>
                 <td>The shared model changes and one app or service is not regenerated</td>
                 <td>That app's verify exits 1 and lists the generated files that no longer match the model. It checks generated files; your hand-written code that calls them is caught by your compiler once you regenerate (Python: with mypy or pyright).</td>
-                <td><span class="fit-ship">All five ports.</span> TS <code>meta verify --codegen</code>; Python <code>metaobjects verify</code>; Java and Kotlin <code>mvn metaobjects:verify</code>; C# <code>dotnet meta verify --codegen</code>. Each app runs its own check in its own CI; nothing links the apps for you.</td>
+                <td><span class="fit-ship">All six ports.</span> TS <code>meta verify --codegen</code>; Python <code>metaobjects verify</code>; Java and Kotlin <code>mvn metaobjects:verify</code>; C# <code>dotnet meta verify --codegen</code>; Rust <code>cargo meta verify --codegen</code>. Each app runs its own check in its own CI; nothing links the apps for you.</td>
               </tr>
               <tr>
                 <td>A prompt or output template (email, export, docs) uses a field its typed payload doesn't carry — or the payload field was renamed</td>
                 <td><code>ERR_VAR_NOT_ON_PAYLOAD</code>, exit 1, with the template file and line. A missing template file fails too. A payload field the template never uses is not flagged. Templates are Mustache in every port, or Jinja in Python and TypeScript: the check walks the parsed Jinja template, and a reference it cannot settle without running the template fails with <code>ERR_TEMPLATE_NOT_STATIC</code> instead of passing.</td>
-                <td><span class="fit-ship">All five ports for Mustache;</span> Jinja in Python and TypeScript (Java, Kotlin and C# refuse a Jinja body by name). A bare <code>verify</code> runs it in every port once a template root is configured.</td>
+                <td><span class="fit-ship">All six ports for Mustache;</span> Jinja in Python and TypeScript (Java, Kotlin, C# and Rust refuse a Jinja body by name). A bare <code>verify</code> runs it in every port once a template root is configured.</td>
               </tr>
               <tr>
                 <td>The live database no longer matches the model — a column renamed, missing or extra</td>
@@ -277,24 +277,24 @@
               </tr>
               <tr>
                 <td>The model lives in another repo and its publisher changed it</td>
-                <td><code>meta verify --deps</code> exits 1 with <code>ERR_DEPENDENCY_UPSTREAM_DRIFT</code>. Opt-in; it needs the publisher's checkout path.</td>
-                <td><span class="fit-some">TypeScript</span> publishes. Python, Java, Kotlin and C# load the committed, hash-locked snapshot and refuse a stale one (Java, Kotlin and C# since 1.2). Syncing the snapshot and the upstream check run in the Node <code>meta</code> CLI.</td>
+                <td><code>meta verify --deps</code> exits 1 with <code>ERR_DEPENDENCY_UPSTREAM_DRIFT</code>. Opt-in; it needs the publisher reachable: its checkout path, or its package installed.</td>
+                <td><span class="fit-ship">TypeScript, Python, Java, Kotlin and C#</span> publish a shared model (the last four since 1.3.0), load the committed, hash-locked snapshot and refuse a stale one. Each checks a dependency that is a folder path; syncing the snapshot, and checking one that is an npm, Python, Maven or NuGet package, run in the Node <code>meta</code> CLI.</td>
               </tr>
               <tr>
                 <td>Someone hand-edits a generated file, then the model changes</td>
-                <td>The edit is never silently overwritten. TypeScript three-way merges it on the machine that generated the file (a conflict leaves markers and fails); elsewhere, and in a fresh CI checkout, regeneration refuses the file by name. In TypeScript, <code>meta verify --codegen</code> lists hand-edited files as a notice; add <code>--forbid-hand-edits</code> to fail the build on any hand edit.</td>
-                <td><span class="fit-ship">All five ports</span> refuse to overwrite. <span class="fit-some">Three-way merge: TypeScript only.</span></td>
+                <td>The edit is never silently overwritten. TypeScript three-way merges it on the machine that generated the file (a conflict leaves markers and fails); elsewhere, and in a fresh CI checkout, regeneration refuses the file by name. In TypeScript, <code>meta verify --codegen</code> lists every hand-edited file. A project <code>meta init</code> scaffolds fails the build on one (<code>verify.handEdits: "fail"</code>); an older project gets a notice, and <code>--forbid-hand-edits</code> fails that run.</td>
+                <td><span class="fit-ship">All six ports</span> refuse to overwrite. <span class="fit-some">Three-way merge: TypeScript only.</span></td>
               </tr>
               <tr>
                 <td>A requirement marked live points at a field or route that was renamed or removed</td>
                 <td><code>ERR_REQUIREMENT_DANGLING_REF</code>, exit 1. A live requirement that names nothing implementing it is a warning, or a failure with <code>--require-implementers</code>. It proves the links resolve, not that the code is correct.</td>
-                <td><span class="fit-ship">All five ports</span>, on every verify run.</td>
+                <td><span class="fit-ship">TypeScript, Python, Java, Kotlin and C#</span>, on every verify run.</td>
               </tr>
             </tbody>
           </table>
           </div>
           <p class="note">
-            Since 1.2 a bare <code>verify</code> runs the same three checks in every port: generated code, templates and the requirement links. The database and cross-repo checks stay opt-in, so name <code>--db</code> and <code>--deps</code> in CI if you use them.
+            Since 1.2 a bare <code>verify</code> runs the same three checks in TypeScript, Python, Java, Kotlin and C#: generated code, templates and the requirement links. Rust's runs the first two. The database and cross-repo checks stay opt-in, so name <code>--db</code> and <code>--deps</code> in CI if you use them.
           </p>
         </section>
 
@@ -361,11 +361,11 @@
             <div>
               <article>
                 <h3>Several apps on one data model</h3>
-                <p>A TypeScript API and a Python LLM worker reading the same Postgres. A Spring service and a React admin app. Put the apps in one repo and point each at the same model directory, and each app's build fails when it falls behind. Any mix of the five languages works.</p>
+                <p>A TypeScript API and a Python LLM worker reading the same Postgres. A Spring service and a React admin app. Put the apps in one repo and point each at the same model directory, and each app's build fails when it falls behind. Any mix of the six languages works.</p>
               </article>
               <article>
                 <h3>Prompts and output templates filled from your data</h3>
-                <p>A prompt or output template (email, export, docs) is a template, Mustache or (in Python and TypeScript) Jinja, plus a payload. When the payload is a type generated from the model, a renamed field fails the build instead of quietly sending the LLM an empty slot. Render, payload types and the drift check ship in all five ports, and so do typed response parsers for prompts that declare a response. Jinja templates stay Jinja in Python and TypeScript; Java, Kotlin and C# render Mustache only.</p>
+                <p>A prompt or output template (email, export, docs) is a template, Mustache or (in Python and TypeScript) Jinja, plus a payload. When the payload is a type generated from the model, a renamed field fails the build instead of quietly sending the LLM an empty slot. Render, payload types and the drift check ship in all six ports, and so do typed response parsers for prompts that declare a response. Jinja templates stay Jinja in Python and TypeScript; Java, Kotlin, C# and Rust render Mustache only.</p>
               </article>
               <article>
                 <h3>Code that agents write</h3>
@@ -375,7 +375,7 @@
             <div>
               <article class="partly">
                 <h3>Partly: separate repos on the JVM or .NET</h3>
-                <p>Since 1.2 a Java, Kotlin or C# service in its own repo can build from a shared model: it loads a committed, hash-locked snapshot and refuses a stale one. Fetching that snapshot and checking whether the publisher moved still run in the Node <code>meta</code> CLI, and publishing a model as a Maven or NuGet package is not built yet.</p>
+                <p>Since 1.2 a Java, Kotlin or C# service in its own repo can build from a shared model: it loads a committed, hash-locked snapshot and refuses a stale one. Since 1.3 those ports publish one too, and a consumer reads it from a Maven artifact or a NuGet package as well as from a folder. Fetching the snapshot still runs in the Node <code>meta</code> CLI.</p>
               </article>
               <article class="not">
                 <h3>Not for: SQL Server or Oracle schema management</h3>
@@ -388,7 +388,7 @@
             </div>
           </div>
           <p class="note wide">One model keeps your apps consistent at build time. It does not check wire compatibility during a rolling deploy or for outside API consumers, and <code>verify</code> does not stop a team that ignores the model and keeps its own DTO.</p>
-          <p class="note wide"><strong>If the tool falls short, you can fix it.</strong> Most changes a team needs are to generated output: your own generators are already yours, and <code>eject</code> copies any shipped one into your repo to change the same day. For the core (loader, <code>verify</code>, <code>migrate</code>, render) it is Apache 2.0 with all five ports in one public repo: patch a fork, pin to it, and drop the patch when upstream catches up. Every upstream release you then want is a merge you do.</p>
+          <p class="note wide"><strong>If the tool falls short, you can fix it.</strong> Most changes a team needs are to generated output: your own generators are already yours, and <code>eject</code> copies any shipped one into your repo to change the same day. For the core (loader, <code>verify</code>, <code>migrate</code>, render) it is Apache 2.0 with all six ports in one public repo: patch a fork, pin to it, and drop the patch when upstream catches up. Every upstream release you then want is a merge you do.</p>
         </section>
 
         <!-- For readers who already use Markdown specs -->
@@ -570,13 +570,13 @@ Fit &amp; Migration Assessment against this repository.</code></pre>
         <section class="sec" id="includes">
           <h2>What it includes</h2>
           <dl class="rows">
-            <div><dt>Codegen</dt><dd>Native code in all five languages on each one's usual stack (<a href="#example">side by side below</a>), compiled and run in CI. Nothing generates until you opt in (since 1.0.4), and <code>eject</code> copies a shipped generator into your repo in every port since 1.0.5. <a href="#generators">Write your own generators</a>.</dd></div>
+            <div><dt>Codegen</dt><dd>Native code in all six languages on each one's usual stack (<a href="#example">five of them side by side below</a>), compiled and run in CI. In TypeScript, Python, Java, Kotlin and C# nothing generates until you opt in (since 1.0.4), and <code>eject</code> copies a shipped generator into your repo in every port. <a href="#generators">Write your own generators</a>.</dd></div>
             <div><dt>Runtime metadata</dt><dd>Load the model at runtime to drive CRUD, validation, relationships and dynamic admin UIs, in TypeScript, Java, Kotlin and Python (C#: roadmap; its EF Core output is generated code, not a metadata-driven runtime). Typed tool payloads are declared today, and MCP tool exposure is on the roadmap.</dd></div>
             <div><dt>Drift detection</dt><dd>Every port's <code>verify</code> covers generated code and prompts, and live-database schema drift runs in the Node <code>meta</code> CLI for Postgres, SQLite and D1. <a href="#drift">What fails the build</a> lists each check and its command.</dd></div>
-            <div><dt>Prompt construction</dt><dd>A typed payload, prompt text in a file resolved per provider, and deterministic rendering that you can snapshot-test and that keeps exact-prefix prompt-cache hits. Prompts that declare a response get a typed parser. All of it ships in all five ports; MCP exposure is on the roadmap. <a href="/articles/prompts-are-code.html">Read: Prompts are code now, and OpenAI says so</a>.</dd></div>
-            <div><dt>Requirements and testing</dt><dd>A capability is a node in the model, and <code>verify</code> checks that what it names exists. Since 1.1.0 the gate runs in every port's <code>verify</code> and every port ships a <code>requirement-tests</code> generator; the authoring lint is TypeScript-only. <a href="#requirements">Checking that declared features exist</a>, and <a href="/requirements.html">how capability requirements work</a>.</dd></div>
-            <div><dt>Libraries</dt><dd>Design you won't differentiate on, such as <code>"libraries": ["iam"]</code>, declared once and opted into by name. Since 1.0.4 the library models load in all five ports, and <code>meta eject</code> copies one into your repo to own. <code>ai</code> (LLM-call tracing, generated in TypeScript, Java and Python) is stable; <code>iam</code> (users, groups, roles, grants) is a preview.</dd></div>
-            <div><dt>Sharing a model across your own projects</dt><dd>One project publishes part of its model and another consumes a hash-locked snapshot; <code>meta verify --deps</code> says when the publisher's model moves. The TypeScript toolchain publishes, over a folder path or an npm or Python package; TypeScript, Python, Java, Kotlin and C# projects consume. Maven and NuGet packaging is a later phase.</dd></div>
+            <div><dt>Prompt construction</dt><dd>A typed payload, prompt text in a file resolved per provider, and deterministic rendering that you can snapshot-test and that keeps exact-prefix prompt-cache hits. Prompts that declare a response get a typed parser. All of it ships in all six ports; MCP exposure is on the roadmap. <a href="/articles/prompts-are-code.html">Read: Prompts are code now, and OpenAI says so</a>.</dd></div>
+            <div><dt>Requirements and testing</dt><dd>A capability is a node in the model, and <code>verify</code> checks that what it names exists. Since 1.1.0 the gate runs in <code>verify</code> in TypeScript, Python, Java, Kotlin and C#, and each of them ships a <code>requirement-tests</code> generator; the authoring lint is TypeScript-only. <a href="#requirements">Checking that declared features exist</a>, and <a href="/requirements.html">how capability requirements work</a>.</dd></div>
+            <div><dt>Libraries</dt><dd>Design you won't differentiate on, such as <code>"libraries": ["iam"]</code>, declared once and opted into by name. The library models load in all six ports, and <code>meta eject</code> copies one into your repo to own. <code>ai</code> (LLM-call tracing, generated in TypeScript, Java and Python) is stable; <code>iam</code> (users, groups, roles, grants) is a preview.</dd></div>
+            <div><dt>Sharing a model across your own projects</dt><dd>One project publishes part of its model and another consumes a hash-locked snapshot; <code>meta verify --deps</code> says when the publisher's model moves. TypeScript, Python, Java, Kotlin and C# projects publish and consume, over a folder path or an npm, Python, Maven or NuGet package.</dd></div>
           </dl>
         </section>
 
@@ -630,7 +630,12 @@ Fit &amp; Migration Assessment against this repository.</code></pre>
               <tr>
                 <td><strong>Python</strong></td>
                 <td><span class="status status-stable">PyPI <span data-registry="pypi">0.24.5</span></span></td>
-                <td>PyPI <code>metaobjects</code> <code data-registry="pypi">0.24.5</code> + the <code>metaobjects</code> CLI. Loader + canonical serializer + render + verify + codegen (Pydantic + FastAPI) + ObjectManager runtime. All five cross-port conformance corpora green.</td>
+                <td>PyPI <code>metaobjects</code> <code data-registry="pypi">0.24.5</code> + the <code>metaobjects</code> CLI. Loader + canonical serializer + render + verify + codegen (Pydantic + FastAPI) + ObjectManager runtime. Held to the shared cross-port conformance corpora.</td>
+              </tr>
+              <tr>
+                <td><strong>Rust</strong></td>
+                <td><span class="status status-stable">crates.io</span></td>
+                <td>crates.io <code>metaobjects</code> / <code>metaobjects-render</code> / <code>metaobjects-codegen</code> + the <code>cargo meta</code> command (<code>cargo install metaobjects-cli</code>), the sixth port since 1.3.0. Loader + canonical serializer + render and reply parser + codegen (model, repository, service and axum route crates, a typed client, prompt helpers) + <code>verify</code> for generated code and templates. (Schema migrations are TS-owned.)</td>
               </tr>
             </tbody>
           </table>
@@ -728,7 +733,7 @@ $ meta migrate --from-db --db file:dev.sqlite --dialect sqlite --slug init --app
             </div>
           </div>
 
-          <p class="small wide">Run it yourself: every metadata and generated-code block on this page is cut from <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/examples">a committed example</a> that loads and generates a full typed stack with zero errors and zero warnings, and the cuts are checked against the real generated files on every release, so a block here cannot drift from what the tool emits. Every construct it uses (projections, origins, currency views, field-level validators) is <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/fixtures/conformance">conformance-gated across all five ports</a>.</p>
+          <p class="small wide">Run it yourself: every metadata and generated-code block on this page is cut from <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/examples">a committed example</a> that loads and generates a full typed stack with zero errors and zero warnings, and the cuts are checked against the real generated files on every release, so a block here cannot drift from what the tool emits. Every construct it uses (projections, origins, currency views, field-level validators) is <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/fixtures/conformance">conformance-gated in all five of these languages</a>.</p>
         </section>
 
         <!-- Compare: per-language alternatives -->
@@ -783,7 +788,7 @@ $ meta migrate --from-db --db file:dev.sqlite --dialect sqlite --slug init --app
                 <td><strong>Schema-first API tools</strong></td>
                 <td><a href="https://www.openapis.org/">OpenAPI</a>, <a href="https://typespec.io">TypeSpec</a>, <a href="https://smithy.io">Smithy</a>, <a href="https://grpc.io">Protobuf</a> + <a href="https://buf.build">Buf</a></td>
                 <td>The standard for public and partner APIs. Breaking-change checks against the last release (<code>oasdiff</code>, <code>buf breaking</code>). Clients, SDKs, docs, gateways and MCP servers generated from the spec.</td>
-                <td>The database schema and the prompt payloads from the same model as the API types, checked by one <code>verify</code>. It does not export OpenAPI yet and does not compare a change with what you last released, so keep those tools at a public API boundary.</td>
+                <td>The database schema and the prompt payloads from the same model as the API types, checked by one <code>verify</code>. Since 1.3.0 the <code>openapi</code> generator (TypeScript) writes the OpenAPI 3.1 document from that model, so <code>oasdiff</code> and the rest of that toolchain run on it at a public API boundary.</td>
               </tr>
             </tbody>
           </table>
@@ -804,16 +809,16 @@ $ meta migrate --from-db --db file:dev.sqlite --dialect sqlite --slug init --app
               </tr>
             </thead>
             <tbody>
-              <tr><td>Per-language codegen</td>            <td class="yes">5 languages</td>      <td class="yes">TS only</td>             <td class="yes">single-lang</td>      <td class="yes">clients, stubs, model types</td></tr>
-              <tr><td>Cross-language source of truth</td>           <td class="yes">five ports, conformance-tested</td>     <td class="no">no</td>                  <td class="no">no</td>                <td class="partial">API shape only</td></tr>
+              <tr><td>Per-language codegen</td>            <td class="yes">6 languages</td>      <td class="yes">TS only</td>             <td class="yes">single-lang</td>      <td class="yes">clients, stubs, model types</td></tr>
+              <tr><td>Cross-language source of truth</td>           <td class="yes">six ports, conformance-tested</td>     <td class="no">no</td>                  <td class="no">no</td>                <td class="partial">API shape only</td></tr>
               <tr><td>Schema migrations</td>                         <td class="yes">diff + emit + apply: Postgres, SQLite, D1 (Node CLI)</td>           <td class="yes">yes</td>                <td class="yes">yes</td>              <td class="no">no</td></tr>
               <tr><td>Typed validation at the wire boundary</td>     <td class="yes">Zod / Pydantic / Jakarta / DataAnnotations</td> <td class="partial">runtime only</td>   <td class="partial">annotations</td>  <td class="partial">schema-only</td></tr>
               <tr><td>Runtime metadata (drive behavior dynamically)</td> <td class="yes">TS / Java / Kotlin / Python</td>                <td class="no">no</td>                  <td class="partial">reflection</td>   <td class="no">no</td></tr>
               <tr><td>Drift detection (build-time)</td>              <td class="yes"><code>verify</code> in every port</td>      <td class="partial">migration diff</td> <td class="partial">migration diff</td><td class="partial">regenerate + <code>git diff</code>, which you script</td></tr>
-              <tr><td>Breaking-change check against the last release</td> <td class="no">no</td> <td>&mdash;</td> <td>&mdash;</td> <td class="yes">yes (<code>oasdiff</code>, <code>buf breaking</code>)</td></tr>
-              <tr><td>Publishes an OpenAPI / JSON Schema document</td> <td class="no">not yet released (on main); write a generator meanwhile</td> <td>&mdash;</td> <td>&mdash;</td> <td class="yes">yes</td></tr>
-              <tr><td>Typed prompt construction + render</td>        <td class="yes">5 ports, conformance-gated</td>    <td class="no">no</td>                  <td class="no">no</td>                <td class="no">no</td></tr>
-              <tr><td>Typed parser for the LLM's response</td> <td class="yes">5 ports (Zod / Pydantic / Jackson / kotlinx / STJ)</td> <td class="no">no</td> <td class="no">no</td> <td class="no">no</td></tr>
+              <tr><td>Breaking-change check against the last release</td> <td class="partial"><code>oasdiff</code> on the OpenAPI document it emits</td> <td>&mdash;</td> <td>&mdash;</td> <td class="yes">yes (<code>oasdiff</code>, <code>buf breaking</code>)</td></tr>
+              <tr><td>Publishes an OpenAPI / JSON Schema document</td> <td class="yes">yes, since 1.3.0 (TypeScript generators <code>openapi</code> and <code>contract-schema</code>)</td> <td>&mdash;</td> <td>&mdash;</td> <td class="yes">yes</td></tr>
+              <tr><td>Typed prompt construction + render</td>        <td class="yes">6 ports, conformance-gated</td>    <td class="no">no</td>                  <td class="no">no</td>                <td class="no">no</td></tr>
+              <tr><td>Typed parser for the LLM's response</td> <td class="yes">6 ports (Zod / Pydantic / Jackson / kotlinx / STJ / serde)</td> <td class="no">no</td> <td class="no">no</td> <td class="no">no</td></tr>
               <tr><td>LLM tool-call envelopes (<code>template.toolcall</code>)</td> <td class="partial">declared vocabulary only; nothing consumes it yet</td>     <td class="no">no</td>                  <td class="no">no</td>                <td class="no">no</td></tr>
               <tr><td>Hand-edit-preserving regen</td>                <td class="yes">never silently overwritten; 3-way merge in TS</td>                    <td class="partial">user-edits adjacent</td> <td class="partial">scaffolding only</td> <td class="partial">codegen reruns</td></tr>
               <tr class="ai-row"><td>Machine-readable metadata (grep-friendly)</td> <td class="yes">YAML/JSON, named constants</td> <td class="partial">DSL or schema.prisma</td> <td class="no">annotations / decorators</td> <td class="yes">YAML/JSON</td></tr>
@@ -825,11 +830,11 @@ $ meta migrate --from-db --db file:dev.sqlite --dialect sqlite --slug init --app
           </div>
 
           <p class="note">
-            For a 5k-line TS app with no LLM integration, Drizzle is probably enough. Where MetaObjects earns its setup is several apps or services sharing one model, especially in more than one language or with prompts filled from that data, because that is the drift no single-codebase tool, and no single smarter agent, can see. For a multi-language team in one repo (TS + Python, TS + Java, or all five), no other system in this matrix generates and checks the tables, the API types and the prompts from one model. TypeSpec comes closest, and only for the API layer.
+            For a 5k-line TS app with no LLM integration, Drizzle is probably enough. Where MetaObjects earns its setup is several apps or services sharing one model, especially in more than one language or with prompts filled from that data, because that is the drift no single-codebase tool, and no single smarter agent, can see. For a multi-language team in one repo (TS + Python, TS + Java, or all six), no other system in this matrix generates and checks the tables, the API types and the prompts from one model. TypeSpec comes closest, and only for the API layer.
           </p>
 
           <h3>If you already use OpenAPI or TypeSpec</h3>
-          <p>A schema-first API already gives you much of this: TypeSpec or OpenAPI as the source, a generated TypeScript client and Pydantic models, a step in CI that regenerates and runs <code>git diff --exit-code</code>, and <code>oasdiff</code> or <code>buf breaking</code> against the last release. If your problem is a public or partner API, keep that. Those tools are standard and mature, and they check compatibility across versions, which MetaObjects does not.</p>
+          <p>A schema-first API already gives you much of this: TypeSpec or OpenAPI as the source, a generated TypeScript client and Pydantic models, a step in CI that regenerates and runs <code>git diff --exit-code</code>, and <code>oasdiff</code> or <code>buf breaking</code> against the last release. If your problem is a public or partner API, keep that. Those tools are standard and mature, and they check compatibility across versions. MetaObjects leaves that check to them and, since 1.3.0, writes the OpenAPI document they read.</p>
 
           <div class="table-card">
           <table class="stack-table">
@@ -841,19 +846,19 @@ $ meta migrate --from-db --db file:dev.sqlite --dialect sqlite --slug init --app
               </tr>
             </thead>
             <tbody>
-              <tr><td>API types in each language</td><td>Generated from the spec (openapi-typescript, datamodel-code-generator and others)</td><td>Generated from the model, in five languages</td></tr>
+              <tr><td>API types in each language</td><td>Generated from the spec (openapi-typescript, datamodel-code-generator and others)</td><td>Generated from the model, in six languages</td></tr>
               <tr><td>Generated code is out of date</td><td>A regenerate-and-diff step you write</td><td>Built into <code>verify</code> in every port</td></tr>
-              <tr><td>A change breaks existing clients</td><td><code>oasdiff</code> / <code>buf breaking</code></td><td>Not checked. Keep <code>oasdiff</code> on a published spec.</td></tr>
+              <tr><td>A change breaks existing clients</td><td><code>oasdiff</code> / <code>buf breaking</code></td><td><code>oasdiff</code>, run on the OpenAPI document the model emits</td></tr>
               <tr><td>Database schema</td><td>A separate tool and source: Atlas, Alembic, Prisma, drizzle-kit</td><td>The same model: <code>meta migrate</code> and <code>verify --db</code> (Postgres, SQLite, D1), or a generated <code>schema.prisma</code></td></tr>
               <tr><td>Prompt templates filled from the data</td><td>Not covered; a <code>StrictUndefined</code> render test you write</td><td><code>verify</code> fails on a template variable the payload lacks (Mustache in every port, Jinja in Python and TypeScript)</td></tr>
               <tr><td>Declared features exist in the code</td><td>Not covered</td><td>Requirement links that must resolve to real fields and routes</td></tr>
-              <tr><td>Publish an OpenAPI document</td><td>Yes</td><td>Not yet released (it is on main); until then <code>meta generator new openapi</code> scaffolds a generator you finish.</td></tr>
+              <tr><td>Publish an OpenAPI document</td><td>Yes</td><td>Yes, since 1.3.0: the <code>openapi</code> generator (TypeScript) writes OpenAPI 3.1, and <code>contract-schema</code> writes JSON Schema.</td></tr>
             </tbody>
           </table>
           </div>
 
           <p class="note">
-            If the API contract is the only thing that drifts, use the IDL. If the database, the API types in two or more languages and the prompts drift from each other, that is three pipelines that don't know about each other, and MetaObjects replaces them with one model and one check. A team with partners on its API may want both, and today that means keeping the OpenAPI spec in step with a generator you write.
+            If the API contract is the only thing that drifts, use the IDL. If the database, the API types in two or more languages and the prompts drift from each other, that is three pipelines that don't know about each other, and MetaObjects replaces them with one model and one check. A team with partners on its API can have both: since 1.3.0 the <code>openapi</code> generator writes the OpenAPI spec from the same model, so the two stay in step.
           </p>
         </section>
 
@@ -903,7 +908,7 @@ $ meta migrate --from-db --db file:dev.sqlite --dialect sqlite --slug init --app
           <dl class="rows">
             <div><dt>Own a port</dt><dd>Each port has its own code and docs, and a shared conformance suite fails when a port disagrees with the others. A port can have its own maintainer who never needs to read the other four.</dd></div>
             <div><dt>Own a generator family</dt><dd>The shipped generators for each stack (FastAPI, Spring, EF Core, React) are small and ejectable. Owning one means its issues, its review and its release notes are yours.</dd></div>
-            <div><dt>Fix what readers hit</dt><dd>The gaps on this page are filed issues: <a href="https://github.com/metaobjectsdev/metaobjects/issues/480">SQL Server</a>, <a href="https://github.com/metaobjectsdev/metaobjects/issues/481">Oracle</a>, <a href="https://github.com/metaobjectsdev/metaobjects/issues/482">Maven and NuGet packaging of shared models</a> and <a href="https://github.com/metaobjectsdev/metaobjects/issues/8">a JSON Schema and OpenAPI emitter</a>.</dd></div>
+            <div><dt>Fix what readers hit</dt><dd>The gaps on this page are filed issues: <a href="https://github.com/metaobjectsdev/metaobjects/issues/480">SQL Server</a>, <a href="https://github.com/metaobjectsdev/metaobjects/issues/481">Oracle</a> and <a href="https://github.com/metaobjectsdev/metaobjects/issues/8">a protobuf emitter beside the JSON Schema and OpenAPI ones</a>.</dd></div>
           </dl>
           <p>
             <strong>What a co-maintainer gets.</strong> Credit by name in <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/MAINTAINERS.md">MAINTAINERS.md</a> and in the release notes. Review and merge rights on the part you own after a run of merged pull requests, and publish rights for a port you own. A vote on the model format and on design decisions. A co-maintainer who owns a port gets first call on paid work in that port. The rules are in <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/GOVERNANCE.md">GOVERNANCE.md</a> and <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/MAINTAINERS.md">MAINTAINERS.md</a>.
