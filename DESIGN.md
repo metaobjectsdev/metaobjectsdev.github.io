@@ -1,6 +1,6 @@
 # Design: MetaObjects
 
-Covers metaobjects.dev: the home page, getting started, requirements, the story, videos, the roadmap and articles. The values here are the ones in `www/styles.css`; change both in the same commit.
+Covers metaobjects.dev: the home page, getting started, what it checks, generators, compare, built with it, requirements, the story, videos, the roadmap and articles. The values here are the ones in `www/styles.css`; change both in the same commit.
 
 ## Surfaces and systems
 
@@ -9,7 +9,7 @@ Covers metaobjects.dev: the home page, getting started, requirements, the story,
 - **The metamodel reference (`/reference`)** is generated in the MetaObjects monorepo and links this stylesheet. It is not designed here yet; token aliases in `www/styles.css` keep it on the palette.
 - **Device classes:** phone (390), tablet (820), laptop and desktop (1440), very large (2560). Each has its own layout.
 
-A feature inventory comes before any redesign: every section, link, code sample, table, video and anchor on a page stays reachable afterwards. A section may fold its detail under a summary; it is not cut.
+A feature inventory comes before any redesign: every section, link, code sample, table, video and anchor on a page stays reachable afterwards. A section may fold its detail under a summary, or move to an inner page that the navigation names, with a redirect from its old anchor; it is not cut. The one exception is a passage that hedges or argues against using the tool: the owner may ask for it to be reworded or removed, and a limit that is still true is then stated once, as coverage, in the "Supported today" table on the compare page.
 
 ## Personality
 
@@ -62,7 +62,9 @@ White on the field is 7.1 to 1, and 5.6 where the field is lightest.
 
 ## Layout and density
 
-**Home.** Main task: understand what the tool does and start. Always visible on the first screen: the headline, one sentence, Get started and one secondary action, and the product built as a component: the model file with connectors to the generated code beside it, all real code. One click: the other actions, from "More"; "Show the whole generated file" on each sample; language versions of one sample as tabs. Below, by scrolling: every section in the page's own order, each composed for its content.
+**Home.** Main task: understand what the tool does and start. Always visible on the first screen: the headline, one sentence, Get started and one secondary action, and the product built as a component: the model file with connectors to the generated code beside it, all real code. One click: "Show the whole generated file" on each sample; language versions of one sample as tabs; the three starting points (new app, existing app, several apps) as tabs. Below, by scrolling: six short sections, about six screens on a laptop: what an ontology is, what you get, start where you are, built with it, the whole files, start. The home page has no page index. Reference material lives on the inner pages and the home page links to it.
+
+**Navigation.** Five links in the header (Get started, What it checks, Generators, Compare, Built with it), then "Docs", a button that opens a menu of the rest (Requirements, Videos, Roadmap, Story, Reference, Spec), then GitHub. Without the script the menu's links sit in the row; on a phone they are part of the one "Menu".
 
 **Inner pages.** Main task: read one page, or follow its steps. The shell is the field (navigation, a one-line context, the title, a lead), then the page index on the left and the body beside it. Sections are separated by a rule. Getting started numbers its steps; the roadmap sets each release as a version beside its notes; videos set each title beside its player; the story has its dates in the left rail.
 

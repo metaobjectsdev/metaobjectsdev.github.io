@@ -24,6 +24,8 @@ metaobjects.dev/
 │   ├── images/           # logos
 │   ├── fonts/            # self-hosted typefaces (SIL OFL 1.1)
 │   ├── index.html        # landing page
+│   ├── getting-started.html, checks.html, generators.html, compare.html, adopters.html
+│   ├── requirements.html, videos.html, roadmap.html, story.html, articles/
 │   ├── styles.css        # shared styles: tokens, shell, components
 │   ├── site.js           # menu, copy buttons, tabs, page index
 │   ├── llms.txt          # AI assistant index (Answer.AI convention)

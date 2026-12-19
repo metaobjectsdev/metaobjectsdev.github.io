@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write your own generators | MetaObjects</title>
+  <meta name="description" content="Generators are ordinary code a project chooses and owns. A first one takes a coding agent about ten minutes. What ships, how to write your own, and how far a model goes.">
+  <meta name="theme-color" content="#3A5788">
+  <link rel="icon" href="/images/mo-logo-only.png" type="image/png">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/site.js" defer></script>
+
+  <meta property="og:title" content="Write your own generators">
+  <meta property="og:description" content="Generators are ordinary code a project chooses and owns. A first one takes a coding agent about ten minutes. What ships, how to write your own, and how far a model goes.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://metaobjects.dev/generators.html">
+  <meta property="og:image" content="https://metaobjects.dev/images/mo-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://metaobjects.dev/generators.html">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <div class="field">
+    <header class="site-header">
+      <a href="/" class="brand">
+        <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#fff"/><path d="M8 21V10l7 7 7-7v11" fill="none" stroke="#3A5788" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">MetaObjects</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <nav id="site-nav" aria-label="Site">
+        <a href="/getting-started.html" class="nav-link">Get started</a>
+        <a href="/checks.html" class="nav-link">What it checks</a>
+        <a href="/generators.html" class="nav-link" aria-current="page">Generators</a>
+        <a href="/compare.html" class="nav-link">Compare</a>
+        <a href="/adopters.html" class="nav-link">Built with it</a>
+        <div class="nav-group">
+          <button class="nav-link nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-docs">Docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="nav-docs">
+            <a href="/requirements.html" class="nav-link">Requirements</a>
+            <a href="/videos.html" class="nav-link">Videos</a>
+            <a href="/roadmap.html" class="nav-link">Roadmap</a>
+            <a href="/story.html" class="nav-link">Story</a>
+            <a href="/reference/" class="nav-link">Reference</a>
+            <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link">Spec</a>
+          </div>
+        </div>
+        <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link nav-icon" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </nav>
+    </header>
+
+    <div class="page-head">
+      <p class="crumbs">Generators</p>
+      <h1>Generators are ordinary code that you choose and own</h1>
+      <p class="page-lede">A first generator took a coding agent 8 to 10 minutes in each of three recorded sessions: 148, 172 and 203 lines, each passing <code>verify --codegen</code> on its first run.</p>
+    </div>
+  </div>
+
+  <main id="main" class="doc doc--index">
+    <details class="toc" open>
+      <summary>On this page <span class="now"></span></summary>
+      <ol>
+        <li><a href="#own">Write your own</a></li>
+        <li><a href="#measured">What it costs, measured</a></li>
+        <li><a href="#yours">You own what it generates</a></li>
+        <li><a href="#includes">What it includes</a></li>
+        <li><a href="#modeling">Validators, views, projections</a></li>
+        <li><a href="#next">Next</a></li>
+      </ol>
+    </details>
+
+    <div class="doc-body doc-body--wide">
+      <section class="doc-sec" id="own">
+        <h2>Write your own generators</h2>
+        <p>
+          Any layer you repeat for every entity (API client, DTO mapping, audit log, admin screen, docs) can be a generator. Then it is regenerated on every change and checked like the rest: change the model, regenerate, and <code>verify --codegen</code> fails the build for anyone who forgot. The shipped generators (Drizzle, Spring, EF Core, FastAPI and more) run as they are, or can be copied into your repo and changed.
+        </p>
+        <p>
+          A generator is small: a name plus a function from the loaded model to a list of <code>{ path, content }</code> files. The runner writes them, and <code>verify --codegen</code> re-runs it and fails the build when the committed output is stale. This one, from <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/recipes/write-your-own-generator.md">the write-your-own-generator recipe</a>, writes one file per entity listing its fields, inherited ones included:
+        </p>
+        <figure class="code">
+          <figcaption><b class="lang">TypeScript</b><span class="what">A generator that writes one file per entity</span></figcaption>
+          <pre class="example-code"><code><span class="keyword">import</span> { isAbstract, perEntity, <span class="keyword">type</span> Generator } <span class="keyword">from</span> <span class="string">"@metaobjectsdev/codegen-ts"</span>;
+
+<span class="keyword">export function</span> fieldListGenerator(): Generator {
+  <span class="keyword">return</span> {
+    name: <span class="string">"field-list"</span>,                          <span class="comment">// shows in diagnostics</span>
+    filter: (obj) =&gt; !isAbstract(obj),           <span class="comment">// ctx.entities has EVERY object, abstract ones too</span>
+    generate: perEntity((obj) =&gt; ({              <span class="comment">// perPackage / perModel for other scopes</span>
+      path: `field-list/${obj.name}.txt`,        <span class="comment">// relative to outDir</span>
+      content: obj.fields()                      <span class="comment">// fields() includes inherited fields</span>
+        .map((f) =&gt; `${f.name}: ${f.subType}${f.resolvedIsArray() ? "[]" : ""}${f.isRequired ? "" : "?"}`)
+        .join("\n") + "\n",
+    })),
+  };
+}</code></pre>
+        </figure>
+        <div class="table-card">
+        <table class="stack-table">
+          <thead>
+            <tr><th>Language</th><th>How you start one</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>TypeScript</td><td><code>meta generator new &lt;name&gt;</code> writes and wires a generator that already runs. A team can keep its house generators in one package and import it from every repo's config.</td></tr>
+            <tr><td>Python</td><td>A function returning a generator, named as a <code>module:symbol</code> entry in <code>metaobjects.config.yaml</code>.</td></tr>
+            <tr><td>Java, Kotlin</td><td>Extend <code>FileEmittingGenerator</code> and read the model through <code>ModelWalk</code>.</td></tr>
+            <tr><td>C#</td><td>An <code>IGenerator</code> class listed in <code>codegen/Generators.cs</code>.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="measured">
+        <h2>What it costs, measured</h2>
+        <p>
+          Three agent sessions each wrote a first generator from scratch, using only the public docs and packages: a typed fetch client for TypeScript (172 lines), an audit log for TypeScript (148 lines, plus 32 that declare its model markers), and a typed <code>httpx</code> client for Python (203 lines). Each session took 8 to 10 minutes of agent time end to end, setup included. Each generator passed <code>verify --codegen</code> on its first run and failed it after a model change that was not regenerated.
+        </p>
+        <p>
+          Try it: <em>model Customer and Order, run the shipped entity and route generators, then write your own generator that emits a typed API client for those routes, and wire it so <code>verify --codegen</code> covers it.</em>
+        </p>
+        <p>
+          <strong>The fastest test is one generator of your own.</strong> Pick a layer you hand-write for every entity and write that one generator. Then rename a field in the model. If the generator plus its output is smaller than the copies it replaces, and the rename fails the build, that is your answer.
+        </p>
+      </section>
+
+      <section class="doc-sec" id="yours">
+        <h2>You own what it generates</h2>
+        <p>
+          Nothing is generated unless your project lists it. <code>eject</code> copies any shipped generator into your repo to change the same day, and a generator you write has no upstream copy, so there is nothing to fall behind. The core (loader, <code>verify</code>, <code>migrate</code>, render) is Apache 2.0 with all six ports in one public repo: patch a fork, pin to it, and drop the patch when upstream catches up.
+        </p>
+        <dl class="rows">
+          <div><dt>Shipped or ejected</dt><dd>Run a shipped generator as shipped until you need it to differ, so it keeps receiving fixes. Once you eject it, the copy is yours to change and maintain.</dd></div>
+          <div><dt>Typecheck them</dt><dd>Generators are ordinary TypeScript, so run <code>tsc</code> on them in CI. The first <code>meta eject</code> writes the <code>tsconfig.codegen.json</code> that covers them.</dd></div>
+          <div><dt>Generate what repeats</dt><dd>A layer that repeats per entity is worth a generator. A one-off stays hand-written: the model covers what it fully describes, and the rest is ordinary code.</dd></div>
+        </dl>
+      </section>
+
+      <section class="doc-sec" id="includes">
+        <h2>What it includes</h2>
+        <dl class="rows">
+          <div><dt>Codegen</dt><dd>Native code in all six languages on each one's usual stack, compiled and run in CI. You choose which generators run, and <code>eject</code> copies any of them into your repo. <a href="/#example">One model beside its output in five of them</a>.</dd></div>
+          <div><dt>Runtime metadata</dt><dd>Load the model at runtime to drive CRUD, validation, relationships and dynamic admin UIs, in TypeScript, Java, Kotlin and Python. <a href="/videos.html#runtime-ui">Watch a UI driven by the model</a>.</dd></div>
+          <div><dt>Drift detection</dt><dd>Every port's <code>verify</code> covers generated code and prompt templates, and the Node <code>meta</code> CLI checks a live Postgres, SQLite or D1 schema. <a href="/checks.html">What fails the build</a> lists each check and its command.</dd></div>
+          <div><dt>Prompt construction</dt><dd>A typed payload, prompt text in a file resolved per provider, and deterministic rendering that you can snapshot-test and that keeps exact-prefix prompt-cache hits. Prompts that declare a response get a typed parser. All of it ships in all six ports. <a href="/articles/prompts-are-code.html">Read: Prompts are code now, and OpenAI says so</a>.</dd></div>
+          <div><dt>Requirements and testing</dt><dd>A capability is a node in the model, and <code>verify</code> checks that what it names exists. The gate runs in TypeScript, Python, Java, Kotlin and C#, and each of them ships a <code>requirement-tests</code> generator. <a href="/requirements.html">How capability requirements work</a>.</dd></div>
+          <div><dt>Libraries</dt><dd>Design you won't differentiate on, such as <code>"libraries": ["iam"]</code>, declared once and opted into by name. The library models load in all six ports, and <code>meta eject</code> copies one into your repo to own. <code>ai</code> (LLM-call tracing, generated in TypeScript, Java and Python) is stable; <code>iam</code> (users, groups, roles, grants) is in preview.</dd></div>
+          <div><dt>Sharing a model across your own projects</dt><dd>One project publishes part of its model and another consumes a hash-locked snapshot; <code>meta verify --deps</code> says when the publisher's model moves. TypeScript, Python, Java, Kotlin and C# projects publish and consume, over a folder path or an npm, Python, Maven or NuGet package.</dd></div>
+        </dl>
+      </section>
+
+      <section class="doc-sec" id="modeling">
+        <h2>Validators, views and projections</h2>
+        <p>Fields aren't just columns. They carry <strong>validators</strong>, <strong>views</strong>, and <strong>currency formatting</strong> as child metadata. Entities derive read-only <strong>projections</strong> (passthrough fields and aggregates over relationships) that generate as database <em>views</em>, not tables. Everything below is real <code>meta gen</code> output, conformance-gated.</p>
+
+        <figure class="code">
+          <figcaption><b class="lang">Model</b><span class="what"><code>Author</code>, whose fields carry validators as child metadata (from <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/examples/advanced-modeling/metaobjects/meta.catalog.yaml"><code>examples/advanced-modeling</code></a>, package <code>acme::learn</code>)</span></figcaption>
+          <pre class="example-code" data-snippet="deep-model"></pre>
+        </figure>
+
+        <figure class="code">
+          <figcaption><b class="lang"><code>generated/Author.ts</code></b><span class="what">Field validators become Zod refinements</span></figcaption>
+          <pre class="example-code" data-snippet="deep-validators"></pre>
+        </figure>
+
+        <figure class="code">
+          <figcaption><b class="lang"><code>generated/Program.ts</code></b><span class="what">A currency view becomes typed formatting metadata: <code>Program.priceCents</code> is a <code>field.currency</code> with a <code>view.currency</code> child</span></figcaption>
+          <pre class="example-code" data-snippet="deep-currency"></pre>
+        </figure>
+
+        <figure class="code">
+          <figcaption><b class="lang"><code>generated/ProgramSummary.ts</code></b><span class="what">A projection becomes a read-only database view, not a table: <code>ProgramSummary</code> passes through <code>Author.name</code> and aggregates over its lessons and purchases</span></figcaption>
+          <pre class="example-code" data-snippet="deep-projection"></pre>
+        </figure>
+
+        <p class="small">Run it yourself: every metadata and generated-code block on this site is cut from <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/examples">a committed example</a> that loads and generates a full typed stack with zero errors and zero warnings, and the cuts are checked against the real generated files on every release. Every construct it uses (projections, origins, currency views, field-level validators) is <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/fixtures/conformance">conformance-gated</a> in TypeScript, Java, Kotlin, C# and Python.</p>
+      </section>
+
+      <section class="doc-sec" id="next" aria-label="Next">
+        <div class="btn-row">
+          <a href="/getting-started.html#generators" class="btn btn-primary">Choose your generators</a>
+          <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/recipes/write-your-own-generator.md" class="btn btn-secondary">The recipe</a>
+          <a href="/checks.html" class="btn btn-secondary">What fails the build</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p class="site-footer-links">
+        <strong>MetaObjects</strong>
+        <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a>
+        <a href="/roadmap.html">Roadmap</a>
+        <a href="/story.html">Story</a>
+        <a href="/story.html#help">Contribute</a>
+      </p>
+      <p class="site-footer-links">
+        <strong>For AI agents</strong>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/CLAUDE.md">CLAUDE.md</a>
+      </p>
+      <p class="site-footer-meta">
+        Led and maintained by <a href="https://dougmealing.com">Doug Mealing</a>. Talk to the creator: <a href="https://metaobjects.com">metaobjects.com</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

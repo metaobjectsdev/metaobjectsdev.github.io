@@ -36,13 +36,21 @@
       </button>
       <nav id="site-nav" aria-label="Site">
         <a href="/getting-started.html" class="nav-link">Get started</a>
-        <a href="/requirements.html" class="nav-link" aria-current="page">Requirements</a>
-        <a href="/story.html" class="nav-link">Story</a>
-        <a href="/videos.html" class="nav-link">Videos</a>
-        <a href="/roadmap.html" class="nav-link">Roadmap</a>
-        <a href="/reference/" class="nav-link">Reference</a>
-        <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link">Spec</a>
-        <a href="/#ai" class="nav-link">For AI</a>
+        <a href="/checks.html" class="nav-link">What it checks</a>
+        <a href="/generators.html" class="nav-link">Generators</a>
+        <a href="/compare.html" class="nav-link">Compare</a>
+        <a href="/adopters.html" class="nav-link">Built with it</a>
+        <div class="nav-group">
+          <button class="nav-link nav-group-btn is-current" type="button" aria-expanded="false" aria-controls="nav-docs">Docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="nav-docs">
+            <a href="/requirements.html" class="nav-link" aria-current="page">Requirements</a>
+            <a href="/videos.html" class="nav-link">Videos</a>
+            <a href="/roadmap.html" class="nav-link">Roadmap</a>
+            <a href="/story.html" class="nav-link">Story</a>
+            <a href="/reference/" class="nav-link">Reference</a>
+            <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link">Spec</a>
+          </div>
+        </div>
         <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link nav-icon" aria-label="GitHub">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         </a>
@@ -50,7 +58,7 @@
     </header>
 
     <div class="page-head">
-      <p class="crumbs">Capability requirements: vocabulary and the verify gate in all five ports</p>
+      <p class="crumbs">Capability requirements</p>
       <h1>Check what your AI actually built.</h1>
       <p class="page-lede">
       Tests only exercise code that exists. That's why a suite can pass on top of an
@@ -66,9 +74,9 @@
     <details class="toc" open>
       <summary>On this page <span class="now"></span></summary>
       <ol>
+        <li><a href="#found">What it found</a></li>
         <li><a href="#drift">The failure that comes after drift</a></li>
         <li><a href="#declaring">Declaring a capability</a></li>
-        <li><a href="#found">What it found</a></li>
         <li><a href="#ships">What you get, and what you build</a></li>
         <li><a href="#where">Where it sits</a></li>
         <li><a href="#start">Start with one capability</a></li>
@@ -76,16 +84,40 @@
     </details>
 
     <div class="doc-body">
+      <section class="doc-sec" id="found">
+      <h2>What it found</h2>
+      <p>
+        Declared across <a href="/adopters.html">three shipping products</a> — roughly 700 capabilities — against suites that
+        were passing at the time. A sample:
+      </p>
+
+      <dl class="rows rows--wide">
+        <div><dt>A bot could not be retired.</dt><dd>A <code>status</code> column with no writer
+          anywhere. Every bot held the default, permanently.</dd></div>
+        <div><dt>A season could not be run privately.</dt><dd>Owner and password columns exist. No
+          code path sets either one.</dd></div>
+        <div><dt>Private tables ignored their own stakes.</dt><dd>The blinds column is never
+          written, so every private table silently ran at the database default.</dd></div>
+        <div><dt>Interrupted work was never recovered.</dt><dd>No lease, no timeout, and both
+          recovery queries select only pending rows — caught while production still had zero
+          stranded rows.</dd></div>
+        <div><dt>A metrics rollup was marked done with an empty table.</dt><dd>Its only insert path
+          was generated CRUD that nothing called.</dd></div>
+      </dl>
+
+      <p>
+        These were found in a codebase with <strong>1,280 tests passing and zero failures</strong>,
+        and the deepest retrofit of the three — a codebase where 93% of the history predates its
+        requirements — produced the most of them. <strong>You do not need a greenfield project.</strong>
+        This works on the code you already have, and best on the parts you are least sure about.
+      </p>
+      </section>
+
       <section class="doc-sec" id="drift">
       <h2>The failure that comes after drift</h2>
       <p>
-        Drift is when your code stops agreeing with your model. <a href="/videos.html">MetaObjects
-        already turns that into a build error</a> across your code, your prompts and your schema.
-      </p>
-      <p>
-        This is the other one. Your code can agree with your model perfectly, and the model can
-        still describe a capability your software does not have. Agent-written work fails that way
-        in three recognisable shapes:
+        Your code can agree with your model perfectly while the model describes a capability your
+        software does not have. Agent-written work fails that way in three recognisable shapes:
       </p>
 
       <dl class="rows">
@@ -102,6 +134,7 @@
         assertion, no type that stopped lining up — so every gate you own stays green and reports
         that it checked. <strong>Your test suite can't see these three shapes</strong>, which is
         why the fix has to live somewhere else: in the model, next to the entities, where a claim can be resolved instead of read.
+        Drift, where code stops agreeing with the model, is <a href="/checks.html">already a build error</a>.
       </p>
       </section>
 
@@ -142,60 +175,24 @@
       </p>
 
       <p>
-        Which is exactly as far as a structural check goes, and that limit is the reason this
-        page exists. A near-identical entry in a live product was <span class="tok-err">wrong</span>:
-        the field it named existed, so the link resolved and every structural check passed.
-        Nothing in the codebase ever wrote that column, so every row held the default forever.
-        The capability could not be exercised at all.
+        The link tells you where a capability is supposed to live. In a live product, an entry
+        like this one named a column that existed, so the link resolved, and nothing in the
+        codebase ever wrote that column: every row held the default. Knowing where to look is
+        what found it, with one question:
       </p>
 
       <blockquote>
-        Knowing where a capability is supposed to live is what
-        lets you ask the only question that finds these: what would I have to break to make this
-        claim fail?
+        What would I have to break to make this claim fail?
       </blockquote>
-      </section>
-
-      <section class="doc-sec" id="found">
-      <h2>What it found</h2>
-      <p>
-        Declared across three shipping products — roughly 700 capabilities — against suites that
-        were passing at the time. A sample:
-      </p>
-
-      <dl class="rows rows--wide">
-        <div><dt>A bot could not be retired.</dt><dd>A <code>status</code> column with no writer
-          anywhere. Every bot held the default, permanently.</dd></div>
-        <div><dt>A season could not be run privately.</dt><dd>Owner and password columns exist. No
-          code path sets either one.</dd></div>
-        <div><dt>Private tables ignored their own stakes.</dt><dd>The blinds column is never
-          written, so every private table silently ran at the database default.</dd></div>
-        <div><dt>Interrupted work was never recovered.</dt><dd>No lease, no timeout, and both
-          recovery queries select only pending rows — caught while production still had zero
-          stranded rows.</dd></div>
-        <div><dt>A metrics rollup was marked done with an empty table.</dt><dd>Its only insert path
-          was generated CRUD that nothing called.</dd></div>
-      </dl>
-
-      <p>
-        These were found in a codebase with <strong>1,280 tests passing and zero failures</strong>,
-        and the deepest retrofit of the three — a codebase where 93% of the history predates its
-        requirements — produced the most of them. <strong>You do not need a greenfield project.</strong>
-        This works on the code you already have, and best on the parts you are least sure about.
-      </p>
       </section>
 
       <section class="doc-sec" id="ships">
       <h2>What you get, and what you build</h2>
-      <p>
-        The last part is the important one, and it is not in the box yet.
-      </p>
-
       <div class="split">
         <section class="note">
           <h3>MetaObjects ships</h3>
           <ul>
-            <li>Capabilities as registered vocabulary in all five language ports — a project that
+            <li>Capabilities as registered vocabulary in TypeScript, Python, Java, Kotlin and C# — a project that
               declares none sees no change at all.</li>
             <li><code>implementedBy</code> resolved by <code>meta verify</code>. Dangling on a live or partial
               claim is an error, not a note; a live claim that names nothing is a warning.</li>
@@ -211,16 +208,11 @@
         <section class="note note--yours">
           <h3>You write</h3>
           <ul>
-            <li><strong>The assertion.</strong> A generated stub is a place to put a proof and a
-              guarantee it stays in step with the claim. It is not a proof.</li>
+            <li><strong>The assertion.</strong> The generated stub carries the claim and stays in
+              step with it. You write the assertion.</li>
             <li><strong>The proof that the assertion bites</strong> — a declared edit to your source
               that must turn that test red. If it survives, the test is decoration.</li>
           </ul>
-          <p class="small">
-            That second one is not a MetaObjects feature today. Two projects built their own
-            independently, which is the best argument for moving it into the library — and the
-            reason we would rather tell you now than have you find the gap.
-          </p>
         </section>
       </div>
 
@@ -238,8 +230,8 @@
 
       <p>
         <strong>The example above is TypeScript.</strong> Since 1.1.0 the vocabulary loads and validates in
-        all five ports, the requirement gate runs in every port's <code>verify</code>, and every port
-        ships a <code>requirement-tests</code> generator. Only the authoring lint is TypeScript-only.
+        TypeScript, Python, Java, Kotlin and C#, the requirement gate runs in each one's <code>verify</code>,
+        and each ships a <code>requirement-tests</code> generator.
       </p>
       </section>
 
@@ -281,10 +273,17 @@
         <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a>
         <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a>
         <a href="/roadmap.html">Roadmap</a>
+        <a href="/story.html">Story</a>
+        <a href="/story.html#help">Contribute</a>
+      </p>
+      <p class="site-footer-links">
+        <strong>For AI agents</strong>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/CLAUDE.md">CLAUDE.md</a>
       </p>
       <p class="site-footer-meta">
-        Led and maintained by <a href="https://dougmealing.com">Doug Mealing</a>. <a href="/#help">Contribute</a>. Paid help: <a href="https://metaobjects.com">metaobjects.com</a>
+        Led and maintained by <a href="https://dougmealing.com">Doug Mealing</a>. Talk to the creator: <a href="https://metaobjects.com">metaobjects.com</a>
       </p>
     </div>
   </footer>

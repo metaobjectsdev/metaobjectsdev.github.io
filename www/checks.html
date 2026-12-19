@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What fails the build | MetaObjects</title>
+  <meta name="description" content="Each check MetaObjects runs against the model, the command that runs it and what you see when it fails: generated code, prompt templates, the live database, shared models, hand edits and declared features.">
+  <meta name="theme-color" content="#3A5788">
+  <link rel="icon" href="/images/mo-logo-only.png" type="image/png">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/site.js" defer></script>
+
+  <meta property="og:title" content="What fails the build">
+  <meta property="og:description" content="Each check MetaObjects runs against the model, the command that runs it and what you see when it fails: generated code, prompt templates, the live database, shared models, hand edits and declared features.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://metaobjects.dev/checks.html">
+  <meta property="og:image" content="https://metaobjects.dev/images/mo-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://metaobjects.dev/checks.html">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <div class="field">
+    <header class="site-header">
+      <a href="/" class="brand">
+        <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#fff"/><path d="M8 21V10l7 7 7-7v11" fill="none" stroke="#3A5788" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">MetaObjects</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <nav id="site-nav" aria-label="Site">
+        <a href="/getting-started.html" class="nav-link">Get started</a>
+        <a href="/checks.html" class="nav-link" aria-current="page">What it checks</a>
+        <a href="/generators.html" class="nav-link">Generators</a>
+        <a href="/compare.html" class="nav-link">Compare</a>
+        <a href="/adopters.html" class="nav-link">Built with it</a>
+        <div class="nav-group">
+          <button class="nav-link nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-docs">Docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="nav-docs">
+            <a href="/requirements.html" class="nav-link">Requirements</a>
+            <a href="/videos.html" class="nav-link">Videos</a>
+            <a href="/roadmap.html" class="nav-link">Roadmap</a>
+            <a href="/story.html" class="nav-link">Story</a>
+            <a href="/reference/" class="nav-link">Reference</a>
+            <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link">Spec</a>
+          </div>
+        </div>
+        <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link nav-icon" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </nav>
+    </header>
+
+    <div class="page-head">
+      <p class="crumbs">What it checks</p>
+      <h1>What fails the build</h1>
+      <p class="page-lede">Whether your software still matches the ontology is a yes or a no from the build, not an opinion from a reviewer. Each check below has a command and an exit code.</p>
+    </div>
+  </div>
+
+  <main id="main" class="doc doc--index">
+    <details class="toc" open>
+      <summary>On this page <span class="now"></span></summary>
+      <ol>
+        <li><a href="#checks">The checks</a></li>
+        <li><a href="#ci">Running them in CI</a></li>
+        <li><a href="#details">Details</a></li>
+        <li><a href="#declared">Declared features</a></li>
+        <li><a href="#next">Next</a></li>
+      </ol>
+    </details>
+
+    <div class="doc-body doc-body--wide">
+      <section class="doc-sec" id="checks">
+        <h2>The checks</h2>
+        <p>
+          A field renamed in one service misses the worker that reads the same table. A required field reaches the API but not the Python model that mirrors it. A prompt template still says <code>{{userName}}</code> after the payload moved to <code>user.name</code>. Each of these looks fine inside the one codebase an agent is editing. Here is what <code>verify</code> checks and what you see when it fails.
+        </p>
+        <figure class="demo demo--inline">
+          <div class="media">
+            <video src="/images/cli-drift.mp4" poster="/images/cli-drift-poster.png"
+                   loop muted playsinline controls preload="metadata"
+                   width="1280" height="720"
+                   aria-label="Terminal demo: a field is renamed in the model and nobody regenerates. meta verify --codegen fails the build, meta gen regenerates the drifted file, and verify comes back clean."></video>
+          </div>
+          <figcaption class="media-cap">A field is renamed and nobody regenerates. The build fails, <code>meta gen</code> fixes it, the build passes.</figcaption>
+        </figure>
+        <div class="table-card">
+        <table class="stack-table">
+          <thead>
+            <tr>
+              <th>When this happens</th>
+              <th>What you see</th>
+              <th>Where it runs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The model changes and one app or service is not regenerated</td>
+              <td>That app's <code>verify</code> exits 1 and lists the generated files that no longer match the model. Regenerate, and your compiler flags any hand-written code that no longer fits (in Python, mypy or pyright does).</td>
+              <td><span class="fit-ship">All six languages.</span> TypeScript <code>meta verify --codegen</code>; Python <code>metaobjects verify</code>; Java and Kotlin <code>mvn metaobjects:verify</code>; C# <code>dotnet meta verify --codegen</code>; Rust <code>cargo meta verify --codegen</code>. Each app runs its own check in its own CI.</td>
+            </tr>
+            <tr>
+              <td>A prompt or output template (email, export, docs) uses a field its typed payload doesn't carry, or the payload field was renamed</td>
+              <td><code>ERR_VAR_NOT_ON_PAYLOAD</code>, exit 1, with the template file and line. A missing template file fails too.</td>
+              <td><span class="fit-ship">All six languages for Mustache;</span> Jinja in Python and TypeScript. A bare <code>verify</code> runs it once a template root is configured.</td>
+            </tr>
+            <tr>
+              <td>The live database no longer matches the model: a column renamed, missing or extra</td>
+              <td><code>meta verify --db &lt;url&gt;</code> exits 1 and lists the column differences. On Postgres it applies the model's schema to a throwaway database and compares the two catalogs, so columns, types, defaults, CHECKs, indexes and view bodies are compared in Postgres's own spelling.</td>
+              <td><span class="fit-ship">Postgres, SQLite and Cloudflare D1,</span> from the Node <code>meta</code> CLI, for an app in any language.</td>
+            </tr>
+            <tr>
+              <td>The model lives in another repo and its publisher changed it</td>
+              <td><code>meta verify --deps</code> exits 1 with <code>ERR_DEPENDENCY_UPSTREAM_DRIFT</code>.</td>
+              <td><span class="fit-ship">TypeScript, Python, Java, Kotlin and C#</span> publish a shared model, load the committed, hash-locked snapshot and refuse a stale one, from a folder path or an npm, Python, Maven or NuGet package.</td>
+            </tr>
+            <tr>
+              <td>Someone hand-edits a generated file, then the model changes</td>
+              <td>The edit is never silently overwritten: regeneration refuses the file by name. TypeScript three-way merges the edit instead, and its <code>meta verify --codegen</code> lists every hand-edited file.</td>
+              <td><span class="fit-ship">All six languages;</span> the three-way merge in TypeScript.</td>
+            </tr>
+            <tr>
+              <td>A requirement marked live points at a field or route that was renamed or removed</td>
+              <td><code>ERR_REQUIREMENT_DANGLING_REF</code>, exit 1. A live requirement that names nothing implementing it is a warning, or a failure with <code>--require-implementers</code>.</td>
+              <td><span class="fit-ship">TypeScript, Python, Java, Kotlin and C#,</span> on every verify run.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="ci">
+        <h2>Running them in CI</h2>
+        <p>
+          A bare <code>verify</code> runs three checks in TypeScript, Python, Java, Kotlin and C#: generated code, templates and the requirement links. Rust's runs generated code and templates. Name <code>--db</code> and <code>--deps</code> in CI to add the database and shared-model checks.
+        </p>
+        <figure class="code">
+          <figcaption><b class="lang">Shell</b><span class="what">The checks, in a TypeScript project</span></figcaption>
+          <pre class="example-code"><code>npx meta verify                         <span class="comment"># the default: generated code, templates and requirements</span>
+npx meta verify --codegen               <span class="comment"># generated code vs the model, on its own</span>
+npx meta verify --db file:dev.sqlite    <span class="comment"># live database schema vs the model</span>
+npx meta verify --deps                  <span class="comment"># a shared model vs its publisher</span></code></pre>
+        </figure>
+      </section>
+
+      <section class="doc-sec" id="details">
+        <h2>Details</h2>
+        <dl class="rows">
+          <div><dt>Jinja templates</dt><dd>The check walks the parsed Jinja template. A reference it cannot settle without running the template fails with <code>ERR_TEMPLATE_NOT_STATIC</code>, so an unresolved reference is reported, not passed.</dd></div>
+          <div><dt>Hand edits</dt><dd>TypeScript merges a hand edit on the machine that generated the file; a conflict leaves markers and fails. In a fresh CI checkout, and in the other languages, regeneration refuses the file by name. A project that <code>meta init</code> scaffolds fails the build on a hand-edited file (<code>verify.handEdits: "fail"</code>); an older project gets a notice, and <code>--forbid-hand-edits</code> fails that run.</dd></div>
+          <div><dt>Shared models</dt><dd><code>--deps</code> reads the publisher from its checkout path or its installed package. Each language checks a dependency that is a folder path; syncing the snapshot, and checking one that is an npm, Python, Maven or NuGet package, run in the Node <code>meta</code> CLI.</dd></div>
+          <div><dt>Any language's database</dt><dd><code>meta verify --db</code> and <code>meta migrate</code> are Node commands that read the same model, so a Java, C#, Python or Rust app uses them for its schema too.</dd></div>
+        </dl>
+      </section>
+
+      <section class="doc-sec" id="declared">
+        <h2>Checking that declared features exist</h2>
+        <p>
+          Drift checks cannot see a second failure: your code agrees with your model, and the model describes a capability your software does not have. The columns exist, the types match and the tests pass, but no code ever writes the value.
+        </p>
+        <p>
+          This is for teams that have to prove what their software implements: regulated, audited, or built to a contract. Declared across <a href="/adopters.html">three shipping products</a>, that check found a bot that could not be retired, a season that could not be run privately, private tables silently running at the database default, and an interrupted-work recovery path that was never built, in a codebase with <strong>1,280 tests passing and zero failures</strong>. A capability declared in MetaObjects is a node in the same model as your entities, and <code>verify</code> checks that the field or route it names exists.
+        </p>
+        <p><a href="/requirements.html">How capability requirements work</a></p>
+      </section>
+
+      <section class="doc-sec" id="next" aria-label="Next">
+        <div class="btn-row">
+          <a href="/getting-started.html" class="btn btn-primary">Get started</a>
+          <a href="/generators.html" class="btn btn-secondary">Write your own generators</a>
+          <a href="/videos.html#drift-detection" class="btn btn-secondary">Watch drift detection</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p class="site-footer-links">
+        <strong>MetaObjects</strong>
+        <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a>
+        <a href="/roadmap.html">Roadmap</a>
+        <a href="/story.html">Story</a>
+        <a href="/story.html#help">Contribute</a>
+      </p>
+      <p class="site-footer-links">
+        <strong>For AI agents</strong>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/CLAUDE.md">CLAUDE.md</a>
+      </p>
+      <p class="site-footer-meta">
+        Led and maintained by <a href="https://dougmealing.com">Doug Mealing</a>. Talk to the creator: <a href="https://metaobjects.com">metaobjects.com</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
