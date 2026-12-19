@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How MetaObjects compares | MetaObjects</title>
+  <meta name="description" content="MetaObjects works beside your ORM, your OpenAPI or TypeSpec contract and your Markdown specs. Per-language comparisons, a capability matrix, and what is supported today.">
+  <meta name="theme-color" content="#3A5788">
+  <link rel="icon" href="/images/mo-logo-only.png" type="image/png">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/site.js" defer></script>
+
+  <meta property="og:title" content="How MetaObjects compares">
+  <meta property="og:description" content="MetaObjects works beside your ORM, your OpenAPI or TypeSpec contract and your Markdown specs. Per-language comparisons, a capability matrix, and what is supported today.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://metaobjects.dev/compare.html">
+  <meta property="og:image" content="https://metaobjects.dev/images/mo-logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://metaobjects.dev/compare.html">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <div class="field">
+    <header class="site-header">
+      <a href="/" class="brand">
+        <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#fff"/><path d="M8 21V10l7 7 7-7v11" fill="none" stroke="#3A5788" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">MetaObjects</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <nav id="site-nav" aria-label="Site">
+        <a href="/getting-started.html" class="nav-link">Get started</a>
+        <a href="/checks.html" class="nav-link">What it checks</a>
+        <a href="/generators.html" class="nav-link">Generators</a>
+        <a href="/compare.html" class="nav-link" aria-current="page">Compare</a>
+        <a href="/adopters.html" class="nav-link">Built with it</a>
+        <div class="nav-group">
+          <button class="nav-link nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-docs">Docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="nav-docs">
+            <a href="/requirements.html" class="nav-link">Requirements</a>
+            <a href="/videos.html" class="nav-link">Videos</a>
+            <a href="/roadmap.html" class="nav-link">Roadmap</a>
+            <a href="/story.html" class="nav-link">Story</a>
+            <a href="/reference/" class="nav-link">Reference</a>
+            <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link">Spec</a>
+          </div>
+        </div>
+        <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link nav-icon" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </nav>
+    </header>
+
+    <div class="page-head">
+      <p class="crumbs">Compare</p>
+      <h1>MetaObjects works beside the tools you have</h1>
+      <p class="page-lede">An ORM maps one language to one database. MetaObjects holds the model that the ORM schema, the API types, the validators and the prompts are all generated from.</p>
+    </div>
+  </div>
+
+  <main id="main" class="doc doc--index">
+    <details class="toc" open>
+      <summary>On this page <span class="now"></span></summary>
+      <ol>
+        <li><a href="#your-orm">With the ORM you have</a></li>
+        <li><a href="#languages">By language</a></li>
+        <li><a href="#matrix">Capability matrix</a></li>
+        <li><a href="#openapi">With OpenAPI or TypeSpec</a></li>
+        <li><a href="#spec-driven">If you work spec-driven</a></li>
+        <li><a href="#supported">Supported today</a></li>
+      </ol>
+    </details>
+
+    <div class="doc-body doc-body--wide">
+      <section class="doc-sec" id="your-orm">
+        <h2>Using it with the ORM you have</h2>
+        <p>
+          Keep Prisma, Hibernate, EF Core or SQLAlchemy. Every port can generate just the types and validators (the API contract and the prompt payloads) and leave persistence to the ORM you already run. Your ORM's schema files stay yours, and MetaObjects sits beside them. In TypeScript it can also write your <code>schema.prisma</code> from the model, and <code>verify</code> fails when someone edits it by hand or it falls behind.
+        </p>
+        <div class="table-card">
+        <table class="stack-table">
+          <thead>
+            <tr>
+              <th>If you use</th>
+              <th>Generate only this</th>
+              <th>How</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TypeScript</strong> <span class="with">Prisma, Drizzle, TypeORM, Kysely</span></td>
+              <td>TypeScript types and Zod schemas, with no Drizzle import; with Prisma, the <code>schema.prisma</code> as well</td>
+              <td>Add an output target with <code>runtime: false</code>, or model the shape without a <code>source.rdb</code> table. For Prisma, set <code>orm: "prisma"</code> and add the <code>prisma-schema</code> generator.</td>
+            </tr>
+            <tr>
+              <td><strong>Java</strong> <span class="with">Hibernate/JPA, jOOQ, JDBC</span></td>
+              <td>DTO records with Jakarta validation, and repository interfaces with no JPA annotations</td>
+              <td>The <code>dto</code> and <code>value-object</code> generators; implement the repository with whatever you use.</td>
+            </tr>
+            <tr>
+              <td><strong>Kotlin</strong> <span class="with">Exposed, jOOQ, Spring Data</span></td>
+              <td>Data classes with Jakarta annotations</td>
+              <td>The <code>entity</code> generator; leave out <code>exposed-table</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>C#</strong> <span class="with">EF Core, Dapper</span></td>
+              <td>Plain POCOs with DataAnnotations and no EF mapping</td>
+              <td>Model the shape without a <code>source.rdb</code> table, and leave out <code>db-context</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Python</strong> <span class="with">SQLAlchemy, Django ORM</span></td>
+              <td>Pydantic v2 models, with no SQLAlchemy or Django import</td>
+              <td>The <code>entity</code> generator.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <p>
+          On any database, the types and validators above generate the same way. Which databases the migrations and the live-database check cover is in <a href="#supported">Supported today</a>.
+        </p>
+      </section>
+
+      <section class="doc-sec" id="languages">
+        <h2>By language</h2>
+        <p>
+          The popular per-language ORMs are excellent at mapping one language to one database. MetaObjects adds the model above them: the same facts generated into each layer and each language, with prompts filled from that data and a build that checks all of it.
+        </p>
+
+        <div class="table-card">
+        <table class="stack-table">
+          <thead>
+            <tr>
+              <th>Language</th>
+              <th>Popular alternatives</th>
+              <th>What they do well</th>
+              <th>What MetaObjects adds</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TypeScript</strong></td>
+              <td><a href="https://prisma.io">Prisma</a>, <a href="https://orm.drizzle.team">Drizzle</a>, <a href="https://typeorm.io">TypeORM</a>, <a href="https://kysely.dev">Kysely</a></td>
+              <td>Mature schema-to-migration loops. Excellent type-safe SQL ergonomics (Drizzle, Kysely). Mature ecosystem.</td>
+              <td>Drizzle + Zod output, or Zod types plus a generated <code>schema.prisma</code> for Prisma. Plus five other languages from the same source, typed prompt rendering, output parsers and <code>meta verify</code> drift gates.</td>
+            </tr>
+            <tr>
+              <td><strong>Java</strong></td>
+              <td><a href="https://hibernate.org">Hibernate / JPA</a>, <a href="https://jooq.org">jOOQ</a>, <a href="https://spring.io/projects/spring-data-jpa">Spring Data JPA</a></td>
+              <td>Industry-standard ORM (Hibernate). Type-safe SQL with code-first generation (jOOQ). Repository abstractions (Spring Data).</td>
+              <td>DTO records with Jakarta validation, Spring controllers, and repository interfaces you implement with JPA, jOOQ or JDBC. Plus five other languages from the same source.</td>
+            </tr>
+            <tr>
+              <td><strong>Kotlin</strong></td>
+              <td><a href="https://github.com/JetBrains/Exposed">Exposed</a>, <a href="https://ktor.io">Ktor</a> + jOOQ, <a href="https://github.com/Kotlin/kotlinx.serialization">kotlinx.serialization</a></td>
+              <td>Idiomatic Kotlin SQL DSL (Exposed). Solid web stack (Ktor). First-class coroutines.</td>
+              <td>KotlinPoet-generated data classes + Exposed Tables from the same metamodel that drives the Java / TS / Python / C# stacks. Held to the same reading of the model as the other ports by the shared conformance corpora.</td>
+            </tr>
+            <tr>
+              <td><strong>C#.NET</strong></td>
+              <td><a href="https://learn.microsoft.com/en-us/ef/core/">EF Core</a>, <a href="https://www.learndapper.com/">Dapper</a>, <a href="https://nhibernate.info/">NHibernate</a></td>
+              <td>Microsoft-supported, deeply integrated with ASP.NET (EF Core). Lightweight micro-ORM speed (Dapper).</td>
+              <td>Plain POCOs beside your own EF Core context, or a generated <code>AppDbContext</code> + ASP.NET routes. Plus the cross-port REST API contract: your C# server agrees with the TS / Java / Kotlin / Python services on filter operators, pagination envelopes and 404 shapes.</td>
+            </tr>
+            <tr>
+              <td><strong>Python</strong></td>
+              <td><a href="https://www.sqlalchemy.org/">SQLAlchemy</a>, <a href="https://docs.djangoproject.com/en/stable/topics/db/models/">Django ORM</a>, <a href="https://docs.pydantic.dev/">Pydantic</a> + <a href="https://fastapi.tiangolo.com/">FastAPI</a>, <a href="https://sqlmodel.tiangolo.com/">SQLModel</a></td>
+              <td>Mature ORM (SQLAlchemy). Batteries-included framework (Django). Excellent validation (Pydantic).</td>
+              <td>Pydantic schemas + FastAPI routers from the same metamodel that drives every other port. They sit beside SQLAlchemy or Django ORM, with the same verify gates as every other port.</td>
+            </tr>
+            <tr>
+              <td><strong>Schema-first API tools</strong></td>
+              <td><a href="https://www.openapis.org/">OpenAPI</a>, <a href="https://typespec.io">TypeSpec</a>, <a href="https://smithy.io">Smithy</a>, <a href="https://grpc.io">Protobuf</a> + <a href="https://buf.build">Buf</a></td>
+              <td>The standard for public and partner APIs. Breaking-change checks against the last release (<code>oasdiff</code>, <code>buf breaking</code>). Clients, SDKs, docs, gateways and MCP servers generated from the spec.</td>
+              <td>The database schema and the prompt payloads from the same model as the API types, checked by one <code>verify</code>. Since 1.3.0 the <code>openapi</code> generator (TypeScript) writes the OpenAPI 3.1 document from that model, so <code>oasdiff</code> and the rest of that toolchain run on it at a public API boundary.</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+
+      <section class="doc-sec" id="matrix">
+        <h2>Capability matrix, including AI-agent suitability</h2>
+        <p>The last four rows are about how easily an AI coding agent can work with each tool. MetaObjects was designed around them from the start.</p>
+
+        <div class="table-card">
+        <table class="capability-matrix">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>MetaObjects</th>
+              <th>Prisma / Drizzle</th>
+              <th>JPA / EF Core / SQLAlchemy</th>
+              <th>OpenAPI / TypeSpec / Smithy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Per-language codegen</td>            <td class="yes">6 languages</td>      <td class="yes">TS only</td>             <td class="yes">single-lang</td>      <td class="yes">clients, stubs, model types</td></tr>
+            <tr><td>Cross-language source of truth</td>           <td class="yes">six ports, conformance-tested</td>     <td class="no">no</td>                  <td class="no">no</td>                <td class="partial">API shape only</td></tr>
+            <tr><td>Schema migrations</td>                         <td class="yes">diff + emit + apply: Postgres, SQLite, D1 (Node CLI)</td>           <td class="yes">yes</td>                <td class="yes">yes</td>              <td class="no">no</td></tr>
+            <tr><td>Typed validation at the wire boundary</td>     <td class="yes">Zod / Pydantic / Jakarta / DataAnnotations</td> <td class="partial">runtime only</td>   <td class="partial">annotations</td>  <td class="partial">schema-only</td></tr>
+            <tr><td>Runtime metadata (drive behavior dynamically)</td> <td class="yes">TS / Java / Kotlin / Python</td>                <td class="no">no</td>                  <td class="partial">reflection</td>   <td class="no">no</td></tr>
+            <tr><td>Drift detection (build-time)</td>              <td class="yes"><code>verify</code> in every port</td>      <td class="partial">migration diff</td> <td class="partial">migration diff</td><td class="partial">regenerate + <code>git diff</code>, which you script</td></tr>
+            <tr><td>Breaking-change check against the last release</td> <td class="partial"><code>oasdiff</code> on the OpenAPI document it emits</td> <td>&mdash;</td> <td>&mdash;</td> <td class="yes">yes (<code>oasdiff</code>, <code>buf breaking</code>)</td></tr>
+            <tr><td>Publishes an OpenAPI / JSON Schema document</td> <td class="yes">yes, since 1.3.0 (TypeScript generators <code>openapi</code> and <code>contract-schema</code>)</td> <td>&mdash;</td> <td>&mdash;</td> <td class="yes">yes</td></tr>
+            <tr><td>Typed prompt construction + render</td>        <td class="yes">6 ports, conformance-gated</td>    <td class="no">no</td>                  <td class="no">no</td>                <td class="no">no</td></tr>
+            <tr><td>Typed parser for the LLM's response</td> <td class="yes">6 ports (Zod / Pydantic / Jackson / kotlinx / STJ / serde)</td> <td class="no">no</td> <td class="no">no</td> <td class="no">no</td></tr>
+            <tr><td>Hand-edit-preserving regen</td>                <td class="yes">never silently overwritten; 3-way merge in TS</td>                    <td class="partial">user-edits adjacent</td> <td class="partial">scaffolding only</td> <td class="partial">codegen reruns</td></tr>
+            <tr class="ai-row"><td>Machine-readable metadata (grep-friendly)</td> <td class="yes">YAML/JSON, named constants</td> <td class="partial">DSL or schema.prisma</td> <td class="no">annotations / decorators</td> <td class="yes">YAML/JSON</td></tr>
+            <tr class="ai-row"><td>Generated code is plain (no proxy/decorator magic)</td> <td class="yes">plain native code</td> <td class="yes">yes</td>         <td class="no">proxy/runtime magic</td><td class="yes">yes</td></tr>
+            <tr class="ai-row"><td>Deterministic regen (same in → same out)</td> <td class="yes">conformance-gated</td><td class="yes">yes</td>                <td class="yes">yes</td>              <td class="yes">yes</td></tr>
+            <tr class="ai-row"><td>Small surface area for agent context window</td><td class="yes"><span data-count="baseTypes">14</span> base types + extensions</td> <td class="partial">single-lang ORM API</td> <td class="no">large framework surface</td><td class="yes">small spec</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <p class="note">
+          On a single TypeScript app, MetaObjects generates the Drizzle tables you would have written, plus the Zod schemas, the routes and the migrations. With more than one app or language, each one generates from the same model and is checked against it. For a multi-language team in one repo (TS + Python, TS + Java, or all six), no other system in this matrix generates and checks the tables, the API types and the prompts from one model. TypeSpec comes closest, and only for the API layer.
+        </p>
+      </section>
+
+      <section class="doc-sec" id="openapi">
+        <h2>If you already use OpenAPI or TypeSpec</h2>
+        <p>Keep them. A schema-first API gives you TypeSpec or OpenAPI as the source, a generated TypeScript client and Pydantic models, a step in CI that regenerates and runs <code>git diff --exit-code</code>, and <code>oasdiff</code> or <code>buf breaking</code> against the last release. Those tools are standard and mature, and they check compatibility across versions. MetaObjects leaves that check to them and, since 1.3.0, writes the OpenAPI document they read.</p>
+
+        <div class="table-card">
+        <table class="stack-table">
+          <thead>
+            <tr>
+              <th>Concern</th>
+              <th>OpenAPI or TypeSpec, plus a diff in CI</th>
+              <th>MetaObjects</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>API types in each language</td><td>Generated from the spec (openapi-typescript, datamodel-code-generator and others)</td><td>Generated from the model, in six languages</td></tr>
+            <tr><td>Generated code is out of date</td><td>A regenerate-and-diff step you write</td><td>Built into <code>verify</code> in every port</td></tr>
+            <tr><td>A change breaks existing clients</td><td><code>oasdiff</code> / <code>buf breaking</code></td><td><code>oasdiff</code>, run on the OpenAPI document the model emits</td></tr>
+            <tr><td>Database schema</td><td>A separate tool and source: Atlas, Alembic, Prisma, drizzle-kit</td><td>The same model: <code>meta migrate</code> and <code>verify --db</code> (Postgres, SQLite, D1), or a generated <code>schema.prisma</code></td></tr>
+            <tr><td>Prompt templates filled from the data</td><td>Not covered; a <code>StrictUndefined</code> render test you write</td><td><code>verify</code> fails on a template variable the payload lacks (Mustache in every port, Jinja in Python and TypeScript)</td></tr>
+            <tr><td>Declared features exist in the code</td><td>Not covered</td><td>Requirement links that must resolve to real fields and routes</td></tr>
+            <tr><td>Publish an OpenAPI document</td><td>Yes</td><td>Yes, since 1.3.0: the <code>openapi</code> generator (TypeScript) writes OpenAPI 3.1, and <code>contract-schema</code> writes JSON Schema.</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <p class="note">
+          If the database, the API types in two or more languages and the prompts drift from each other, that is three pipelines that don't know about each other, and MetaObjects replaces them with one model and one check. A team with partners on its API can have both: since 1.3.0 the <code>openapi</code> generator writes the OpenAPI spec from the same model, so the two stay in step.
+        </p>
+      </section>
+
+      <section class="doc-sec" id="spec-driven">
+        <h2>If you already work spec-driven</h2>
+        <p>Spec Kit, Kiro and OpenSpec get a feature started well: a spec, a plan and a task list in Markdown, then the agent writes the code. After the first iteration nobody updates the Markdown, each service re-derives the same types slightly differently, and nothing fails when the code and the spec drift apart. A Markdown spec is read by the agent. It is not checked by the build.</p>
+
+        <div class="table-card">
+        <table class="stack-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Markdown specs (Spec Kit, Kiro, OpenSpec)</th>
+              <th>The MetaObjects model</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>What it holds</td><td>Intent, design, plan and tasks, in prose</td><td>Entities, API types, prompt payloads and declared features, as typed metadata</td></tr>
+            <tr><td>Who reads it</td><td>Your agent, when it starts a task</td><td>The generators on every build, and your agent</td></tr>
+            <tr><td>When the code drifts from it</td><td>You find out in review, or in production</td><td><code>verify</code> exits 1 and names the file, template or feature</td></tr>
+            <tr><td>Reviewing a change</td><td>Pages of generated Markdown</td><td>A short model diff; the generated code is checked by <code>verify</code> rather than read line by line</td></tr>
+            <tr><td>Same input twice</td><td>The agent may write different code</td><td>Each port is held to the same expected results on shared inputs by the shared conformance fixtures</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <p class="note">
+          They work together: a feature spec names model entities instead of copying their fields, and the agent changes the model first, then regenerates. The check proves that the code matches the model; tests prove that the feature behaves correctly.
+        </p>
+      </section>
+
+      <section class="doc-sec" id="supported">
+        <h2>Supported today</h2>
+        <p>What each part covers in the current release. Anything planned is on <a href="/roadmap.html">the roadmap</a>, and is labelled as planned wherever this site mentions it.</p>
+
+        <div class="table-card">
+        <table class="stack-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Covers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Code generation</td><td>TypeScript, Java, Kotlin, C#, Python and Rust</td></tr>
+            <tr><td>Checking generated code and prompt templates</td><td>All six languages</td></tr>
+            <tr><td>Template languages</td><td>Mustache in all six; Jinja in Python and TypeScript</td></tr>
+            <tr><td>Typed prompt payloads, rendering and response parsers</td><td>All six languages</td></tr>
+            <tr><td>Requirement links and the <code>requirement-tests</code> generator</td><td>TypeScript, Python, Java, Kotlin and C#. The authoring lint for requirements runs in TypeScript.</td></tr>
+            <tr><td>Schema migrations and the live-database check</td><td>Postgres, SQLite and Cloudflare D1, from the Node <code>meta</code> CLI, for an app in any language. On MySQL, SQL Server, Oracle and other databases, generate the types and validators and keep the migrations you have.</td></tr>
+            <tr><td>Databases the generated code is tested against</td><td>Postgres in every port; SQLite and MySQL for parts of it. The generated C# <code>AppDbContext</code> uses Postgres column types.</td></tr>
+            <tr><td>Publishing and consuming a shared model</td><td>TypeScript, Python, Java, Kotlin and C#, over a folder path or an npm, Python, Maven or NuGet package</td></tr>
+            <tr><td>Runtime metadata</td><td>TypeScript, Java, Kotlin and Python</td></tr>
+            <tr><td>Hand-edit protection</td><td>All six languages; three-way merge in TypeScript</td></tr>
+            <tr><td>OpenAPI 3.1 and JSON Schema documents</td><td>The TypeScript <code>openapi</code> and <code>contract-schema</code> generators</td></tr>
+            <tr><td>UI generation and runtime (forms, grids, TanStack hooks)</td><td>TypeScript and React. A server in any language can serve it.</td></tr>
+            <tr><td>Scaffolding a new generator from a command</td><td>TypeScript (<code>meta generator new</code>). The other languages start from a class or function: see <a href="/generators.html#own">Write your own generators</a>.</td></tr>
+            <tr><td>Libraries</td><td><code>ai</code> is stable; <code>iam</code> is in preview. Both load in all six ports.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p class="site-footer-links">
+        <strong>MetaObjects</strong>
+        <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a>
+        <a href="/roadmap.html">Roadmap</a>
+        <a href="/story.html">Story</a>
+        <a href="/story.html#help">Contribute</a>
+      </p>
+      <p class="site-footer-links">
+        <strong>For AI agents</strong>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/CLAUDE.md">CLAUDE.md</a>
+      </p>
+      <p class="site-footer-meta">
+        Led and maintained by <a href="https://dougmealing.com">Doug Mealing</a>. Talk to the creator: <a href="https://metaobjects.com">metaobjects.com</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

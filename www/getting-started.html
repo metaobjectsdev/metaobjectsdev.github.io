@@ -28,13 +28,21 @@
       </button>
       <nav id="site-nav" aria-label="Site">
         <a href="/getting-started.html" class="nav-link" aria-current="page">Get started</a>
-        <a href="/requirements.html" class="nav-link">Requirements</a>
-        <a href="/story.html" class="nav-link">Story</a>
-        <a href="/videos.html" class="nav-link">Videos</a>
-        <a href="/roadmap.html" class="nav-link">Roadmap</a>
-        <a href="/reference/" class="nav-link">Reference</a>
-        <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link">Spec</a>
-        <a href="/#ai" class="nav-link">For AI</a>
+        <a href="/checks.html" class="nav-link">What it checks</a>
+        <a href="/generators.html" class="nav-link">Generators</a>
+        <a href="/compare.html" class="nav-link">Compare</a>
+        <a href="/adopters.html" class="nav-link">Built with it</a>
+        <div class="nav-group">
+          <button class="nav-link nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-docs">Docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="nav-docs">
+            <a href="/requirements.html" class="nav-link">Requirements</a>
+            <a href="/videos.html" class="nav-link">Videos</a>
+            <a href="/roadmap.html" class="nav-link">Roadmap</a>
+            <a href="/story.html" class="nav-link">Story</a>
+            <a href="/reference/" class="nav-link">Reference</a>
+            <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link">Spec</a>
+          </div>
+        </div>
         <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link nav-icon" aria-label="GitHub">
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         </a>
@@ -44,10 +52,8 @@
     <div class="page-head">
       <p class="crumbs">Getting started: build it with Claude Code, or by hand</p>
       <h1>One typed model becomes idiomatic code, in your language.</h1>
-      <p class="page-lede">Scaffold once, then <strong>tell Claude Code what you want</strong>: <em>"build the REST API
-        for tasks,"</em> <em>"add a priority field and update everything."</em> Because <code>meta&nbsp;init</code> installs
-        the MetaObjects skills, it knows the model is the source of truth. It edits the model, picks the generators the
-        job needs, and <strong>generates the code</strong>; it never hand-writes the boilerplate. Every command and
+      <p class="page-lede">Scaffold once, then <strong>tell your coding agent what you want</strong>. <code>meta&nbsp;init</code>
+        installs the MetaObjects skills, so the agent edits the model and generates the code. Every command and
         output below was run and checked against <code>@metaobjectsdev/cli@1.3.4</code>.</p>
     </div>
   </div>
@@ -66,6 +72,7 @@
         <li><a href="#database">Wire your database</a></li>
         <li><a href="#use">Use it</a></li>
         <li><a href="#sync">Keep it in sync</a></li>
+        <li><a href="#agents">For AI agents</a></li>
         <li><a href="#deeper">Go deeper</a></li>
       </ol>
     </details>
@@ -74,17 +81,18 @@
     <section class="doc-sec" id="assess">
       <h2 class="step"><span class="num">0</span> <span>Already have an app? Assess it first — nothing to install</span></h2>
       <p>Adopting into an existing codebase? Before you install anything, have your agent run the
-        <strong>fit &amp; migration assessment</strong> against your repo. It's read-only and propose-only. A quick pass (5–30 minutes of agent time) reads your
-        code, migrations and git history and answers in the conversation: how much of MetaObjects this project should
-        adopt — <em>not worth it</em>, a contract spine between your apps, one subsystem, or all of it — and the seams
-        where it would pay off. Ask for the full assessment and it also writes an evidence-cited report, outside your
-        repo, with a drift ledger of the shapes you already declare twice and a first-week plan.</p>
+        <strong>fit &amp; migration assessment</strong> against your repo. It is read-only. A quick pass (5–30 minutes
+        of agent time) reads your code, migrations and git history and answers in the conversation: how much of
+        MetaObjects this project should adopt (all of it, one subsystem, the shapes your apps share, or nothing) and
+        where it pays off first. Ask for the full assessment and it also writes an evidence-cited report, outside your
+        repo, with a ledger of the shapes you already declare twice and a first-week plan.</p>
       <p class="gs-say">Fetch https://metaobjects.dev/assess.md and run the MetaObjects Fit &amp; Migration Assessment against this repository.</p>
       <p>Any agent that can fetch a URL works (Claude Code, Cursor, Windsurf, Copilot's
-        <code>#fetch</code>, Gemini CLI). Locked-down agent? Save <a href="/assess.md">the prompt file</a> into your
-        workspace and tell the agent to read it — every agent reads workspace files. The report ends where this page
-        begins: its wedge plan's first command is <code>meta init</code>, step 1 below. Greenfield project? Skip
-        straight to step 1.</p>
+        <code>#fetch</code>, Gemini CLI). If yours cannot, save <a href="/assess.md">the prompt file</a> into your
+        workspace and tell the agent to read it. The same prompt, with its reference files, is
+        <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/agent-context/skills/metaobjects-fit-assessment">in the repo</a>.
+        The report's plan starts with <code>meta init</code>, step 1 below.
+        New project? Go straight to step 1.</p>
     </section>
 
     <section class="doc-sec" id="install">
@@ -187,6 +195,54 @@ codegen/generators/ is EMPTY on purpose: no code is generated until you choose i
         (Python), the plugin's <code>&lt;generators&gt;</code> in your <code>pom.xml</code> (Java and Kotlin, set at plugin level
         so the bare goal finds it), and <code>metaobjects.config.json</code> (Rust, where <code>cargo meta init</code> writes a
         starting list and deleting a line stops that generator). <code>--generators</code> only narrows a run to names that list already holds.</p>
+
+      <h3 id="packages">Packages by language</h3>
+      <div class="table-card">
+      <table class="stack-table impl-table">
+        <thead>
+          <tr>
+            <th>Language</th>
+            <th>Status</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>TypeScript</strong></td>
+            <td><span class="status status-stable">npm <span data-registry="npm">0.24.5</span>, reference</span></td>
+            <td>npm <code>@metaobjectsdev/*@<span data-registry="npm">0.24.5</span></code> (the reference implementation). Drizzle + Zod + Fastify + Hono codegen, Kysely runtime, and <code>meta migrate</code> for Postgres / SQLite / Cloudflare D1 — the TS toolchain owns schema migrations. 2,500+ tests across the workspace.</td>
+          </tr>
+          <tr>
+            <td><strong>Java</strong></td>
+            <td><span class="status status-stable">Maven Central <span data-registry="maven">7.24.5</span></span></td>
+            <td><code>com.metaobjects:metaobjects-*:<span data-registry="maven">7.24.5</span></code> on Maven Central. Spring REST + DTO + Repository + filter-allowlist codegen via <code>codegen-spring</code>; OMDB runtime persistence (CRUD / query / typed jsonb / Spring-tx); render + payload + verify + output-parser codegen.</td>
+          </tr>
+          <tr>
+            <td><strong>Kotlin</strong></td>
+            <td><span class="status status-stable">Maven Central <span data-registry="maven">7.24.5</span></span></td>
+            <td><code>com.metaobjects:metaobjects-codegen-kotlin:<span data-registry="maven">7.24.5</span></code> + <code>metadata-ktx</code> Kotlin facade. KotlinPoet codegen: Exposed Tables, Spring controllers, payload VOs, output parsers, stored-proc helpers. Persistence-conformance against Testcontainers Postgres.</td>
+          </tr>
+          <tr>
+            <td><strong>C#.NET</strong></td>
+            <td><span class="status status-stable">NuGet <span data-registry="nuget">0.24.5</span></span></td>
+            <td>NuGet <code>MetaObjects</code> / <code>MetaObjects.Render</code> / <code>MetaObjects.Codegen</code> + the <code>dotnet meta</code> tool (<code>MetaObjects.Cli</code>), all <code data-registry="nuget">0.24.5</code>. EF Core entities + <code>AppDbContext</code> + ASP.NET minimal-API routes codegen, or plain POCOs with no EF mapping; render engine + payload-VO codegen + <code>verify</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Python</strong></td>
+            <td><span class="status status-stable">PyPI <span data-registry="pypi">0.24.5</span></span></td>
+            <td>PyPI <code>metaobjects</code> <code data-registry="pypi">0.24.5</code> + the <code>metaobjects</code> CLI. Loader + canonical serializer + render + verify + codegen (Pydantic + FastAPI) + ObjectManager runtime. Held to the shared cross-port conformance corpora.</td>
+          </tr>
+          <tr>
+            <td><strong>Rust</strong></td>
+            <td><span class="status status-stable">crates.io</span></td>
+            <td>crates.io <code>metaobjects</code> / <code>metaobjects-render</code> / <code>metaobjects-codegen</code> + the <code>cargo meta</code> command (<code>cargo install metaobjects-cli</code>), the sixth port since 1.3.0. Loader + canonical serializer + render and reply parser + codegen (model, repository, service and axum route crates, a typed client, prompt helpers) + <code>verify</code> for generated code and templates.</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">
+        <span data-count="corpora">21</span> shared conformance corpora at <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/fixtures"><code>fixtures/</code></a> (metamodel with <span data-count="fixtures">313</span> fixtures, render, verify, extract, persistence with 24 query scenarios against Testcontainers Postgres, API contract in cross-port reference <em>and</em> generated lanes, YAML and more) validate every implementation against the same expectations. All ports implement <code>metamodelVersion</code> <code data-registry="metamodel">0.13</code>, the metadata contract, versioned separately from the package lines. Quickstarts: <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/typescript.md">TypeScript</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/java.md">Java</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/kotlin.md">Kotlin</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/csharp.md">C#.NET</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/python.md">Python</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/rust.md">Rust</a>.
+      </p>
     </section>
 
     <section class="doc-sec" id="model">
@@ -254,9 +310,9 @@ api  —  the HTTP surface — pick ONE framework
                           import { routesFileHono } from "@metaobjectsdev/codegen-ts/generators";
 <span class="c"># … the service routes, the client, docs and capability generators, then the ai and iam libraries</span></pre>
       </figure>
-      <p>That is the layout you see in a terminal. When stdout is not a terminal (piped, or run by an
-        agent), <code>meta gen --list</code> prints a structured format instead; pass <code>--format text</code> to get
-        the layout above, or <code>--format json</code> for JSON. <code>meta eject</code> behaves the same way.</p>
+      <p><strong>Running this from an agent or a pipe?</strong> When stdout is not a terminal,
+        <code>meta gen --list</code> prints a structured format. Pass <code>--format text</code> for the layout above,
+        or <code>--format json</code> for JSON. <code>meta eject</code> takes the same flags.</p>
       <p>Each row prints the import that runs that generator as shipped. This guide takes the other
         path the header names, because it is the one that makes the output yours to change:
         <code>meta eject</code> copies each generator into <code>codegen/generators/</code> and tells you exactly
@@ -374,10 +430,10 @@ export const TaskInsertSchema = z.object({
     <section class="doc-sec" id="database">
       <h2 class="step"><span class="num">7</span> <span>Wire your database</span></h2>
       <p>The generated routes import a <code>db</code> from the module <code>dbImport</code> names —
-        <code>src/db.ts</code> here. MetaObjects does not pick your application's driver: <code>@libsql/client</code>,
-        <code>better-sqlite3</code>, <code>pg</code> and <code>postgres.js</code> are your call. (The
+        <code>src/db.ts</code> here. You choose the driver: <code>@libsql/client</code>,
+        <code>better-sqlite3</code>, <code>pg</code> or <code>postgres.js</code>. (The
         <code>@libsql/kysely-libsql</code> that <code>meta init</code> added is what its own
-        <code>migrate</code> and <code>verify --db</code> connect with.) So that file is yours to write:</p>
+        <code>migrate</code> and <code>verify --db</code> connect with.) Here is the file for libSQL:</p>
       <figure class="code">
         <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/db.ts</code></span></figcaption>
         <pre class="gs-code">$ npm i <span class="s">@libsql/client</span>
@@ -438,17 +494,15 @@ $ curl -X POST localhost:3000/tasks -H <span class="s">'content-type: applicatio
 {"error":"validation","issues":[{"expected":"string","code":"invalid_type","path":["title"], <span class="c">…</span></pre>
       </figure>
       <p>The entity module imports only Drizzle and Zod. The routes mount through the
-        HTTP adapter eject copied into <code>codegen/runtime/</code>: plain TypeScript you own and can change. <strong>The generated
-        endpoints are unauthenticated:</strong> register them inside a Fastify scope that carries your auth hook. The
-        header of <code>Task.routes.ts</code> shows how.</p>
+        HTTP adapter eject copied into <code>codegen/runtime/</code>: plain TypeScript you own and can change.</p>
+      <p class="note"><strong>The generated endpoints are unauthenticated.</strong> Register them inside a Fastify scope
+        that carries your auth hook. The header of <code>Task.routes.ts</code> shows how.</p>
       <p>Lists filter as <code>?filter[status][eq]=open</code>, and only fields you mark
         <code>filterable: true</code> in the model accept a filter; filtering on any other field answers 400
         <code>invalid_filter_field</code>. That keeps an unindexed column from becoming a query anyone can run.</p>
-      <p>The custom business logic that makes the app yours? You write it, in your own modules, against
-        the generated, typed code. A <code>Task.extra.ts</code> beside the output is a naming convention, not a plugin
-        point: nothing imports it for you, so register its handlers next to <code>taskRoutes</code>. Change the model,
-        re-run <code>meta gen</code>, and anything that no longer fits breaks at compile time, pointing you at the exact
-        line.</p>
+      <p>Your business logic goes in your own modules, written against the generated, typed code. Register
+        your handlers next to <code>taskRoutes</code>. Change the model, re-run <code>meta gen</code>, and anything that
+        no longer fits breaks at compile time, pointing you at the exact line.</p>
     </section>
 
     <section class="doc-sec" id="sync">
@@ -461,8 +515,23 @@ $ curl -X POST localhost:3000/tasks -H <span class="s">'content-type: applicatio
 npx meta verify --codegen               <span class="c"># generated code vs the model, on its own</span>
 npx meta verify --db file:dev.sqlite    <span class="c"># live database schema vs the model (never part of the default)</span></pre>
       </figure>
-      <p>Using a different assistant than Claude Code? Point it at
-        <a href="/llms.txt">metaobjects.dev/llms.txt</a> for version-pinned context.</p>
+      <p><a href="/checks.html">What fails the build</a> lists every check, the command that runs it and what you see
+        when it fails.</p>
+    </section>
+
+    <section class="doc-sec" id="agents">
+      <h2>For AI agents</h2>
+      <p>Every contract is grep-friendly (named constants, never magic strings), and generated code is plain code in
+        each language. Your agent (<strong>Claude Code, Cursor, GitHub Copilot, Windsurf</strong>) edits the model files
+        and the generators write the code. Point any assistant at these for version-pinned context:</p>
+      <ul>
+        <li><a href="/llms.txt"><code>/llms.txt</code></a>: short index following the Answer.AI <code>llms.txt</code> convention</li>
+        <li><a href="/llms-full.txt"><code>/llms-full.txt</code></a>: full Markdown dump of spec + quickstart material</li>
+        <li><a href="https://github.com/metaobjectsdev/metaobjects/blob/main/CLAUDE.md"><code>CLAUDE.md</code> in the repo</a>: agent instructions for working in the metaobjects codebase itself</li>
+      </ul>
+      <p><strong>Why Claude Code in particular.</strong> MetaObjects was designed around Claude Code from the start.
+        The model vocabulary fits in a context window, conformance is checked by the build rather than found at
+        runtime, and an agent can read the generated code without knowing a framework's internals.</p>
     </section>
 
     <section class="doc-sec" id="deeper">
@@ -485,10 +554,17 @@ npx meta verify --db file:dev.sqlite    <span class="c"># live database schema v
         <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a>
         <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a>
         <a href="/roadmap.html">Roadmap</a>
+        <a href="/story.html">Story</a>
+        <a href="/story.html#help">Contribute</a>
+      </p>
+      <p class="site-footer-links">
+        <strong>For AI agents</strong>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/CLAUDE.md">CLAUDE.md</a>
       </p>
       <p class="site-footer-meta">
-        Led and maintained by <a href="https://dougmealing.com">Doug Mealing</a>. <a href="/#help">Contribute</a>. Paid help: <a href="https://metaobjects.com">metaobjects.com</a>
+        Led and maintained by <a href="https://dougmealing.com">Doug Mealing</a>. Talk to the creator: <a href="https://metaobjects.com">metaobjects.com</a>
       </p>
     </div>
   </footer>

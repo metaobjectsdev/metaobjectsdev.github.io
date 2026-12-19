@@ -1,7 +1,26 @@
 /* metaobjects.dev — the only script on the site. Every page reads and works without it:
-   it adds the copy buttons, the phone menu, tabs, the current entry in the page index,
-   and the connectors on the home page's workbench. */
+   it adds the copy buttons, the phone menu, the Docs menu, tabs, the current entry in the
+   page index, and the connectors on the home page's workbench. */
 (() => {
+  /* ---- sections that moved off the home page: an old link to one opens its new page ---- */
+  if (location.pathname === "/" || location.pathname === "/index.html") {
+    const moved = {
+      "#drift": "/checks.html",
+      "#generators": "/generators.html",
+      "#includes": "/generators.html#includes",
+      "#deep": "/generators.html#modeling",
+      "#compare": "/compare.html",
+      "#keep-your-orm": "/compare.html#your-orm",
+      "#spec-driven": "/compare.html#spec-driven",
+      "#requirements": "/requirements.html",
+      "#packages": "/getting-started.html#packages",
+      "#introduction-video": "/videos.html#introduction",
+      "#help": "/story.html#help",
+      "#origin": "/story.html",
+    };
+    if (moved[location.hash]) { location.replace(moved[location.hash]); return; }
+  }
+
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const small = matchMedia("(max-width: 1279px)");
@@ -92,11 +111,15 @@
     select(0);
   });
 
-  /* ---- the hero's "More" menu closes like a menu ---- */
-  $$("details.more").forEach((d) => {
-    document.addEventListener("click", (e) => { if (d.open && !d.contains(e.target)) d.open = false; });
-    d.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && d.open) { d.open = false; $("summary", d).focus(); }
+  /* ---- the Docs menu in the header: a button and the links under it ---- */
+  $$(".nav-group").forEach((g) => {
+    const btn = $(".nav-group-btn", g);
+    const set = (open) => { g.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
+    btn.addEventListener("click", () => set(!g.classList.contains("open")));
+    document.addEventListener("click", (e) => { if (!g.contains(e.target)) set(false); });
+    document.addEventListener("focusin", (e) => { if (!g.contains(e.target)) set(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && g.classList.contains("open")) { set(false); btn.focus(); }
     });
   });
 
