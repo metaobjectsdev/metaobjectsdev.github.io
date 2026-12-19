@@ -5,84 +5,104 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Getting started — MetaObjects</title>
   <meta name="description" content="Install the CLI, scaffold the agent context, author a typed model, choose the generators you want, and generate idiomatic code — entity, typed data-access, and REST routes. Build it by talking to Claude Code, or by hand. Every command and output here is real.">
+  <meta name="theme-color" content="#3A5788">
+  <link rel="icon" href="/images/mo-logo-only.png" type="image/png">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
-  <style>
-    .gs-steps { counter-reset: step; max-width: 880px; }
-    .gs-step { position: relative; padding: 0 0 2.4rem 3.4rem; border-left: 2px solid var(--rule); margin-left: 1.1rem; }
-    .gs-step:last-child { border-left-color: transparent; }
-    .gs-step::before { counter-increment: step; content: counter(step); position: absolute; left: -1.15rem; top: -0.2rem;
-      width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--primary-blue); color: #fff;
-      display: grid; place-items: center; font-weight: 700; font-family: var(--font-mono); }
-    .gs-step h3 { margin: 0 0 .5rem; color: var(--primary-blue); }
-    .gs-step p { margin: 0 0 .7rem; color: var(--dark-gray); }
-    pre.gs-code { background: var(--code-bg); color: var(--code-fg); border-radius: 10px; padding: 1rem 1.2rem;
-      overflow-x: auto; font-family: var(--font-mono); font-size: .88rem; line-height: 1.55; margin: 0 0 .6rem; white-space: pre; }
-    pre.gs-code .c { color: #8b9ab5; } pre.gs-code .s { color: #a7f3d0; } pre.gs-code .k { color: var(--light-gold); }
-    pre.gs-code .n { color: #6ee7b7; } /* "NEW" */ pre.gs-code .p { color: #cbd5e1; }
-    .gs-say { background: rgba(30,58,138,0.06); border-left: 3px solid var(--royal-blue); border-radius: 0 8px 8px 0;
-      padding: .7rem 1rem; margin: .2rem 0 .6rem; font-style: italic; color: var(--primary-blue); }
-    .gs-say::before { content: "You → Claude Code: "; font-style: normal; font-weight: 700; color: var(--medium-gray); }
-    .gs-table { border-collapse: collapse; width: 100%; max-width: 880px; font-size: .92rem; margin: .4rem 0 .8rem; }
-    .gs-table th, .gs-table td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
-    .gs-table th { color: var(--primary-blue); font-weight: 700; }
-    .gs-table td code { font-size: .85rem; }
-    .gs-note { max-width: 880px; color: var(--medium-gray); font-size: .92rem; }
-    .gs-next { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
-    .real { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
-      color: var(--primary-blue); background: rgba(212,175,55,.18); border-radius: 6px; padding: 1px 7px; vertical-align: middle; }
-  </style>
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/site.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a href="/" class="brand"><img src="/images/mo-logo-only.png" alt="" class="brand-mark"><span class="brand-name">MetaObjects</span></a>
-    <nav>
-      <a href="/" class="nav-link">Home</a>
-      <a href="/videos.html" class="nav-link">Videos</a>
-      <a href="/roadmap.html" class="nav-link">Roadmap</a>
-      <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link">GitHub</a>
-      <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link nav-cta">Spec</a>
-    </nav>
-  </header>
+  <a class="skip" href="#main">Skip to the content</a>
 
-  <main>
-    <section class="hero">
-      <p class="hero-eyebrow">Getting started · build it with Claude Code, or by hand</p>
-      <h1>One typed model → idiomatic code, in your language.</h1>
-      <p class="hero-lede">Scaffold once, then <strong>tell Claude Code what you want</strong>: <em>"build the REST API
+  <div class="field">
+    <header class="site-header">
+      <a href="/" class="brand">
+        <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#fff"/><path d="M8 21V10l7 7 7-7v11" fill="none" stroke="#3A5788" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">MetaObjects</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <nav id="site-nav" aria-label="Site">
+        <a href="/getting-started.html" class="nav-link" aria-current="page">Get started</a>
+        <a href="/requirements.html" class="nav-link">Requirements</a>
+        <a href="/story.html" class="nav-link">Story</a>
+        <a href="/videos.html" class="nav-link">Videos</a>
+        <a href="/roadmap.html" class="nav-link">Roadmap</a>
+        <a href="/reference/" class="nav-link">Reference</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link">Spec</a>
+        <a href="/#ai" class="nav-link">For AI</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link nav-icon" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </nav>
+    </header>
+
+    <div class="page-head">
+      <p class="crumbs">Getting started: build it with Claude Code, or by hand</p>
+      <h1>One typed model becomes idiomatic code, in your language.</h1>
+      <p class="page-lede">Scaffold once, then <strong>tell Claude Code what you want</strong>: <em>"build the REST API
         for tasks,"</em> <em>"add a priority field and update everything."</em> Because <code>meta&nbsp;init</code> installs
         the MetaObjects skills, it knows the model is the source of truth. It edits the model, picks the generators the
         job needs, and <strong>generates the code</strong>; it never hand-writes the boilerplate. Every command and
         output below was run and checked against <code>@metaobjectsdev/cli@1.1.4</code>.</p>
-    </section>
+    </div>
+  </div>
 
-    <section>
-      <h2 class="section-label">0 · Already have an app? Assess it first — nothing to install</h2>
-      <p class="gs-note">Adopting into an existing codebase? Before you install anything, have your agent run the
+  <main id="main" class="doc doc--index">
+    <details class="toc" open>
+      <summary>On this page <span class="now"></span></summary>
+      <ol>
+        <li><a href="#assess">Assess an existing app</a></li>
+        <li><a href="#install">Install and scaffold</a></li>
+        <li><a href="#tell">Tell it what you want</a></li>
+        <li><a href="#language">Pick your language</a></li>
+        <li><a href="#model">Author a model</a></li>
+        <li><a href="#generators">Choose your generators</a></li>
+        <li><a href="#generate">Generate</a></li>
+        <li><a href="#database">Wire your database</a></li>
+        <li><a href="#use">Use it</a></li>
+        <li><a href="#sync">Keep it in sync</a></li>
+        <li><a href="#deeper">Go deeper</a></li>
+      </ol>
+    </details>
+
+    <div class="doc-body">
+    <section class="doc-sec" id="assess">
+      <h2 class="step"><span class="num">0</span> <span>Already have an app? Assess it first — nothing to install</span></h2>
+      <p>Adopting into an existing codebase? Before you install anything, have your agent run the
         <strong>fit &amp; migration assessment</strong> against your repo. It's read-only and propose-only. A quick pass (5–30 minutes of agent time) reads your
         code, migrations and git history and answers in the conversation: how much of MetaObjects this project should
         adopt — <em>not worth it</em>, a contract spine between your apps, one subsystem, or all of it — and the seams
         where it would pay off. Ask for the full assessment and it also writes an evidence-cited report, outside your
         repo, with a drift ledger of the shapes you already declare twice and a first-week plan.</p>
       <p class="gs-say">Fetch https://metaobjects.dev/assess.md and run the MetaObjects Fit &amp; Migration Assessment against this repository.</p>
-      <p class="gs-note">Any agent that can fetch a URL works (Claude Code, Cursor, Windsurf, Copilot's
+      <p>Any agent that can fetch a URL works (Claude Code, Cursor, Windsurf, Copilot's
         <code>#fetch</code>, Gemini CLI). Locked-down agent? Save <a href="/assess.md">the prompt file</a> into your
         workspace and tell the agent to read it — every agent reads workspace files. The report ends where this page
         begins: its wedge plan's first command is <code>meta init</code>, step 1 below. Greenfield project? Skip
         straight to step 1.</p>
     </section>
 
-    <section>
-      <h2 class="section-label">1 · Install &amp; scaffold</h2>
-      <div class="gs-steps">
+    <section class="doc-sec" id="install">
+      <h2 class="step"><span class="num">1</span> <span>Install &amp; scaffold</span></h2>
         <div class="gs-step">
           <h3>Set up the project and the agent context</h3>
           <p>Add the TypeScript CLI and scaffold the workspace. <code>meta init</code> also teaches your coding agent how to use MetaObjects:</p>
-          <pre class="gs-code">npm init -y
+          <figure class="code">
+            <figcaption><span class="lang">Shell</span> <span class="what">Add the CLI and scaffold</span></figcaption>
+            <pre class="gs-code">npm init -y
 npm i <span class="s">@metaobjectsdev/cli</span>
 npx meta init</pre>
+          </figure>
           <p>That writes a small, legible tree — <strong>your models go in <code>metaobjects/</code></strong>,
             and <code>codegen/generators/</code> is waiting for the generators you choose:</p>
-          <pre class="gs-code"><span class="c">your-project/</span>
+          <figure class="code">
+            <figcaption><span class="lang">Project tree</span> <span class="what">What <code>meta init</code> writes</span></figcaption>
+            <pre class="gs-code"><span class="c">your-project/</span>
 ├── metaobjects/                 <span class="c"># ← your models live here (.yaml or .json)</span>
 │   └── meta.common.json         <span class="c">#   empty starter file (shared abstracts)</span>
 ├── codegen/generators/          <span class="c"># ← EMPTY on purpose — generators you choose</span>
@@ -97,22 +117,24 @@ npx meta init</pre>
     ├── metaobjects-prompts/     <span class="c">#   typed LLM prompts</span>
     ├── metaobjects-verify/      <span class="c">#   drift checks</span>
     └── metaobjects-audit/       <span class="c">#   check adoption depth</span></pre>
-          <p class="gs-note">It also sets <code>"type": "module"</code> in <code>package.json</code>: everything
+          </figure>
+          <p>It also sets <code>"type": "module"</code> in <code>package.json</code>: everything
             MetaObjects scaffolds and generates is ESM.</p>
           <p><strong>Nothing is generated yet, and that is deliberate.</strong> MetaObjects doesn't decide which
             code your application needs. You do, or the agent working in your repo does. <code>meta init</code>
             says so on its way out:</p>
-          <pre class="gs-code">codegen/generators/ is EMPTY on purpose: no code is generated until you choose it.</pre>
+          <figure class="code">
+            <figcaption><span class="lang">Output</span> <span class="what">The closing line of <code>meta init</code></span></figcaption>
+            <pre class="gs-code">codegen/generators/ is EMPTY on purpose: no code is generated until you choose it.</pre>
+          </figure>
         </div>
-      </div>
     </section>
 
-    <section>
-      <h2 class="section-label">2 · Then just tell it what you want</h2>
-      <p class="gs-note">You describe outcomes; Claude Code knows the
+    <section class="doc-sec" id="tell">
+      <h2 class="step"><span class="num">2</span> <span>Then just tell it what you want</span></h2>
+      <p>You describe outcomes; Claude Code knows the
         MetaObjects way — <strong>change the model, generate the code</strong> — because the skills it loaded say so.
         You never ask it to hand-write a route or a table.</p>
-      <div class="gs-steps">
         <div class="gs-step">
           <h3>Author the model</h3>
           <p class="gs-say">Model a Task — a title (required, max 120), a status of open / active / done, and a created-at time the server sets itself.</p>
@@ -135,16 +157,15 @@ npx meta init</pre>
             regenerate to match, and the modules you wrote yourself are untouched. If anything no longer fits, it
             breaks at compile time, pointing at the exact line.</p>
         </div>
-      </div>
-      <p class="gs-note">The rest of this page is what's happening underneath — useful if you'd rather drive it by hand,
+      <p>The rest of this page is what's happening underneath — useful if you'd rather drive it by hand,
         or just want to see it.</p>
     </section>
 
-    <section>
-      <h2 class="section-label">3 · Pick your language</h2>
-      <p class="gs-note">The model is language-neutral — the same <code>metaobjects/</code> drives every port. You pick the
+    <section class="doc-sec" id="language">
+      <h2 class="step"><span class="num">3</span> <span>Pick your language</span></h2>
+      <p>The model is language-neutral — the same <code>metaobjects/</code> drives every port. You pick the
         toolchain for the language you ship. This guide uses TypeScript; swap the row for yours:</p>
-      <table class="gs-table">
+      <div class="table-card"><table class="stack-table">
         <thead><tr><th>Language</th><th>Install</th><th>Generate</th></tr></thead>
         <tbody>
           <tr><td><strong>TypeScript</strong> (this guide)</td><td><code>npm i @metaobjectsdev/cli</code></td><td><code>meta gen</code></td></tr>
@@ -152,8 +173,8 @@ npx meta init</pre>
           <tr><td>Java / Kotlin</td><td><code>com.metaobjects:metaobjects-maven-plugin</code> (Maven Central)</td><td><code>mvn metaobjects:generate</code></td></tr>
           <tr><td>Python (3.11+)</td><td><code>pip install metaobjects</code></td><td><code>metaobjects gen</code></td></tr>
         </tbody>
-      </table>
-      <p class="gs-note">Every port works the same way: <strong>nothing is generated until you name the generators you
+      </table></div>
+      <p>Every port works the same way: <strong>nothing is generated until you name the generators you
         want</strong>. There is no default suite to switch off. <code>--list</code> is the catalog in the TypeScript and C# CLIs. Each port keeps the
         list you chose in a file you own: <code>generators</code> in <code>metaobjects.config.ts</code> (TypeScript),
         <code>codegen/Generators.cs</code> (C#, which <code>dotnet meta init</code> writes empty), <code>metaobjects.config.yaml</code>
@@ -161,11 +182,13 @@ npx meta init</pre>
         so the bare goal finds it). <code>--generators</code> only narrows a run to names that list already holds.</p>
     </section>
 
-    <section>
-      <h2 class="section-label">4 · Author a model</h2>
-      <p class="gs-note">Whether the agent writes it or you do, a model is just a small file in <code>metaobjects/</code>.
+    <section class="doc-sec" id="model">
+      <h2 class="step"><span class="num">4</span> <span>Author a model</span></h2>
+      <p>Whether the agent writes it or you do, a model is just a small file in <code>metaobjects/</code>.
         Here's the one from above — <code>metaobjects/meta.tasks.yaml</code>:</p>
-      <pre class="gs-code"><span class="c"># metaobjects/meta.tasks.yaml — the source of truth (.json works too)</span>
+      <figure class="code">
+        <figcaption><span class="lang">YAML</span> <span class="what"><code>metaobjects/meta.tasks.yaml</code></span></figcaption>
+        <pre class="gs-code"><span class="c"># metaobjects/meta.tasks.yaml — the source of truth (.json works too)</span>
 metadata:
   package: app
   children:
@@ -178,16 +201,19 @@ metadata:
           - <span class="k">field.enum</span>:       { name: status, values: [<span class="s">open</span>, <span class="s">active</span>, <span class="s">done</span>] }
           - <span class="k">field.timestamp</span>:  { name: createdAt, required: true, autoSet: onCreate }
           - <span class="k">identity.primary</span>: { fields: [id], generation: increment }</pre>
-      <p class="gs-note"><code>autoSet: onCreate</code> makes <code>createdAt</code> the server's job: the generated
+      </figure>
+      <p><code>autoSet: onCreate</code> makes <code>createdAt</code> the server's job: the generated
         insert schema stamps it with the current time, so a client never sends it, and a value a client does send is
         ignored.</p>
     </section>
 
-    <section>
-      <h2 class="section-label">5 · Choose your generators</h2>
-      <p class="gs-note">Ask the catalog what your model can generate. <code>--probe</code> runs every generator against
+    <section class="doc-sec" id="generators">
+      <h2 class="step"><span class="num">5</span> <span>Choose your generators</span></h2>
+      <p>Ask the catalog what your model can generate. <code>--probe</code> runs every generator against
         <em>your</em> metadata and reports how many files each would emit:</p>
-      <pre class="gs-code">$ npx meta gen --list --probe
+      <figure class="code">
+        <figcaption><span class="lang">Shell</span> <span class="what">The generator catalog, run against your model</span></figcaption>
+        <pre class="gs-code">$ npx meta gen --list --probe
 Generator catalog — nothing runs until you wire it in `generators: [...]`.
 Each generator is a reference helper, not a guarantee: `meta eject &lt;name&gt;` copies it into
 your repo and the copy is yours to change. What MetaObjects guarantees (migrate, verify,
@@ -206,12 +232,15 @@ api  —  the HTTP surface — pick ONE framework
                         requires: entity
   routes-hono        —  Per-entity Hono CRUD routes (runtime-ts/hono mountCrudRoutes).  [hono, would emit 1]
 <span class="c"># … client, docs and capability generators, then the ai and iam libraries</span></pre>
-      <p class="gs-note">That is the layout you see in a terminal. When stdout is not a terminal (piped, or run by an
+      </figure>
+      <p>That is the layout you see in a terminal. When stdout is not a terminal (piped, or run by an
         agent), <code>meta gen --list</code> prints a structured format instead; pass <code>--format text</code> to get
         the layout above, or <code>--format json</code> for JSON. <code>meta eject</code> behaves the same way.</p>
-      <p class="gs-note">Take the ones you want. <code>meta eject</code> copies each into
+      <p>Take the ones you want. <code>meta eject</code> copies each into
         <code>codegen/generators/</code> and tells you exactly how to wire it:</p>
-      <pre class="gs-code">$ npx meta eject entity queries routes names barrel
+      <figure class="code">
+        <figcaption><span class="lang">Shell</span> <span class="what">Copy the generators you want into your repo</span></figcaption>
+        <pre class="gs-code">$ npx meta eject entity queries routes names barrel
 Ejected "entity" -> codegen/generators/entity.ts. You own it now (ADR-0034 scaffold-and-own).
 In metaobjects.config.ts, "entityFile" must resolve to this file:
   import { entityFile } from "./codegen/generators/entity.js";
@@ -221,16 +250,22 @@ The code this generator emits imports its HTTP adapter from codegen/runtime/, no
 Install what the ejected generators and their output need:
 <span class="c">  # … the packages below</span>
 These generators read config: apiPrefix, collectionNameOverrides, dbImport, dialect, extStyle, outputLayout, …</pre>
-      <p class="gs-note">Those five files are plain TypeScript in your repo, and <strong>yours to
+      </figure>
+      <p>Those five files are plain TypeScript in your repo, and <strong>yours to
         edit</strong>. <code>meta gen</code> runs those local copies, not the ones inside the package, so changing
         the shape of the generated code is an ordinary edit to a file you own. Ejecting <code>routes</code> also copies
         the HTTP adapter the routes call (mount helpers, filter parser, error envelopes, pagination) into
         <code>codegen/runtime/</code>, so that code is yours too. Install what they all import:</p>
-      <pre class="gs-code">npm i -D <span class="s">@metaobjectsdev/codegen-ts</span> <span class="s">@types/qs</span> <span class="s">typescript</span>
+      <figure class="code">
+        <figcaption><span class="lang">Shell</span> <span class="what">Install what the generators import</span></figcaption>
+        <pre class="gs-code">npm i -D <span class="s">@metaobjectsdev/codegen-ts</span> <span class="s">@types/qs</span> <span class="s">typescript</span>
 npm i <span class="s">@metaobjectsdev/metadata</span> <span class="s">qs</span> <span class="s">"drizzle-orm@&gt;=0.36.0 &lt;1.0.0"</span> <span class="s">"fastify@&gt;=5.0.0 &lt;6.0.0"</span> <span class="s">"zod@&gt;=3.23.0 &lt;5.0.0"</span></pre>
-      <p class="gs-note">Then add them to <code>metaobjects.config.ts</code>, with the config keys the routes need. Here's
+      </figure>
+      <p>Then add them to <code>metaobjects.config.ts</code>, with the config keys the routes need. Here's
         the file with <code>meta init</code>'s longer comments trimmed:</p>
-      <pre class="gs-code"><span class="c">// metaobjects.config.ts</span>
+      <figure class="code">
+        <figcaption><span class="lang">TypeScript</span> <span class="what"><code>metaobjects.config.ts</code></span></figcaption>
+        <pre class="gs-code"><span class="c">// metaobjects.config.ts</span>
 import { defineConfig } from <span class="s">"@metaobjectsdev/cli"</span>;
 import { entityFile } from <span class="s">"./codegen/generators/entity.js"</span>;
 import { queriesFile } from <span class="s">"./codegen/generators/queries.js"</span>;
@@ -252,13 +287,16 @@ export default defineConfig({
     barrel(),               <span class="c">// src/generated/index.ts re-exports</span>
   ],
 });</pre>
-      <p class="gs-note">The rest of the catalog works the same way: React forms, TanStack hooks and grids, Hono routes,
+      </figure>
+      <p>The rest of the catalog works the same way: React forms, TanStack hooks and grids, Hono routes,
         prompt renderers and parsers. <code>meta eject form</code> is all it takes to own one.</p>
     </section>
 
-    <section>
-      <h2 class="section-label">6 · Generate</h2>
-      <pre class="gs-code">$ npx meta gen
+    <section class="doc-sec" id="generate">
+      <h2 class="step"><span class="num">6</span> <span>Generate</span></h2>
+      <figure class="code">
+        <figcaption><span class="lang">Shell</span> <span class="what">A real run</span></figcaption>
+        <pre class="gs-code">$ npx meta gen
 meta gen — sqlite, src/generated
 
   <span class="n">NEW</span>        src/generated/Task.ts
@@ -268,8 +306,9 @@ meta gen — sqlite, src/generated
   <span class="n">NEW</span>        src/generated/index.ts
 
   5 written</pre>
-      <p class="gs-note">That's a real run. You get four things per entity (plus a barrel):</p>
-      <ul class="gs-note">
+      </figure>
+      <p>That's a real run. You get four things per entity (plus a barrel):</p>
+      <ul>
         <li><code>Task.ts</code> — the <strong>entity</strong>: a Drizzle table, Zod insert/update schemas, a typed
           <code>Task</code> constants object (fields, labels, validation rules), and filter/sort allowlists.</li>
         <li><code>Task.queries.ts</code> — <strong>typed data-access</strong>: <code>findTaskById(db, id)</code>,
@@ -277,7 +316,9 @@ meta gen — sqlite, src/generated
         <li><code>Task.routes.ts</code> — <strong>REST</strong>: <code>taskRoutes</code> mounts the 5 standard endpoints.</li>
         <li><code>Task.names.ts</code> — the physical table and column names, as constants.</li>
       </ul>
-      <pre class="gs-code"><span class="c">// src/generated/Task.ts  (excerpt — real output)</span>
+      <figure class="code">
+        <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/generated/Task.ts</code>, an excerpt</span></figcaption>
+        <pre class="gs-code"><span class="c">// src/generated/Task.ts  (excerpt — real output)</span>
 export const tasks = sqliteTable(
   TaskNames.sources.primary.table,
   {
@@ -301,26 +342,32 @@ export const TaskInsertSchema = z.object({
     .optional()
     .transform(() =&gt; new Date().toISOString()),
 });</pre>
+      </figure>
     </section>
 
-    <section>
-      <h2 class="section-label">7 · Wire your database</h2>
-      <p class="gs-note">The generated routes import a <code>db</code> from the module <code>dbImport</code> names —
+    <section class="doc-sec" id="database">
+      <h2 class="step"><span class="num">7</span> <span>Wire your database</span></h2>
+      <p>The generated routes import a <code>db</code> from the module <code>dbImport</code> names —
         <code>src/db.ts</code> here. MetaObjects will not pick a driver for you: <code>@libsql/client</code>,
         <code>better-sqlite3</code>, <code>pg</code> and <code>postgres.js</code> are your call, not a dependency it adds
         behind your back. So that file is yours to write:</p>
-      <pre class="gs-code">$ npm i <span class="s">@libsql/client</span>
+      <figure class="code">
+        <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/db.ts</code></span></figcaption>
+        <pre class="gs-code">$ npm i <span class="s">@libsql/client</span>
 
 <span class="c">// src/db.ts</span>
 import { drizzle } from <span class="s">"drizzle-orm/libsql"</span>;
 import { createClient } from <span class="s">"@libsql/client"</span>;
 
 export const db = drizzle(createClient({ url: <span class="s">"file:dev.sqlite"</span> }));</pre>
-      <p class="gs-note">Swap the driver for your dialect. For Cloudflare D1, Postgres and multi-tenant setups, see
+      </figure>
+      <p>Swap the driver for your dialect. For Cloudflare D1, Postgres and multi-tenant setups, see
         <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/recipes/wiring-generated-queries.md">wiring
         generated queries</a>. Then create the tables. <code>meta migrate</code> diffs the live database against the
         model and writes a paired <code>up.sql</code>/<code>down.sql</code> under <code>.metaobjects/migrations/</code>:</p>
-      <pre class="gs-code">$ npx meta migrate --from-db --db file:dev.sqlite --dialect sqlite --slug init --apply
+      <figure class="code">
+        <figcaption><span class="lang">Shell</span> <span class="what">Create the tables</span></figcaption>
+        <pre class="gs-code">$ npx meta migrate --from-db --db file:dev.sqlite --dialect sqlite --slug init --apply
 meta migrate — sqlite, file:dev.sqlite
 
   Changes: 1 create-table
@@ -330,64 +377,93 @@ meta migrate — sqlite, file:dev.sqlite
     .metaobjects/migrations/&lt;timestamp&gt;-init/down.sql
 
 migrate: applied 1 migration(s): &lt;timestamp&gt;-init</pre>
-      <p class="gs-note">Now that <code>src/db.ts</code> exists, typecheck everything: create a <code>tsconfig.json</code> once and run the compiler.
+      </figure>
+      <p>Now that <code>src/db.ts</code> exists, typecheck everything: create a <code>tsconfig.json</code> once and run the compiler.
         <code>meta init</code> only scaffolds <code>tsconfig.codegen.json</code>, which covers the generators you own,
         not <code>src/</code>:</p>
-      <pre class="gs-code">npx tsc --init
+      <figure class="code">
+        <figcaption><span class="lang">Shell</span> <span class="what">Typecheck</span></figcaption>
+        <pre class="gs-code">npx tsc --init
 npx tsc --noEmit</pre>
+      </figure>
     </section>
 
-    <section>
-      <h2 class="section-label">8 · Use it — and add your own logic</h2>
-      <p class="gs-note">Import the generated code into your app:</p>
-      <pre class="gs-code"><span class="c">// src/server.ts — run it with: npx tsx src/server.ts (npx fetches tsx on first use)</span>
+    <section class="doc-sec" id="use">
+      <h2 class="step"><span class="num">8</span> <span>Use it — and add your own logic</span></h2>
+      <p>Import the generated code into your app:</p>
+      <figure class="code">
+        <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/server.ts</code></span></figcaption>
+        <pre class="gs-code"><span class="c">// src/server.ts — run it with: npx tsx src/server.ts (npx fetches tsx on first use)</span>
 import Fastify from <span class="s">"fastify"</span>;
 import { taskRoutes } from <span class="s">"./generated/Task.routes.js"</span>;
 
 const app = Fastify();
 app.register(taskRoutes);   <span class="c">// GET/POST/PATCH/DELETE /tasks, validated</span>
 await app.listen({ port: 3000 });</pre>
-      <pre class="gs-code">$ curl -X POST localhost:3000/tasks -H <span class="s">'content-type: application/json'</span> \
+      </figure>
+      <figure class="code">
+        <figcaption><span class="lang">Shell</span> <span class="what">Call the generated endpoints</span></figcaption>
+        <pre class="gs-code">$ curl -X POST localhost:3000/tasks -H <span class="s">'content-type: application/json'</span> \
     -d <span class="s">'{"title":"Write the page","status":"open"}'</span>
 {"id":1,"title":"Write the page","status":"open","createdAt":"2026-09-26T14:08:05.053Z"}
 
 $ curl -X POST localhost:3000/tasks -H <span class="s">'content-type: application/json'</span> -d <span class="s">'{"status":"nope"}'</span>
 {"error":"validation","issues":[{"expected":"string","code":"invalid_type","path":["title"], <span class="c">…</span></pre>
-      <p class="gs-note">The entity module imports only Drizzle and Zod. The routes mount through the
+      </figure>
+      <p>The entity module imports only Drizzle and Zod. The routes mount through the
         HTTP adapter eject copied into <code>codegen/runtime/</code>: plain TypeScript you own and can change. <strong>The generated
         endpoints are unauthenticated:</strong> register them inside a Fastify scope that carries your auth hook. The
         header of <code>Task.routes.ts</code> shows how.</p>
-      <p class="gs-note">Lists filter as <code>?filter[status][eq]=open</code>, and only fields you mark
+      <p>Lists filter as <code>?filter[status][eq]=open</code>, and only fields you mark
         <code>filterable: true</code> in the model accept a filter; filtering on any other field answers 400
         <code>invalid_filter_field</code>. That keeps an unindexed column from becoming a query anyone can run.</p>
-      <p class="gs-note">The custom business logic that makes the app yours? You write it, in your own modules, against
+      <p>The custom business logic that makes the app yours? You write it, in your own modules, against
         the generated, typed code. A <code>Task.extra.ts</code> beside the output is a naming convention, not a plugin
         point: nothing imports it for you, so register its handlers next to <code>taskRoutes</code>. Change the model,
         re-run <code>meta gen</code>, and anything that no longer fits breaks at compile time, pointing you at the exact
         line.</p>
     </section>
 
-    <section>
-      <h2 class="section-label">9 · Keep it in sync</h2>
-      <p class="gs-note">As the model evolves, <code>meta verify</code> fails the build the moment generated code, the
+    <section class="doc-sec" id="sync">
+      <h2 class="step"><span class="num">9</span> <span>Keep it in sync</span></h2>
+      <p>As the model evolves, <code>meta verify</code> fails the build the moment generated code, the
         database schema, or a prompt template drifts from it:</p>
-      <pre class="gs-code">npx meta verify                         <span class="c"># the prompt-template gate (the default when no gate is named)</span>
+      <figure class="code">
+        <figcaption><span class="lang">Shell</span> <span class="what">The three checks</span></figcaption>
+        <pre class="gs-code">npx meta verify                         <span class="c"># the prompt-template gate (the default when no gate is named)</span>
 npx meta verify --codegen               <span class="c"># generated code vs the model</span>
 npx meta verify --db file:dev.sqlite    <span class="c"># live database schema vs the model</span></pre>
-      <p class="gs-note">Using a different assistant than Claude Code? Point it at
+      </figure>
+      <p>Using a different assistant than Claude Code? Point it at
         <a href="/llms.txt">metaobjects.dev/llms.txt</a> for version-pinned context.</p>
     </section>
 
-    <section>
-      <h2 class="section-label">Go deeper</h2>
-      <div class="gs-next">
-        <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="btn btn-primary">Read the spec →</a>
+    <section class="doc-sec" id="deeper">
+      <h2>Go deeper</h2>
+      <div class="btn-row">
+        <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="btn btn-primary">Read the spec</a>
         <a href="https://github.com/metaobjectsdev/metaobjects" class="btn btn-secondary">Browse the monorepo</a>
         <a href="/llms.txt" class="btn btn-secondary">llms.txt (for AI)</a>
       </div>
-      <p class="impl-note" style="margin-top:1.2rem">The monorepo is the source of truth — full quickstarts, the spec, and
+      <p class="small">The monorepo is the source of truth — full quickstarts, the spec, and
         the cross-language conformance fixtures live there. This page is the on-ramp.</p>
     </section>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p class="site-footer-links">
+        <strong>MetaObjects</strong>
+        <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a>
+        <a href="/roadmap.html">Roadmap</a>
+        <a href="/llms.txt">llms.txt</a>
+      </p>
+      <p class="site-footer-meta">
+        Led and maintained by <a href="https://dougmealing.com">Doug Mealing</a>. <a href="/#help">Contribute</a>. Paid help: <a href="https://metaobjects.com">metaobjects.com</a>
+      </p>
+    </div>
+  </footer>
 </body>
 </html>

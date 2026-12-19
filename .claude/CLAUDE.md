@@ -60,8 +60,8 @@ metaobjects.dev/
 ## 🎨 Design System
 
 ### Visual Identity
-- **Colors**: Primary #2563eb (blue), Gradient #667eea → #764ba2 (purple-blue)
-- **Typography**: Inter font family, clean and technical
+- **Colors**: Muted steel blues: field #3A5788, page #ECEFF5, text #0A1436, accent #34558F (see `DESIGN.md`)
+- **Typography**: Bricolage Grotesque (headlines), Hanken Grotesk (text), Fira Code (code), self-hosted in `www/fonts/`
 - **Style**: Modern enterprise software aesthetic, professional but approachable
 - **Branding**: Standalone MetaObjects identity (separated from Draagon legacy)
 

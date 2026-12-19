@@ -22,13 +22,16 @@ metaobjects.dev/
 ├── www/                  # site root (deployed)
 │   ├── CNAME             # metaobjects.dev
 │   ├── images/           # logos
-│   ├── index.html        # minimal landing page
-│   ├── styles.css        # navy + gold brand
+│   ├── fonts/            # self-hosted typefaces (SIL OFL 1.1)
+│   ├── index.html        # landing page
+│   ├── styles.css        # shared styles: tokens, shell, components
+│   ├── site.js           # menu, copy buttons, tabs, page index
 │   ├── llms.txt          # AI assistant index (Answer.AI convention)
 │   ├── llms-full.txt     # full Markdown corpus for LLM context
 │   └── archive/          # prior site versions (preserved, not deployed at root)
 ├── docs/
 │   └── archive/          # prior content-strategy docs (preserved)
+├── DESIGN.md             # the design: palette, type, layout, rules
 └── README.md
 ```
 
@@ -40,7 +43,7 @@ GitHub Pages, custom domain `metaobjects.dev` (CNAME in `www/CNAME`). Workflow i
 
 ## Brand consistency
 
-Navy `#0F1B3C` / gold `#D4AF37` palette, Inter + JetBrains Mono. Consistent with [dougmealing.com](https://dougmealing.com) and [metaobjects.com](https://metaobjects.com).
+Muted steel blues (field `#3A5788`, page `#ECEFF5`, text `#0A1436`), with Bricolage Grotesque for headlines, Hanken Grotesk for text and Fira Code for code, all self-hosted in `www/fonts/`. The full specification is in [`DESIGN.md`](DESIGN.md).
 
 ## License
 

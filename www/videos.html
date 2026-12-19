@@ -1,181 +1,216 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Videos: MetaObjects</title>
   <meta name="description" content="Watch the MetaObjects video series: the introduction, plus getting started, adopting an existing app, drift detection, and runtime-driven UI.">
-
+  <meta name="theme-color" content="#3A5788">
   <link rel="icon" href="/images/mo-logo-only.png" type="image/png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/site.js" defer></script>
 
   <meta property="og:title" content="MetaObjects — Video series">
   <meta property="og:description" content="The introduction plus getting started, adopt an existing app, drift detection, and runtime-driven UI.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://metaobjects.dev/videos.html">
   <meta property="og:image" content="https://metaobjects.dev/images/mo-logo.png">
-
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt — AI assistant index">
 </head>
 <body>
-  <header class="site-header">
-    <a href="/" class="brand">
-      <img src="/images/mo-logo-only.png" alt="" class="brand-mark">
-      <span class="brand-name">MetaObjects</span>
-    </a>
-    <nav>
-      <a href="/getting-started.html" class="nav-link">Get started</a>
-      <a href="/story.html" class="nav-link">Story</a>
-      <a href="/videos.html" class="nav-link">Videos</a>
-      <a href="/roadmap.html" class="nav-link">Roadmap</a>
-      <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link">GitHub</a>
-      <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link nav-cta">Spec</a>
-    </nav>
-  </header>
+  <a class="skip" href="#main">Skip to the content</a>
 
-  <main>
-    <section class="hero" style="padding-bottom:1rem;">
-      <p class="hero-eyebrow">The video series</p>
+  <div class="field">
+    <header class="site-header">
+      <a href="/" class="brand">
+        <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#fff"/><path d="M8 21V10l7 7 7-7v11" fill="none" stroke="#3A5788" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">MetaObjects</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <nav id="site-nav" aria-label="Site">
+        <a href="/getting-started.html" class="nav-link">Get started</a>
+        <a href="/requirements.html" class="nav-link">Requirements</a>
+        <a href="/story.html" class="nav-link">Story</a>
+        <a href="/videos.html" class="nav-link" aria-current="page">Videos</a>
+        <a href="/roadmap.html" class="nav-link">Roadmap</a>
+        <a href="/reference/" class="nav-link">Reference</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link">Spec</a>
+        <a href="/#ai" class="nav-link">For AI</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link nav-icon" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </nav>
+    </header>
+
+    <div class="page-head">
+      <p class="crumbs">The video series</p>
       <h1>Videos</h1>
-      <p class="hero-lede" style="max-width:720px;">
-        Start with the introduction for the whole idea, then the short feature videos. Each one shows a single capability end to end, from one model.
-      </p>
-    </section>
+      <p class="page-lede">Start with the introduction for the whole idea, then the short feature videos. Each one shows a single capability end to end, from one model.</p>
+    </div>
+  </div>
 
-    <!-- Introduction -->
-    <section class="video-section" id="introduction" style="max-width:900px;margin:0 auto;padding:1.5rem 1.5rem 0;">
-      <h2 class="section-label">Introduction</h2>
-      <p style="color:#8b9ab5;max-width:720px;">
-        The problem MetaObjects solves, what it actually is, and how the codegen and runtime halves work together — about eight minutes.
-      </p>
-      <figure style="margin:0;">
-        <video controls preload="metadata" playsinline
-               poster="/video/introduction-poster.png"
-               width="1280" height="720"
-               aria-label="Introduction to MetaObjects: one model your database, API, UI, and AI all share."
-               style="width:100%;max-width:860px;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,0.08);margin:1rem auto 0;display:block;">
-          <!-- mp4 served from metaobjects.com (Cloudflare): the GitHub Pages deploy
-               backend rejects large mp4s. Poster + captions stay same-origin so
-               the <track> needs no CORS. -->
-          <source src="https://metaobjects.com/video/introduction.mp4" type="video/mp4">
-          <track kind="captions" src="/video/introduction.vtt" srclang="en" label="English">
-          Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/introduction.mp4">download the introduction</a>.
-        </video>
-      </figure>
-    </section>
+  <main id="main" class="doc doc--index">
+    <details class="toc" open>
+      <summary>On this page <span class="now"></span></summary>
+      <ol>
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#getting-started">Getting started</a></li>
+        <li><a href="#assess-repo">Assessing your repo</a></li>
+        <li><a href="#adopt-existing">Adopting an existing app</a></li>
+        <li><a href="#drift-detection">Drift detection</a></li>
+        <li><a href="#runtime-ui">Runtime metadata</a></li>
+      </ol>
+    </details>
 
-    <!-- Getting started -->
-    <section class="video-section" id="getting-started" style="max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 0;">
-      <h2 class="section-label">Getting started: a task tracker built with Claude Code</h2>
-      <p style="color:#8b9ab5;max-width:720px;">
-        Watch Claude Code build a working task tracker on MetaObjects: one model becomes the database, validation, and a CRUD API, and drift fails the build instead of shipping.
-      </p>
-      <figure style="margin:0;">
-        <video controls preload="metadata" playsinline
-               poster="/video/getting-started-poster.png"
-               width="1280" height="720"
-               aria-label="Getting started: Claude Code builds a task tracker on MetaObjects from a single model."
-               style="width:100%;max-width:860px;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,0.08);margin:1rem auto 0;display:block;">
-          <source src="https://metaobjects.com/video/getting-started.mp4" type="video/mp4">
-          <track kind="captions" src="/video/getting-started.vtt" srclang="en" label="English">
-          Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/getting-started.mp4">download the getting-started video</a>.
-        </video>
-      </figure>
-    </section>
+    <div class="doc-body videos">
+      <!-- Introduction -->
+      <section class="doc-sec video" id="introduction">
+        <div class="video-text">
+          <h2>Introduction</h2>
+          <p>
+            The problem MetaObjects solves, what it actually is, and how the codegen and runtime halves work together — about eight minutes.
+          </p>
+        </div>
+        <figure class="media">
+          <video controls preload="metadata" playsinline
+                 poster="/video/introduction-poster.png"
+                 width="1280" height="720"
+                 aria-label="Introduction to MetaObjects: one model your database, API, UI, and AI all share.">
+            <!-- mp4 served from metaobjects.com (Cloudflare): the GitHub Pages deploy
+                 backend rejects large mp4s. Poster + captions stay same-origin so
+                 the <track> needs no CORS. -->
+            <source src="https://metaobjects.com/video/introduction.mp4" type="video/mp4">
+            <track kind="captions" src="/video/introduction.vtt" srclang="en" label="English">
+            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/introduction.mp4">download the introduction</a>.
+          </video>
+        </figure>
+      </section>
 
-    <!-- Assess your repo -->
-    <section class="video-section" id="assess-repo" style="max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 0;">
-      <h2 class="section-label">Assessing your repo</h2>
-      <p style="color:#8b9ab5;max-width:720px;">
-        Before you adopt anything: paste one message into your coding agent and it runs a read-only fit assessment against your repo, including a drift ledger mined from your own git history. Nothing installed, nothing edited. <a href="/#assess" style="color:#7dd3fc;">Try it on your repo →</a>
-      </p>
-      <figure style="margin:0;">
-        <video controls preload="metadata" playsinline
-               poster="/video/assess-repo-poster.png"
-               width="1280" height="720"
-               aria-label="Assess your repo: a coding agent runs the read-only MetaObjects fit assessment and finds git-verified drift incidents."
-               style="width:100%;max-width:860px;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,0.08);margin:1rem auto 0;display:block;">
-          <source src="https://metaobjects.com/video/assess-repo.mp4" type="video/mp4">
-          <track kind="captions" src="/video/assess-repo.vtt" srclang="en" label="English">
-          Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/assess-repo.mp4">download the assess-your-repo video</a>.
-        </video>
-      </figure>
-    </section>
+      <!-- Getting started -->
+      <section class="doc-sec video" id="getting-started">
+        <div class="video-text">
+          <h2>Getting started: a task tracker built with Claude Code</h2>
+          <p>
+            Watch Claude Code build a working task tracker on MetaObjects: one model becomes the database, validation, and a CRUD API, and drift fails the build instead of shipping.
+          </p>
+        </div>
+        <figure class="media">
+          <video controls preload="metadata" playsinline
+                 poster="/video/getting-started-poster.png"
+                 width="1280" height="720"
+                 aria-label="Getting started: Claude Code builds a task tracker on MetaObjects from a single model.">
+            <source src="https://metaobjects.com/video/getting-started.mp4" type="video/mp4">
+            <track kind="captions" src="/video/getting-started.vtt" srclang="en" label="English">
+            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/getting-started.mp4">download the getting-started video</a>.
+          </video>
+        </figure>
+      </section>
 
-    <!-- Adopt an existing app -->
-    <section class="video-section" id="adopt-existing" style="max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 0;">
-      <h2 class="section-label">Adopting an existing app, one table at a time</h2>
-      <p style="color:#8b9ab5;max-width:720px;">
-        Point MetaObjects at one table of a real app, get typed code for it, and leave the rest untouched. Not sure it's worth it yet? <a href="#assess-repo" style="color:#7dd3fc;">Run the fit assessment first</a>; it's read-only and finds the drift already in your history.
-      </p>
-      <figure style="margin:0;">
-        <video controls preload="metadata" playsinline
-               poster="/video/adopt-existing-poster.png"
-               width="1280" height="720"
-               aria-label="Adopt an existing app: describe one existing table in metadata and generate typed code without a rewrite."
-               style="width:100%;max-width:860px;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,0.08);margin:1rem auto 0;display:block;">
-          <source src="https://metaobjects.com/video/adopt-existing.mp4" type="video/mp4">
-          <track kind="captions" src="/video/adopt-existing.vtt" srclang="en" label="English">
-          Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/adopt-existing.mp4">download the adopt-existing video</a>.
-        </video>
-      </figure>
-    </section>
+      <!-- Assess your repo -->
+      <section class="doc-sec video" id="assess-repo">
+        <div class="video-text">
+          <h2>Assessing your repo</h2>
+          <p>
+            Before you adopt anything: paste one message into your coding agent and it runs a read-only fit assessment against your repo, including a drift ledger mined from your own git history. Nothing installed, nothing edited. <a href="/#assess">Try it on your repo</a>
+          </p>
+        </div>
+        <figure class="media">
+          <video controls preload="metadata" playsinline
+                 poster="/video/assess-repo-poster.png"
+                 width="1280" height="720"
+                 aria-label="Assess your repo: a coding agent runs the read-only MetaObjects fit assessment and finds git-verified drift incidents.">
+            <source src="https://metaobjects.com/video/assess-repo.mp4" type="video/mp4">
+            <track kind="captions" src="/video/assess-repo.vtt" srclang="en" label="English">
+            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/assess-repo.mp4">download the assess-your-repo video</a>.
+          </video>
+        </figure>
+      </section>
 
-    <!-- Drift detection -->
-    <section class="video-section" id="drift-detection" style="max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 0;">
-      <h2 class="section-label">Drift detection</h2>
-      <p style="color:#8b9ab5;max-width:720px;">
-        <code>meta verify</code> checks your code, your prompts, and your database schema against the model, and drift in any of them fails the build. It also checks your declared requirements: a claim nothing implements warns, and one whose implementation is gone fails.
-      </p>
-      <figure style="margin:0;">
-        <video controls preload="metadata" playsinline
-               poster="/video/drift-detection-poster.png"
-               width="1280" height="720"
-               aria-label="Drift detection: meta verify checks code, prompts, schema, and declared requirements against one model. Drift fails the build; an unimplemented claim warns."
-               style="width:100%;max-width:860px;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,0.08);margin:1rem auto 0;display:block;">
-          <source src="https://metaobjects.com/video/drift-detection.mp4" type="video/mp4">
-          <track kind="captions" src="/video/drift-detection.vtt" srclang="en" label="English">
-          Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/drift-detection.mp4">download the drift-detection video</a>.
-        </video>
-      </figure>
-    </section>
+      <!-- Adopt an existing app -->
+      <section class="doc-sec video" id="adopt-existing">
+        <div class="video-text">
+          <h2>Adopting an existing app, one table at a time</h2>
+          <p>
+            Point MetaObjects at one table of a real app, get typed code for it, and leave the rest untouched. Not sure it's worth it yet? <a href="#assess-repo">Run the fit assessment first</a>; it's read-only and finds the drift already in your history.
+          </p>
+        </div>
+        <figure class="media">
+          <video controls preload="metadata" playsinline
+                 poster="/video/adopt-existing-poster.png"
+                 width="1280" height="720"
+                 aria-label="Adopt an existing app: describe one existing table in metadata and generate typed code without a rewrite.">
+            <source src="https://metaobjects.com/video/adopt-existing.mp4" type="video/mp4">
+            <track kind="captions" src="/video/adopt-existing.vtt" srclang="en" label="English">
+            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/adopt-existing.mp4">download the adopt-existing video</a>.
+          </video>
+        </figure>
+      </section>
 
-    <!-- Runtime UI -->
-    <section class="video-section" id="runtime-ui" style="max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 0;">
-      <h2 class="section-label">Runtime metadata: a UI driven by the model</h2>
-      <p style="color:#8b9ab5;max-width:720px;">
-        The same model can drive your app live, at runtime. One generic function builds a grid for any object you've described, with no code generation.
-      </p>
-      <figure style="margin:0;">
-        <video controls preload="metadata" playsinline
-               poster="/video/runtime-ui-poster.png"
-               width="1280" height="720"
-               aria-label="Runtime metadata: one generic buildGrid function renders a grid for any modeled object, live, with no codegen."
-               style="width:100%;max-width:860px;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,0.08);margin:1rem auto 0;display:block;">
-          <source src="https://metaobjects.com/video/runtime-ui.mp4" type="video/mp4">
-          <track kind="captions" src="/video/runtime-ui.vtt" srclang="en" label="English">
-          Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/runtime-ui.mp4">download the runtime-UI video</a>.
-        </video>
-      </figure>
-    </section>
+      <!-- Drift detection -->
+      <section class="doc-sec video" id="drift-detection">
+        <div class="video-text">
+          <h2>Drift detection</h2>
+          <p>
+            <code>meta verify</code> checks your code, your prompts, and your database schema against the model, and drift in any of them fails the build. It also checks your declared requirements: a claim nothing implements warns, and one whose implementation is gone fails.
+          </p>
+        </div>
+        <figure class="media">
+          <video controls preload="metadata" playsinline
+                 poster="/video/drift-detection-poster.png"
+                 width="1280" height="720"
+                 aria-label="Drift detection: meta verify checks code, prompts, schema, and declared requirements against one model. Drift fails the build; an unimplemented claim warns.">
+            <source src="https://metaobjects.com/video/drift-detection.mp4" type="video/mp4">
+            <track kind="captions" src="/video/drift-detection.vtt" srclang="en" label="English">
+            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/drift-detection.mp4">download the drift-detection video</a>.
+          </video>
+        </figure>
+      </section>
 
-    <section style="text-align:center;padding:3rem 1.5rem 1rem;">
-      <a href="/getting-started.html" class="btn btn-primary">Get started →</a>
-    </section>
+      <!-- Runtime UI -->
+      <section class="doc-sec video" id="runtime-ui">
+        <div class="video-text">
+          <h2>Runtime metadata: a UI driven by the model</h2>
+          <p>
+            The same model can drive your app live, at runtime. One generic function builds a grid for any object you've described, with no code generation.
+          </p>
+        </div>
+        <figure class="media">
+          <video controls preload="metadata" playsinline
+                 poster="/video/runtime-ui-poster.png"
+                 width="1280" height="720"
+                 aria-label="Runtime metadata: one generic buildGrid function renders a grid for any modeled object, live, with no codegen.">
+            <source src="https://metaobjects.com/video/runtime-ui.mp4" type="video/mp4">
+            <track kind="captions" src="/video/runtime-ui.vtt" srclang="en" label="English">
+            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/runtime-ui.mp4">download the runtime-UI video</a>.
+          </video>
+        </figure>
+      </section>
+
+      <section class="doc-sec" aria-label="Next">
+        <div class="btn-row">
+          <a href="/getting-started.html" class="btn btn-primary">Get started</a>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
-      <p>
-        <strong>MetaObjects</strong> · <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a> · <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a> · <a href="/roadmap.html">Roadmap</a> · <a href="/llms.txt">llms.txt</a>
+      <p class="site-footer-links">
+        <strong>MetaObjects</strong>
+        <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a>
+        <a href="/roadmap.html">Roadmap</a>
+        <a href="/llms.txt">llms.txt</a>
       </p>
       <p class="site-footer-meta">
-        Commercial inquiries: <a href="https://metaobjects.com">metaobjects.com</a> · Created by <a href="https://dougmealing.com">Doug Mealing</a>
+        Led and maintained by <a href="https://dougmealing.com">Doug Mealing</a>. <a href="/#help">Contribute</a>. Paid help: <a href="https://metaobjects.com">metaobjects.com</a>
       </p>
     </div>
   </footer>
