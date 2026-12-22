@@ -242,12 +242,13 @@
         <div class="duo">
           <div class="text">
             <p class="lead-in">A permission check is a fact in the model, not code an agent has to remember to write on every route.</p>
-            <p>Each generated CRUD route and declared operation asks your policy before it runs. You still write authentication, your policy rules and any row-level checks; MetaObjects wires the permission points, generates HTTP tests for them and warns when routes are left unguarded.</p>
+            <p>In a new project, every generated CRUD route asks your policy before it runs, and any operation that declares a permission does the same. You still write authentication, your policy rules and any row-level checks; MetaObjects wires the permission checks, can generate HTTP tests for them and warns when routes are left unguarded.</p>
+            <p class="linkrow"><a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/features/api-contract.md#guarded-crud-routes-apiguard-adr-0066-amendment-1">Route guard and security test details</a></p>
           </div>
           <dl class="rows">
-            <div><dt>Guarded routes by default</dt><dd>New projects scaffold with <code>api.guard: "required"</code> in all six languages. Generated CRUD routes ask your policy per verb, and declared operations with <code>@permission</code> ask theirs, answering <code>401</code> with no actor and <code>403</code> when refused. Leave out the policy or actor resolver and wiring fails: at compile time in TypeScript and Rust, at compile or startup in C#, at startup in Java and Kotlin (Spring), and when mounting routes in Python (FastAPI).</dd></div>
-            <div><dt>Generated 401/403 tests</dt><dd>The opt-in <code>security-tests</code> generator ships in all six languages. It writes an HTTP suite against your app harness that checks <code>401</code> without an actor, <code>403</code> without the named permission, neither when allowed, and the list page ceiling (1,000 rows by default). In TypeScript, Java, Kotlin, C# and Python it also fails on routes the model did not declare (Rust's axum exposes no route table).</dd></div>
-            <div><dt>Unguarded-route warnings</dt><dd>Existing projects without <code>api.guard</code> keep running, and <code>verify</code> prints <code>WARN_ROUTES_UNGUARDED</code> in all six languages whenever routes are wired without it. It is an advisory warning, not a build failure: set <code>"required"</code> to guard them, or <code>"open"</code> to mark them intentionally public.</dd></div>
+            <div><dt>Guarded routes by default</dt><dd>New projects turn route guards on in all six languages, returning 401 when nobody is signed in and 403 when your policy says no. Leave out the policy or actor lookup and the app fails to build or start.</dd></div>
+            <div><dt>Generated 401/403 tests</dt><dd>An opt-in generator in all six languages writes an HTTP test suite for your app. It checks 401 without a caller, 403 without the permission, access past the guard when allowed, and the default 1,000-row list limit; outside Rust, it also flags undeclared routes.</dd></div>
+            <div><dt>Unguarded-route warnings</dt><dd>Existing projects without route guards keep running, so upgrades do not break them. Running <code>verify</code> in any of the six languages prints a warning until you turn guards on or mark the routes intentionally open.</dd></div>
           </dl>
         </div>
       </section>
