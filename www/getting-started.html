@@ -236,8 +236,8 @@ codegen/generators/ is EMPTY on purpose: no code is generated until you choose i
           </tr>
           <tr>
             <td><strong>Rust</strong></td>
-            <td><span class="status status-stable">crates.io 1.3.4</span></td>
-            <td>crates.io <code>metaobjects</code> / <code>metaobjects-render</code> / <code>metaobjects-codegen</code> / <code>metaobjects-cli</code> (the <code>cargo meta</code> command), all <code>1.3.4</code> — the sixth port since 1.3.0. Loader + canonical serializer + render and reply parser + codegen (model, repository, service and axum route crates, a typed client, CLI commands, prompt helpers, native model explorer) + <code>verify</code> for generated code and templates.</td>
+            <td><span class="status status-stable">crates.io <span data-registry="npm">1.3.6</span></span></td>
+            <td>crates.io <code>metaobjects</code> / <code>metaobjects-render</code> / <code>metaobjects-codegen</code> / <code>metaobjects-cli</code> (the <code>cargo meta</code> command), all <code data-registry="npm">1.3.6</code> — the sixth port since 1.3.0. Loader + canonical serializer + render and reply parser + codegen (model, repository, service and axum route crates, a typed client, CLI commands, prompt helpers, native model explorer) + <code>verify</code> for generated code and templates.</td>
           </tr>
         </tbody>
       </table>
@@ -333,7 +333,7 @@ The code this generator emits imports its HTTP adapter from codegen/runtime/, no
   Copied 21 file(s) into codegen/runtime/ (verbatim from the installed package).
 
 Install what the ejected generators and their output need:
-  npm i -D @metaobjectsdev/codegen-ts@^1.3.4 @types/qs@^6.9.0 &amp;&amp; npm i @metaobjectsdev/metadata@^1.3.4 'drizzle-orm@&gt;=0.36.0 &lt;1.0.0' 'fastify@&gt;=5.0.0 &lt;6.0.0' qs@^6.13.0 'zod@&gt;=3.23.0 &lt;5.0.0'
+  npm i -D @metaobjectsdev/codegen-ts@^<span data-registry="npm">1.3.6</span> @types/qs@^6.9.0 &amp;&amp; npm i @metaobjectsdev/metadata@^<span data-registry="npm">1.3.6</span> 'drizzle-orm@&gt;=0.36.0 &lt;1.0.0' 'fastify@&gt;=5.0.0 &lt;6.0.0' qs@^6.13.0 'zod@&gt;=3.23.0 &lt;5.0.0'
 These generators read config: apiPrefix, collectionNameOverrides, dbImport, dialect, extStyle, outputLayout, pluralizeCollections, providedEnumModule — set them in metaobjects.config.ts beside `generators`.</pre>
       </figure>
       <p>Those five files are plain TypeScript in your repo, and <strong>yours to
