@@ -197,16 +197,18 @@
         <section class="note">
           <h3>MetaObjects ships</h3>
           <ul>
-            <li>Capabilities as registered vocabulary in TypeScript, Python, Java, Kotlin and C# — a project that
+            <li>Capabilities as registered vocabulary in all six languages (TypeScript, Python, Java, Kotlin, C# and Rust) — a project that
               declares none sees no change at all.</li>
-            <li><code>implementedBy</code> resolved by <code>meta verify</code>. Dangling on a live or partial
-              claim is an error, not a note; a live claim that names nothing is a warning.</li>
+            <li><code>implementedBy</code> resolved by <code>verify</code>, plus <code>--requirement-results</code> reading JUnit XML test
+              results to flag unverified live requirements. Dangling on a live or partial claim is an error, not a note; a live claim that names nothing is a warning.</li>
             <li><code>meta verify</code> reporting claims whose implementation vanished, entities no
               claim covers, and gaps recorded versus gaps nobody has ruled on — with a summary on
               every run.</li>
             <li><code>requirementTests()</code> scaffolding a test stub per claim, statement and
               counterexample carried in, kept from rotting by <code>verify --codegen</code>.</li>
-            <li><code>meta docs</code> rendering the ledger for humans and for agents — including a
+            <li>Wired docs generators (<code>requirementsFile()</code>, <code>agentDocsFile()</code> and
+              <code>docsSiteFile()</code> run by <code>meta gen</code>, and their counterparts in
+              every port) rendering the ledger for humans and for agents — including a
               machine-readable index carrying a declared count.</li>
           </ul>
         </section>
@@ -234,9 +236,10 @@
       </figure>
 
       <p>
-        <strong>The example above is TypeScript.</strong> Since 1.1.0 the vocabulary loads and validates in
-        TypeScript, Python, Java, Kotlin and C#, the requirement gate runs in each one's <code>verify</code>,
-        and each ships a <code>requirement-tests</code> generator.
+        <strong>The example above is TypeScript.</strong> The vocabulary loads and validates in all six
+        languages (TypeScript, Python, Java, Kotlin, C# and Rust), every port's <code>verify</code> runs
+        the requirement gate and accepts <code>--requirement-results</code> JUnit XML files, and every port
+        ships a <code>requirement-tests</code> generator.
       </p>
       </section>
 
@@ -245,13 +248,13 @@
       <ul>
         <li><strong>Codegen</strong> turns a model change into a compile error on the exact line
           your own logic needs updating.</li>
-        <li><strong><code>meta verify</code></strong> turns divergence between your code, prompts,
+        <li><strong><code>meta verify</code></strong> turns divergence between generated code, prompts,
           schema and the model into a failed build.</li>
         <li><strong>Capabilities</strong> put what you said the software does on that same model:
           resolved links, coverage reporting, and a generated check per claim.</li>
       </ul>
       <p>
-        The same <code>verify</code> run that checks your code against the model also checks that
+        The same <code>verify</code> run that checks your generated code against the model also checks that
         each declared capability points at something that exists.
       </p>
       </section>

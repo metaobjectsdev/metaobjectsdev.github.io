@@ -613,6 +613,14 @@ blockquote { padding: 2px 0 2px 20px; border-left: 3px solid var(--accent); font
 .release-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .note--yours { background: var(--accent-soft); box-shadow: none; }
 
+/* home: New in 1.4 highlights + Planned for 1.5 card */
+.whats-new-list { border-top: 1px solid var(--line); }
+.whats-new-item { padding: 26px 0; border-bottom: 1px solid var(--line); }
+.whats-new-item h3 { margin: 0; font-size: var(--fs-xl); }
+.planned-card { margin-top: 26px; }
+.planned-card h3 { margin: 0; font-size: var(--fs-lg); }
+.planned-card ul { max-width: none; font-size: var(--fs-sm); line-height: 1.55; }
+
 /* roadmap: a release is its version in a rail, what it delivered beside it */
 .release { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 12px 32px; align-items: start; padding-block: 30px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
 .doc-sec > h2 + .release { border-top: 0; padding-top: 12px; }

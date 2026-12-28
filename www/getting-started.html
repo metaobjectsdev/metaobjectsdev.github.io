@@ -56,7 +56,7 @@
       <h1>One typed model becomes idiomatic code, in your language.</h1>
       <p class="page-lede">Scaffold once, then <strong>tell your coding agent what you want</strong>. <code>meta&nbsp;init</code>
         installs the MetaObjects skills, so the agent edits the model and generates the code. Every command and
-        output below was run and checked against <code>@metaobjectsdev/cli@1.3.4</code>.</p>
+        output below was run and checked against <code>@metaobjectsdev/cli@1.4.0</code>.</p>
     </div>
   </div>
 
@@ -114,20 +114,23 @@ npx meta init</pre>
             <figcaption><span class="lang">Project tree</span> <span class="what">What <code>meta init</code> writes</span></figcaption>
             <pre class="gs-code"><span class="c">your-project/</span>
 ├── metaobjects/                 <span class="c"># ← your models live here (.yaml or .json)</span>
-│   └── meta.common.json         <span class="c">#   empty starter file (shared abstracts)</span>
+│   ├── meta.common.json         <span class="c">#   empty starter file (shared abstracts)</span>
+│   └── meta.requirements.json   <span class="c">#   empty starter requirement ledger</span>
 ├── codegen/generators/          <span class="c"># ← EMPTY on purpose — generators you choose</span>
 ├── metaobjects.config.ts        <span class="c"># ← dialect, and generators: [] until you pick</span>
+├── tsconfig.codegen.json        <span class="c"># typechecks the generators you own</span>
 ├── AGENTS.md                    <span class="c"># both wired to auto-load the context below,</span>
 ├── CLAUDE.md                    <span class="c">#   whichever your agent reads</span>
 ├── .gitignore                   <span class="c"># node_modules, local SQLite files, build output</span>
 ├── .metaobjects/                <span class="c"># tool state + the agent context (AGENTS.md)</span>
-└── .claude/skills/              <span class="c"># six skills your agent now has:</span>
+└── .claude/skills/              <span class="c"># seven skills your agent now has:</span>
     ├── metaobjects-authoring/   <span class="c">#   write &amp; edit models</span>
     ├── metaobjects-codegen/     <span class="c">#   choose generators, run codegen</span>
     ├── metaobjects-runtime-ui/  <span class="c">#   wire up runtime + UI</span>
     ├── metaobjects-prompts/     <span class="c">#   typed LLM prompts</span>
     ├── metaobjects-verify/      <span class="c">#   drift checks</span>
-    └── metaobjects-audit/       <span class="c">#   check adoption depth</span></pre>
+    ├── metaobjects-audit/       <span class="c">#   check adoption depth</span>
+    └── metaobjects-pr-check/    <span class="c">#   check a pull request</span></pre>
           </figure>
           <p>It also makes two changes to <code>package.json</code>. It sets <code>"type": "module"</code>,
             because everything MetaObjects scaffolds and generates is ESM. And it adds
@@ -211,39 +214,39 @@ codegen/generators/ is EMPTY on purpose: no code is generated until you choose i
         <tbody>
           <tr>
             <td><strong>TypeScript</strong></td>
-            <td><span class="status status-stable">npm <span data-registry="npm">1.3.4</span>, reference</span></td>
-            <td>npm <code>@metaobjectsdev/*@<span data-registry="npm">1.3.4</span></code> (the reference implementation). Drizzle + Zod + Fastify + Hono codegen, Kysely runtime, and <code>meta migrate</code> for Postgres / SQLite / Cloudflare D1 — the TS toolchain owns schema migrations. 2,500+ tests across the workspace.</td>
+            <td><span class="status status-stable">npm <span data-registry="npm">1.4.0</span>, reference</span></td>
+            <td>npm <code>@metaobjectsdev/*@<span data-registry="npm">1.4.0</span></code> (the reference implementation). Drizzle + Zod + Fastify + Hono codegen, Kysely runtime, React/TanStack screens and browser runtime, and <code>meta migrate</code> for Postgres / SQLite / Cloudflare D1 — the TS toolchain owns schema migrations. 2,500+ tests across the workspace.</td>
           </tr>
           <tr>
             <td><strong>Java</strong></td>
-            <td><span class="status status-stable">Maven Central <span data-registry="maven">8.3.4</span></span></td>
-            <td><code>com.metaobjects:metaobjects-*:<span data-registry="maven">8.3.4</span></code> on Maven Central. Spring REST + DTO + Repository + filter-allowlist codegen via <code>codegen-spring</code>; OMDB runtime persistence (CRUD / query / typed jsonb / Spring-tx); render + payload + verify + output-parser codegen.</td>
+            <td><span class="status status-stable">Maven Central <span data-registry="maven">8.4.0</span></span></td>
+            <td><code>com.metaobjects:metaobjects-*:<span data-registry="maven">8.4.0</span></code> on Maven Central. Spring REST + DTO + Repository + filter-allowlist codegen via <code>codegen-spring</code>; OMDB runtime persistence (CRUD / query / typed jsonb / Spring-tx); render + payload + verify + output-parser codegen.</td>
           </tr>
           <tr>
             <td><strong>Kotlin</strong></td>
-            <td><span class="status status-stable">Maven Central <span data-registry="maven">8.3.4</span></span></td>
-            <td><code>com.metaobjects:metaobjects-codegen-kotlin:<span data-registry="maven">8.3.4</span></code> + <code>metadata-ktx</code> Kotlin facade. KotlinPoet codegen: Exposed Tables, Spring controllers, payload VOs, output parsers, stored-proc helpers. Persistence-conformance against Testcontainers Postgres.</td>
+            <td><span class="status status-stable">Maven Central <span data-registry="maven">8.4.0</span></span></td>
+            <td><code>com.metaobjects:metaobjects-codegen-kotlin:<span data-registry="maven">8.4.0</span></code> + <code>metadata-ktx</code> Kotlin facade. Generates data classes, Exposed Tables, Spring controllers, payload VOs, output parsers and stored-proc helpers (laid out by <code>KotlinWriter</code>). Persistence-conformance against Testcontainers Postgres.</td>
           </tr>
           <tr>
             <td><strong>C#.NET</strong></td>
-            <td><span class="status status-stable">NuGet <span data-registry="nuget">1.3.4</span></span></td>
-            <td>NuGet <code>MetaObjects</code> / <code>MetaObjects.Render</code> / <code>MetaObjects.Codegen</code> + the <code>dotnet meta</code> tool (<code>MetaObjects.Cli</code>), all <code data-registry="nuget">1.3.4</code>. EF Core entities + <code>AppDbContext</code> + ASP.NET minimal-API routes codegen, or plain POCOs with no EF mapping; render engine + payload-VO codegen + <code>verify</code>.</td>
+            <td><span class="status status-stable">NuGet <span data-registry="nuget">1.4.0</span></span></td>
+            <td>NuGet <code>MetaObjects</code> / <code>MetaObjects.Render</code> / <code>MetaObjects.Codegen</code> + the <code>dotnet meta</code> tool (<code>MetaObjects.Cli</code>), all <code data-registry="nuget">1.4.0</code>. EF Core entities + <code>AppDbContext</code> + ASP.NET minimal-API routes codegen, or plain POCOs with no EF mapping; render engine + payload-VO codegen + <code>verify</code>.</td>
           </tr>
           <tr>
             <td><strong>Python</strong></td>
-            <td><span class="status status-stable">PyPI <span data-registry="pypi">1.3.4</span></span></td>
-            <td>PyPI <code>metaobjects</code> <code data-registry="pypi">1.3.4</code> + the <code>metaobjects</code> CLI. Loader + canonical serializer + render + verify + codegen (Pydantic + FastAPI) + ObjectManager runtime. Held to the shared cross-port conformance corpora.</td>
+            <td><span class="status status-stable">PyPI <span data-registry="pypi">1.4.0</span></span></td>
+            <td>PyPI <code>metaobjects</code> <code data-registry="pypi">1.4.0</code> + the <code>metaobjects</code> CLI. Loader + canonical serializer + render + verify + codegen (Pydantic + FastAPI) + ObjectManager runtime. Held to the shared cross-port conformance corpora.</td>
           </tr>
           <tr>
             <td><strong>Rust</strong></td>
-            <td><span class="status status-stable">crates.io <span data-registry="npm">1.3.6</span></span></td>
-            <td>crates.io <code>metaobjects</code> / <code>metaobjects-render</code> / <code>metaobjects-codegen</code> / <code>metaobjects-cli</code> (the <code>cargo meta</code> command), all <code data-registry="npm">1.3.6</code> — the sixth port since 1.3.0. Loader + canonical serializer + render and reply parser + codegen (model, repository, service and axum route crates, a typed client, CLI commands, prompt helpers, native model explorer) + <code>verify</code> for generated code and templates.</td>
+            <td><span class="status status-stable">crates.io <span data-registry="npm">1.4.0</span></span></td>
+            <td>crates.io <code>metaobjects</code> / <code>metaobjects-render</code> / <code>metaobjects-codegen</code> / <code>metaobjects-cli</code> (the <code>cargo meta</code> command), all <code data-registry="npm">1.4.0</code> — the sixth port since 1.3.0. Loader + canonical serializer + render and reply parser + codegen (model, repository, service and axum route crates, typed client, CLI commands, prompt helpers, <code>requirement-tests</code>, <code>shared-model</code>, native model explorer) + <code>verify</code> for generated code, templates, requirements, rules and shared-model dependencies.</td>
           </tr>
         </tbody>
       </table>
       </div>
       <p class="note">
-        <span data-count="corpora">49</span> shared conformance corpora at <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/fixtures"><code>fixtures/</code></a> (metamodel with <span data-count="fixtures">584</span> fixtures, render, verify, extract, persistence with 56 query scenarios against Testcontainers Postgres, API contract in cross-port reference <em>and</em> generated lanes, YAML and more) validate every implementation against the same expectations. All ports implement <code>metamodelVersion</code> <code data-registry="metamodel">1.3</code>, the metadata contract, versioned separately from the package lines. Quickstarts: <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/typescript.md">TypeScript</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/java.md">Java</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/kotlin.md">Kotlin</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/csharp.md">C#.NET</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/python.md">Python</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/rust.md">Rust</a>.
+        <span data-count="corpora">60</span> shared conformance corpora at <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/fixtures"><code>fixtures/</code></a> (metamodel with <span data-count="fixtures">717</span> fixtures, render, verify, extract, persistence with 62 query scenarios against Testcontainers Postgres, API contract in cross-port reference <em>and</em> generated lanes, YAML and more) validate every implementation against the same expectations. All ports implement <code>metamodelVersion</code> <code data-registry="metamodel">1.4</code>, the metadata contract, versioned separately from the package lines. Quickstarts: <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/typescript.md">TypeScript</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/java.md">Java</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/kotlin.md">Kotlin</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/csharp.md">C#.NET</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/python.md">Python</a>, <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/rust.md">Rust</a>.
       </p>
     </section>
 
@@ -295,13 +298,13 @@ model  —  the entity modules and the constants beside them
                           import { entityFile } from "@metaobjectsdev/codegen-ts/generators";
   names                —  Per-entity physical database name constants (table/view, schema, columns).  [would emit 1]
                           import { namesFile } from "@metaobjectsdev/codegen-ts/generators";
-<span class="c">  # … rules-names</span>
+<span class="c">  # … plain-contracts, rules-names</span>
 persistence  —  how rows are read and written
-<span class="c">  # … prisma-schema</span>
+<span class="c">  # … node-sqlite-queries, prisma-schema</span>
   queries              —  Per-entity typed query helpers (findById/create/...).  [would emit 1]
                           requires: entity
                           import { queriesFile } from "@metaobjectsdev/codegen-ts/generators";
-<span class="c"># … the service layer</span>
+<span class="c">  # … schema-module, then the service layer</span>
 api  —  the HTTP surface — pick ONE framework
 <span class="c">  # … contract-schema (JSON Schema), openapi (one OpenAPI 3.1 document), report-export</span>
   routes               —  Per-entity Fastify CRUD routes (drizzle-fastify mountCrudRoutes).  [fastify, would emit 1 once dbImport is set]
@@ -310,7 +313,7 @@ api  —  the HTTP surface — pick ONE framework
   routes-hono          —  Per-entity Hono CRUD routes (runtime-ts/hono mountCrudRoutes).  [hono, would emit 1]
                           requires: entity
                           import { routesFileHono } from "@metaobjectsdev/codegen-ts/generators";
-<span class="c"># … the service routes, the client, docs and capability generators, then the ai and iam libraries</span></pre>
+<span class="c"># … the service routes, client/screens, docs and capability generators, then the ai, audit, iam and timers libraries</span></pre>
       </figure>
       <p><strong>Running this from an agent or a pipe?</strong> When stdout is not a terminal,
         <code>meta gen --list</code> prints a structured format. Pass <code>--format text</code> for the layout above,
@@ -326,14 +329,17 @@ Ejected "entity" -> codegen/generators/entity.ts. You own it now (ADR-0034 scaff
 In metaobjects.config.ts, "entityFile" must resolve to this file:
   import { entityFile } from "./codegen/generators/entity.js";
 <span class="c"># … what to change if the config already imports it, and what the file needs installed</span>
+The code this generator emits imports its HTTP adapter from codegen/runtime/, not from @metaobjectsdev/runtime-ts: the adapter, filter parser, error envelopes and pagination are yours too.
+  Copied 1 file(s) into codegen/runtime/ (verbatim from the installed package).
+  To import the package instead, pass `runtimeImport: "@metaobjectsdev/runtime-ts"` to the generator.
 The code this generator calls to write its output is yours too: its template modules are in codegen/templates/, not in the codegen package. What stays in the package is the engine (the generator base, the model walks, the naming and type-mapping tables).
-  Copied 24 file(s) into codegen/templates/ (from the installed package; only their import lines differ).
+  Copied 23 file(s) into codegen/templates/ (from the installed package; only their import lines differ).
 <span class="c"># … the same for queries, routes, names and barrel; for routes also:</span>
 The code this generator emits imports its HTTP adapter from codegen/runtime/, not from @metaobjectsdev/runtime-ts: the adapter, filter parser, error envelopes and pagination are yours too.
-  Copied 21 file(s) into codegen/runtime/ (verbatim from the installed package).
+  Copied 27 file(s) into codegen/runtime/ (verbatim from the installed package).
 
 Install what the ejected generators and their output need:
-  npm i -D @metaobjectsdev/codegen-ts@^<span data-registry="npm">1.3.6</span> @types/qs@^6.9.0 &amp;&amp; npm i @metaobjectsdev/metadata@^<span data-registry="npm">1.3.6</span> 'drizzle-orm@&gt;=0.36.0 &lt;1.0.0' 'fastify@&gt;=5.0.0 &lt;6.0.0' qs@^6.13.0 'zod@&gt;=3.23.0 &lt;5.0.0'
+  npm i -D @metaobjectsdev/codegen-ts@^<span data-registry="npm">1.4.0</span> @types/qs@^6.9.0 &amp;&amp; npm i @metaobjectsdev/metadata@^<span data-registry="npm">1.4.0</span> 'drizzle-orm@&gt;=0.36.0 &lt;1.0.0' 'fastify@&gt;=5.0.0 &lt;6.0.0' qs@^6.13.0 'zod@&gt;=3.23.0 &lt;5.0.0'
 These generators read config: apiPrefix, collectionNameOverrides, dbImport, dialect, extStyle, outputLayout, pluralizeCollections, providedEnumModule — set them in metaobjects.config.ts beside `generators`.</pre>
       </figure>
       <p>Those five files are plain TypeScript in your repo, and <strong>yours to
@@ -341,8 +347,8 @@ These generators read config: apiPrefix, collectionNameOverrides, dbImport, dial
         the shape of the generated code is an ordinary edit to a file you own. Eject copies the template modules
         they call into <code>codegen/templates/</code>, and ejecting <code>routes</code> also copies
         the HTTP adapter the routes call (mount helpers, filter parser, error envelopes, pagination) into
-        <code>codegen/runtime/</code>, so that code is yours too. The first eject also writes
-        <code>tsconfig.codegen.json</code>, which typechecks the generators you own. Install what they all import,
+        <code>codegen/runtime/</code>, so that code is yours too (and <code>tsconfig.codegen.json</code> from
+        <code>meta init</code> typechecks the generators you own). Install what they all import,
         with the compiler for the typecheck in step 7:</p>
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">Install what the generators import</span></figcaption>
@@ -464,7 +470,7 @@ meta migrate — sqlite, file:dev.sqlite
 migrate: applied 1 migration(s): &lt;timestamp&gt;-init</pre>
       </figure>
       <p>Now that <code>src/db.ts</code> exists, typecheck everything: create a <code>tsconfig.json</code> once and run the compiler.
-        The <code>tsconfig.codegen.json</code> that <code>meta eject</code> wrote covers the generators you own,
+        The <code>tsconfig.codegen.json</code> that <code>meta init</code> wrote covers the generators you own,
         not <code>src/</code>:</p>
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">Typecheck</span></figcaption>
@@ -475,30 +481,50 @@ npx tsc --noEmit</pre>
 
     <section class="doc-sec" id="use">
       <h2 class="step"><span class="num">8</span> <span>Use it — and add your own logic</span></h2>
-      <p>Import the generated code into your app:</p>
+      <p>Import the generated code into your app. Because <code>meta init</code> enables route guards by default
+        (<code>"guard": "required"</code> in <code>.metaobjects/config.json</code>), <code>taskRoutes</code>
+        requires <code>getActor</code> and a <code>policy</code> when you register it:</p>
       <figure class="code">
         <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/server.ts</code></span></figcaption>
         <pre class="gs-code"><span class="c">// src/server.ts — run it with: npx tsx src/server.ts (npx fetches tsx on first use)</span>
-import Fastify from <span class="s">"fastify"</span>;
-import { taskRoutes } from <span class="s">"./generated/app/Task.routes.js"</span>;
+import Fastify, { type FastifyRequest } from <span class="s">"fastify"</span>;
+import { taskRoutes, type TaskPermission } from <span class="s">"./generated/app/Task.routes.js"</span>;
+
+type Actor = { id: string };
 
 const app = Fastify();
-app.register(taskRoutes);   <span class="c">// GET/POST/PATCH/DELETE /tasks, validated</span>
+await app.register(taskRoutes, {
+  getActor: (req: FastifyRequest): Actor | undefined =&gt; {
+    const user = req.headers[<span class="s">"x-user"</span>];
+    return typeof user === <span class="s">"string"</span> ? { id: user } : undefined;
+  },
+  policy: {
+    allows: (perm: TaskPermission, actor: Actor | undefined) =&gt;
+      actor?.id === <span class="s">"admin"</span> || (actor !== undefined &amp;&amp; perm.endsWith(<span class="s">".list"</span>)),
+  },
+});
 await app.listen({ port: 3000 });</pre>
       </figure>
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">Call the generated endpoints</span></figcaption>
         <pre class="gs-code">$ curl -X POST localhost:3000/tasks -H <span class="s">'content-type: application/json'</span> \
     -d <span class="s">'{"title":"Write the page","status":"open"}'</span>
-{"id":1,"title":"Write the page","status":"open","createdAt":"2026-12-19T11:26:06.454Z"}
+{"error":"unauthenticated"}
 
-$ curl -X POST localhost:3000/tasks -H <span class="s">'content-type: application/json'</span> -d <span class="s">'{"status":"nope"}'</span>
+$ curl -X POST localhost:3000/tasks -H <span class="s">'x-user: admin'</span> -H <span class="s">'content-type: application/json'</span> \
+    -d <span class="s">'{"title":"Write the page","status":"open"}'</span>
+{"id":1,"title":"Write the page","status":"open","createdAt":"2026-12-28T21:50:19.502Z"}
+
+$ curl -X POST localhost:3000/tasks -H <span class="s">'x-user: admin'</span> -H <span class="s">'content-type: application/json'</span> \
+    -d <span class="s">'{"status":"nope"}'</span>
 {"error":"validation","issues":[{"expected":"string","code":"invalid_type","path":["title"], <span class="c">…</span></pre>
       </figure>
       <p>The entity module imports only Drizzle and Zod. The routes mount through the
         HTTP adapter eject copied into <code>codegen/runtime/</code>: plain TypeScript you own and can change.</p>
-      <p class="note"><strong>The generated endpoints are unauthenticated.</strong> Register them inside a Fastify scope
-        that carries your auth hook. The header of <code>Task.routes.ts</code> shows how.</p>
+      <p class="note"><strong>The generated endpoints are guarded by default.</strong> Without a caller, every route
+        answers <code>401</code>; with a caller your policy refuses, it answers <code>403</code>. Swap the example
+        <code>x-user</code> lookup and policy above for your real authentication and policy rules (or wire
+        <code>iamPolicyFile()</code> over the <code>iam</code> library).</p>
       <p>Lists filter as <code>?filter[status][eq]=open</code>, and only fields you mark
         <code>filterable: true</code> in the model accept a filter; filtering on any other field answers 400
         <code>invalid_filter_field</code>. That keeps an unindexed column from becoming a query anyone can run.</p>
