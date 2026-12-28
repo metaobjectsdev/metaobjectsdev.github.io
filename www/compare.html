@@ -321,7 +321,7 @@
             <tr><td>Schema migrations and the live-database check</td><td>Postgres, SQLite and Cloudflare D1, from the Node <code>meta</code> CLI, for an app in any language (including data-preserving <code>@renamedFrom</code> renames and <code>rows/</code> fixed and load-once rows). On MySQL, SQL Server, Oracle and other databases, generate the types and validators and keep the migrations you have.</td></tr>
             <tr><td>Databases the generated code is tested against</td><td>Postgres in every port; SQLite and MySQL for parts of it. The generated C# <code>AppDbContext</code> uses Postgres column types.</td></tr>
             <tr><td>Publishing and consuming a shared model</td><td>All six languages, over a folder path or an npm, Python, Maven or NuGet package</td></tr>
-            <tr><td>Runtime metadata</td><td>TypeScript, Java, Kotlin and Python</td></tr>
+            <tr><td>Runtime metadata</td><td><code>GET /_meta</code> metadata endpoint in all six languages (driving browser UI with no generated code); server-side <code>ObjectManager</code> CRUD in TypeScript, Java, Kotlin and Python</td></tr>
             <tr><td>Hand-edit protection</td><td>All six languages; three-way merge in TypeScript</td></tr>
             <tr><td>Opt-in call timers and append-only tables</td><td>All six languages (<code>"timers": { "generate": true }</code> with <code>"libraries": ["timers"]</code>, and <code>@appendOnly: true</code>)</td></tr>
             <tr><td>OpenAPI 3.1 and JSON Schema documents</td><td>The TypeScript <code>openapi</code> and <code>contract-schema</code> generators</td></tr>

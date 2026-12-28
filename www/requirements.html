@@ -206,7 +206,9 @@
               every run.</li>
             <li><code>requirementTests()</code> scaffolding a test stub per claim, statement and
               counterexample carried in, kept from rotting by <code>verify --codegen</code>.</li>
-            <li><code>meta docs</code> rendering the ledger for humans and for agents — including a
+            <li>Wired docs generators (<code>requirementsFile()</code>, <code>agentDocsFile()</code> and
+              <code>docsSiteFile()</code> run by <code>meta gen</code>, and their counterparts in
+              every port) rendering the ledger for humans and for agents — including a
               machine-readable index carrying a declared count.</li>
           </ul>
         </section>
@@ -246,7 +248,7 @@
       <ul>
         <li><strong>Codegen</strong> turns a model change into a compile error on the exact line
           your own logic needs updating.</li>
-        <li><strong><code>meta verify</code></strong> turns divergence between your code, prompts,
+        <li><strong><code>meta verify</code></strong> turns divergence between generated code, prompts,
           schema and the model into a failed build.</li>
         <li><strong>Capabilities</strong> put what you said the software does on that same model:
           resolved links, coverage reporting, and a generated check per claim.</li>
