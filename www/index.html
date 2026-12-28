@@ -194,7 +194,7 @@
         <div class="duo">
           <div class="text">
             <p class="lead-in">A typed model of your software's concepts, how they relate and the rules they keep, which coding agents read, generate from and are checked against.</p>
-            <p>State each fact once. Code is generated wherever the ontology fully describes it, the build fails when they stop matching, and you write the rest by hand. We call the practice <strong>Ontology-Driven Development</strong>.</p>
+            <p>State each fact once. Code is generated wherever the ontology fully describes it, the build fails when generated code, prompt templates, the database or declared requirements stop matching it, and you write the rest by hand. We call the practice <strong>Ontology-Driven Development</strong>.</p>
           </div>
           <dl class="rows">
             <div><dt>More than a schema</dt><dd>A schema describes one database or one API. The ontology also holds how things relate, the rules, the prompts filled from your data and the features the software is supposed to have.</dd></div>
@@ -244,7 +244,7 @@
         <div class="duo">
           <div class="text">
             <p class="lead-in">A permission check is a fact in the model, not code an agent has to remember to write on every route.</p>
-            <p>In a new project, every generated CRUD route asks your policy before it runs, and any operation that declares a permission does the same. You still write authentication, your policy rules and any row-level checks; MetaObjects wires the permission checks, can generate HTTP tests for them and warns when routes are left unguarded.</p>
+            <p>In a new project, every generated CRUD route asks your policy before it runs, and any operation that declares a permission does the same. You still write authentication and your policy rules; TypeScript also adds <code>iamPolicyFile()</code> over the <code>iam</code> library, tenant scoping (<code>tenancy</code>) and per-record checks (<code>api.rowCheck</code>), while all six languages block declared prompts from sending <code>@secret</code> fields to an LLM, generate HTTP security tests and warn when routes are left unguarded.</p>
             <p class="linkrow"><a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/features/api-contract.md#guarded-crud-routes-apiguard-adr-0066-amendment-1">Route guard and security test details</a></p>
           </div>
           <dl class="rows">
@@ -416,35 +416,106 @@ mvn metaobjects:verify</code></pre>
         <p class="small wide">Every model and generated block on this site is cut from <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/examples">a committed example</a>, and the cuts are checked against the real generated files on every release. YAML and JSON are equivalent. The shared tests every port is held to are in <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/fixtures/conformance">fixtures/conformance/</a>, and <a href="/generators.html#modeling">validators, views and projections</a> show how far a model goes.</p>
       </section>
 
-      <!-- New in 1.3 / Coming in 1.4: compact summary from /roadmap.html -->
+      <!-- New in 1.4 and planned for 1.5: real examples executed against published 1.4.0 packages -->
       <section class="sec" id="whats-new">
-        <h2>New in 1.3 and coming in 1.4</h2>
-        <p>Current release: <strong data-registry="npm">1.3.6</strong> across all six ports. <strong>1.4.0</strong> is in progress.</p>
-        <div class="split split--equal">
-          <section class="note">
-            <header class="release-card-head">
-              <h3>New in 1.3</h3>
-              <span class="status status-stable">Released</span>
-            </header>
-            <ul>
-              <li><strong>Rust joins as the sixth port.</strong> <code>metaobjects</code>, <code>metaobjects-codegen</code>, <code>metaobjects-render</code> and <code>metaobjects-cli</code> are published on crates.io (<span data-registry="npm">1.3.6</span>) alongside TypeScript, Java, Kotlin, C# and Python.</li>
-              <li><strong>JSON Schema, OpenAPI 3.1 and a native model explorer.</strong> Generate OpenAPI 3.1 and JSON Schema contracts from the model, plus an interactive model explorer built natively in every port without requiring Node.</li>
-              <li><strong>Declared operations and lifecycles (experimental).</strong> Model <code>api.*</code>, <code>operation.*</code>, <code>binding.*</code> and <code>transition.*</code> with loader checks, a cross-port <code>verify</code> rules gate, and transition-enforcing service layers.</li>
-            </ul>
-          </section>
-          <section class="note">
-            <header class="release-card-head">
-              <h3>Coming in 1.4</h3>
-              <span class="status status-active">In progress</span>
-            </header>
-            <ul>
-              <li><strong>Core systems, credentials and APIs.</strong> Model organizations, systems, apps, resources, roles, grants, secret-backed credentials and <code>api.eventing</code> / <code>api.batch</code> alongside <code>api.operational</code>.</li>
-              <li><strong>One deploy model for four platforms.</strong> Shared <code>delivery</code> and <code>config</code> packs emit Docker Compose, systemd, Railway and Cloudflare outputs while keeping environment choices in <code>.metaobjects/settings.json</code>.</li>
-              <li><strong>Whole-model project rules in <code>meta verify</code>.</strong> Register custom whole-model verification rules with settings context, alongside default-path requirement ledger scaffolding.</li>
-            </ul>
-          </section>
+        <h2>New in 1.4</h2>
+        <p>Current release: <strong data-registry="npm">1.4.0</strong> on npm, PyPI, NuGet and crates.io (<strong data-registry="maven">8.4.0</strong> on Maven Central), moving <code>metamodelVersion</code> to <code data-registry="metamodel">1.4</code> across all six languages. Every example below was run against the published 1.4.0 packages.</p>
+
+        <div class="whats-new-list">
+          <div class="duo whats-new-item">
+            <div class="text">
+              <h3>Screens, forms, record pages and menus from the model</h3>
+              <p>Declare <code>group</code> views and <code>place.page</code> nodes in YAML and TypeScript generates lists (<code>&lt;Entity&gt;List</code>), forms with sections and pickers (<code>formFile()</code>), record pages (<code>recordFile()</code>), and model-driven menus and routes (<code>screensRoutes()</code>). Prefer zero generated UI code? <code>@metaobjectsdev/runtime-web</code>, <code>@metaobjectsdev/tanstack</code> (<code>&lt;MetaList&gt;</code>), and <code>@metaobjectsdev/react</code> (<code>&lt;MetaForm&gt;</code>, <code>&lt;MetaRecord&gt;</code>) build them directly from <code>GET /_meta</code>.</p>
+            </div>
+            <figure class="code">
+              <figcaption><b class="lang">Shell</b><span class="what">One model with <code>group</code> views and <code>place.page</code>, run on <code>1.4.0</code></span></figcaption>
+              <pre class="example-code"><code>$ npx meta gen
+meta gen — sqlite, src/generated
+
+  <span class="ok">NEW</span>        src/generated/Task.ts
+  <span class="ok">NEW</span>        src/generated/screens-model.ts
+  <span class="ok">NEW</span>        src/generated/Task.form.tsx
+  <span class="ok">NEW</span>        src/generated/Task.record.tsx
+  <span class="ok">NEW</span>        src/generated/Task.columns.tsx
+  <span class="ok">NEW</span>        src/generated/Task.meta.ts
+  <span class="ok">NEW</span>        src/generated/Task.grid.ts
+  <span class="ok">NEW</span>        src/generated/Task.hooks.ts
+  <span class="ok">NEW</span>        src/generated/screens.places.ts
+  <span class="ok">NEW</span>        src/generated/screens.routes.tsx
+
+  10 written</code></pre>
+            </figure>
+          </div>
+
+          <div class="duo whats-new-item">
+            <div class="text">
+              <h3>Data-preserving renames and append-only tables</h3>
+              <p>Add <code>@renamedFrom</code> to a renamed field, table or schema and <code>meta migrate</code> emits a rename that keeps your rows instead of dropping and recreating them. Mark an entity <code>appendOnly: true</code> and all six languages omit update and delete paths (answering <code>405</code> on refused verbs) and drop <code>UPDATE</code>, <code>DELETE</code> and <code>TRUNCATE</code> database grants; <code>meta migrate</code> also manages fixed and load-once rows from <code>rows/</code> files.</p>
+            </div>
+            <figure class="code">
+              <figcaption><b class="lang">SQL</b><span class="what">Generated by <code>meta migrate</code> after adding <code>"@renamedFrom": { name: "app::Task.title" }</code></span></figcaption>
+              <pre class="example-code"><code>$ npx meta migrate --from-db --db file:dev.sqlite \
+    --dialect sqlite --slug rename-title --apply
+meta migrate — sqlite, file:dev.sqlite
+
+  Changes: 1 rename-column
+
+<span class="comment"># .metaobjects/migrations/&lt;timestamp&gt;-rename-title/up.sql</span>
+<span class="keyword">ALTER TABLE</span> <span class="string">"tasks"</span> <span class="keyword">RENAME COLUMN</span> <span class="string">"title"</span> <span class="keyword">TO</span> <span class="string">"summary"</span>;</code></pre>
+            </figure>
+          </div>
+
+          <div class="duo whats-new-item">
+            <div class="text">
+              <h3>Secret fields blocked from LLM prompts</h3>
+              <p>Across all six languages, <code>verify</code> refuses any declared prompt whose payload reaches a field marked <code>secret: true</code> or <code>view.password</code> — directly, through inheritance or through nested objects. There is no switch to turn the check off. All six languages also gain JUnit XML requirement verification (<code>--requirement-results</code>), and Rust joins the other five with the requirement gate and <code>requirement-tests</code>.</p>
+            </div>
+            <figure class="code">
+              <figcaption><b class="lang">Output</b><span class="what"><code>npx meta verify --templates --prompts prompts</code> when a payload includes <code>Account.apiKey</code> (<code>secret: true</code>)</span></figcaption>
+              <pre class="example-code"><code><span class="err">meta: failed to load metadata: ERR_PROMPT_PAYLOAD_CREDENTIAL:</span>
+  template <span class="string">"WelcomePrompt"</span> @payloadRef <span class="string">"WelcomePayload"</span> reaches
+  the credential field <span class="string">"WelcomePayload.apiKey"</span> at <span class="string">"apiKey"</span>:
+  a secret field cannot be sent to an LLM in a declared prompt.
+  Take <span class="string">"apiKey"</span> out of the payload.</code></pre>
+            </figure>
+          </div>
+
+          <div class="duo whats-new-item">
+            <div class="text">
+              <h3>Opt-in call timers and systems in the model</h3>
+              <p>Setting <code>"timers": { "generate": true }</code> in <code>.metaobjects/config.json</code> instruments generated routes, services and queries with fixed-memory timing in all six languages, with an authenticated <code>GET /timers</code> endpoint (<code>"libraries": ["timers"]</code>). Core <code>metamodelVersion 1.4</code> also adds <code>organization</code>, <code>system.software</code>, <code>app</code>, <code>resource</code>, <code>role</code>, <code>credential</code>, <code>grant</code>, and eventing and batch APIs across all six ports.</p>
+            </div>
+            <figure class="code">
+              <figcaption><b class="lang">TypeScript</b><span class="what">Excerpt of <code>src/generated/app/Task.queries.ts</code> with <code>"timers": { "generate": true }</code></span></figcaption>
+              <pre class="example-code"><code><span class="keyword">import</span> { timed } <span class="keyword">from</span> <span class="string">"@metaobjectsdev/runtime-ts/timers"</span>;
+
+<span class="keyword">export async function</span> findTaskById(db: Db, id: <span class="keyword">number</span>): Promise&lt;Task | <span class="keyword">null</span>&gt; {
+  <span class="keyword">return</span> timed(<span class="string">"app::Task"</span>, <span class="string">"findById"</span>, <span class="keyword">async</span> () =&gt; {
+    <span class="keyword">const</span> [task] = <span class="keyword">await</span> db.select().from(tasks).where(eq(tasks.id, id)).limit(1);
+    <span class="keyword">return</span> task ?? <span class="keyword">null</span>;
+  });
+}</code></pre>
+            </figure>
+          </div>
         </div>
-        <p class="linkrow"><a href="/roadmap.html">Full releases and roadmap</a> <a href="/roadmap.html#next">What is planned for 1.4.x and 1.5</a></p>
+
+        <section class="note planned-card" aria-labelledby="planned-1-5-heading">
+          <header class="release-card-head">
+            <h3 id="planned-1-5-heading">Planned for 1.5</h3>
+            <span class="status status-planned">Planned</span>
+          </header>
+          <p class="small">Planned work — no date, no promise.</p>
+          <ul>
+            <li><strong>Deploy to more clouds and pluggable secret stores:</strong> deploy the same model to AWS, Azure, Google Cloud, and Kubernetes, read keys from your team's secret store, and issue or rotate credentials automatically.</li>
+            <li><strong>Model AI calls, tools, and scheduled jobs:</strong> declare LLM calls, tool bindings, prompt flows, and scheduled jobs in the model so they generate and verify alongside your entities.</li>
+            <li><strong>Control data access, sensitivity, and retention from the model:</strong> declare row-level access rules, field sensitivity categories, encryption keys, retention periods, and erasure on request.</li>
+            <li><strong>Generate observability, backups, and open-standard ontology exports:</strong> declare logs, metrics, tracing, health checks, backups, and exports to open ontology formats (such as RDF/SHACL/OWL) from the model.</li>
+            <li><strong>Connect an AI assistant safely to a running project:</strong> let an assistant discover what a project built with MetaObjects offers, look records up safely, and make only the changes the project explicitly switches on.</li>
+            <li><strong>Browse large models more easily in the generated docs:</strong> open large models by zoom level in the free model explorer, with storage, lineage, and code-usage views.</li>
+          </ul>
+        </section>
+
+        <p class="linkrow"><a href="https://github.com/metaobjectsdev/metaobjects/releases/tag/v1.4.0">v1.4.0 release notes</a> <a href="https://github.com/metaobjectsdev/metaobjects/blob/v1.4.0/docs/features/migrations/upgrading-1.3-to-1.4.md">Upgrade guide (1.3 to 1.4)</a> <a href="/roadmap.html">Full releases and roadmap</a></p>
       </section>
 
       <!-- Start: the commands, the quickstarts, the introduction -->

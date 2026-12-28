@@ -112,9 +112,9 @@
               <td><span class="fit-ship">All six languages.</span> TypeScript <code>meta verify --codegen</code>; Python <code>metaobjects verify</code>; Java and Kotlin <code>mvn metaobjects:verify</code>; C# <code>dotnet meta verify --codegen</code>; Rust <code>cargo meta verify --codegen</code>. Each app runs its own check in its own CI.</td>
             </tr>
             <tr>
-              <td>A prompt or output template (email, export, docs) uses a field its typed payload doesn't carry, or the payload field was renamed</td>
-              <td><code>ERR_VAR_NOT_ON_PAYLOAD</code>, exit 1, with the template file and line. A missing template file fails too.</td>
-              <td><span class="fit-ship">All six languages for Mustache;</span> Jinja in Python and TypeScript. A bare <code>verify</code> runs it once a template root is configured.</td>
+              <td>A prompt or output template (email, export, docs) uses a field its typed payload doesn't carry, the payload field was renamed, or a prompt payload reaches an <code>@secret</code> / <code>view.password</code> field</td>
+              <td><code>ERR_VAR_NOT_ON_PAYLOAD</code> (or <code>ERR_PROMPT_PAYLOAD_CREDENTIAL</code> for a secret field), exit 1, with the template or model location. A missing template file fails too.</td>
+              <td><span class="fit-ship">All six languages for Mustache and secret-field checks;</span> Jinja in Python and TypeScript. A bare <code>verify</code> runs it once a template root is configured.</td>
             </tr>
             <tr>
               <td>The live database no longer matches the model: a column renamed, missing or extra</td>
@@ -124,7 +124,7 @@
             <tr>
               <td>The model lives in another repo and its publisher changed it</td>
               <td><code>meta verify --deps</code> exits 1 with <code>ERR_DEPENDENCY_UPSTREAM_DRIFT</code>.</td>
-              <td><span class="fit-ship">TypeScript, Python, Java, Kotlin and C#</span> publish a shared model, load the committed, hash-locked snapshot and refuse a stale one, from a folder path or an npm, Python, Maven or NuGet package.</td>
+              <td><span class="fit-ship">All six languages</span> publish a shared model, load the committed, hash-locked snapshot and refuse a stale one, from a folder path or an npm, Python, Maven or NuGet package.</td>
             </tr>
             <tr>
               <td>Someone hand-edits a generated file, then the model changes</td>
@@ -132,9 +132,9 @@
               <td><span class="fit-ship">All six languages;</span> the three-way merge in TypeScript.</td>
             </tr>
             <tr>
-              <td>A requirement marked live points at a field or route that was renamed or removed</td>
-              <td><code>ERR_REQUIREMENT_DANGLING_REF</code>, exit 1. A live requirement that names nothing implementing it is a warning, or a failure with <code>--require-implementers</code>.</td>
-              <td><span class="fit-ship">TypeScript, Python, Java, Kotlin and C#,</span> on every verify run.</td>
+              <td>A requirement marked live points at a field or route that was renamed or removed, or has no passing test in JUnit XML results</td>
+              <td><code>ERR_REQUIREMENT_DANGLING_REF</code>, exit 1. A live requirement that names nothing implementing it is a warning, or a failure with <code>--require-implementers</code>. Pass <code>--requirement-results</code> (JUnit XML) to flag unverified live requirements (a failure with <code>--require-verified</code>).</td>
+              <td><span class="fit-ship">All six languages,</span> on every verify run.</td>
             </tr>
           </tbody>
         </table>
@@ -144,7 +144,7 @@
       <section class="doc-sec" id="ci">
         <h2>Running them in CI</h2>
         <p>
-          A bare <code>verify</code> runs three checks in TypeScript, Python, Java, Kotlin and C#: generated code, templates and the requirement links. Rust's runs generated code and templates. Name <code>--db</code> and <code>--deps</code> in CI to add the database and shared-model checks.
+          A bare <code>verify</code> runs three checks in all six languages: generated code, templates and the requirement links (plus model and business rules). Name <code>--db</code> and <code>--deps</code> in CI to add the database and shared-model checks, and <code>--requirement-results &lt;junit.xml&gt;</code> to verify live requirements against test results.
         </p>
         <figure class="code">
           <figcaption><b class="lang">Shell</b><span class="what">The checks, in a TypeScript project</span></figcaption>

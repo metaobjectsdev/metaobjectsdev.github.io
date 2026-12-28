@@ -169,7 +169,7 @@
               <td><strong>Kotlin</strong></td>
               <td><a href="https://github.com/JetBrains/Exposed">Exposed</a>, <a href="https://ktor.io">Ktor</a> + jOOQ, <a href="https://github.com/Kotlin/kotlinx.serialization">kotlinx.serialization</a></td>
               <td>Idiomatic Kotlin SQL DSL (Exposed). Solid web stack (Ktor). First-class coroutines.</td>
-              <td>KotlinPoet-generated data classes + Exposed Tables from the same metamodel that drives the Java / TS / Python / C# / Rust stacks. Held to the same reading of the model as the other ports by the shared conformance corpora.</td>
+              <td>Generated Kotlin data classes + Exposed Tables (laid out by <code>KotlinWriter</code>) from the same metamodel that drives the Java / TS / Python / C# / Rust stacks. Held to the same reading of the model as the other ports by the shared conformance corpora.</td>
             </tr>
             <tr>
               <td><strong>C#.NET</strong></td>
@@ -230,7 +230,7 @@
             <tr class="ai-row"><td>Machine-readable metadata (grep-friendly)</td> <td class="yes">YAML/JSON, named constants</td> <td class="partial">DSL or schema.prisma</td> <td class="no">annotations / decorators</td> <td class="yes">YAML/JSON</td></tr>
             <tr class="ai-row"><td>Generated code is plain (no proxy/decorator magic)</td> <td class="yes">plain native code</td> <td class="yes">yes</td>         <td class="no">proxy/runtime magic</td><td class="yes">yes</td></tr>
             <tr class="ai-row"><td>Deterministic regen (same in → same out)</td> <td class="yes">conformance-gated</td><td class="yes">yes</td>                <td class="yes">yes</td>              <td class="yes">yes</td></tr>
-            <tr class="ai-row"><td>Small surface area for agent context window</td><td class="yes"><span data-count="baseTypes">21</span> base types + extensions</td> <td class="partial">single-lang ORM API</td> <td class="no">large framework surface</td><td class="yes">small spec</td></tr>
+            <tr class="ai-row"><td>Small surface area for agent context window</td><td class="yes"><span data-count="baseTypes">31</span> base types + extensions</td> <td class="partial">single-lang ORM API</td> <td class="no">large framework surface</td><td class="yes">small spec</td></tr>
           </tbody>
         </table>
         </div>
@@ -286,7 +286,7 @@
           <tbody>
             <tr><td>What it holds</td><td>Intent, design, plan and tasks, in prose</td><td>Entities, API types, prompt payloads and declared features, as typed metadata</td></tr>
             <tr><td>Who reads it</td><td>Your agent, when it starts a task</td><td>The generators on every build, and your agent</td></tr>
-            <tr><td>When the code drifts from it</td><td>You find out in review, or in production</td><td><code>verify</code> exits 1 and names the file, template or feature</td></tr>
+            <tr><td>When generated code or templates drift from it</td><td>You find out in review, or in production</td><td><code>verify</code> exits 1 and names the file, template or feature</td></tr>
             <tr><td>Reviewing a change</td><td>Pages of generated Markdown</td><td>A short model diff; the generated code is checked by <code>verify</code> rather than read line by line</td></tr>
             <tr><td>Same input twice</td><td>The agent may write different code</td><td>Each port is held to the same expected results on shared inputs by the shared conformance fixtures</td></tr>
           </tbody>
@@ -294,7 +294,7 @@
         </div>
 
         <p class="note">
-          They work together: a feature spec names model entities instead of copying their fields, and the agent changes the model first, then regenerates. The check proves that the code matches the model; tests prove that the feature behaves correctly.
+          They work together: a feature spec names model entities instead of copying their fields, and the agent changes the model first, then regenerates. <code>verify</code> proves that generated code, prompt templates, the database and requirement links match the model; tests prove that the feature behaves correctly.
         </p>
       </section>
 
@@ -315,18 +315,19 @@
             <tr><td>Checking generated code and prompt templates</td><td>All six languages</td></tr>
             <tr><td>Template languages</td><td>Mustache in all six; Jinja in Python and TypeScript</td></tr>
             <tr><td>Typed prompt payloads, rendering and response parsers</td><td>All six languages</td></tr>
-            <tr><td>Requirement links and the <code>requirement-tests</code> generator</td><td>TypeScript, Python, Java, Kotlin and C#. The authoring lint for requirements runs in TypeScript. All six languages emit <code>requirements.toon</code> and <code>agent/requirements.md</code>.</td></tr>
+            <tr><td>Requirement links, JUnit XML checks and the <code>requirement-tests</code> generator</td><td>All six languages run the requirement gate, read JUnit XML results (<code>--requirement-results</code>), ship a <code>requirement-tests</code> generator, and emit <code>requirements.toon</code> and <code>agent/requirements.md</code>. The authoring lint for requirements runs in TypeScript.</td></tr>
             <tr><td>Interactive model explorer (<code>docs-site</code>)</td><td>All six languages, built natively without requiring Node</td></tr>
-            <tr><td>Declared operations and lifecycles (experimental)</td><td>Loader checks, cross-port <code>verify</code> rules gate, and transition-enforcing service layers (experimental in 1.3)</td></tr>
-            <tr><td>Schema migrations and the live-database check</td><td>Postgres, SQLite and Cloudflare D1, from the Node <code>meta</code> CLI, for an app in any language. On MySQL, SQL Server, Oracle and other databases, generate the types and validators and keep the migrations you have.</td></tr>
+            <tr><td>Declared operations, lifecycles and systems (<code>metamodelVersion 1.4</code>)</td><td><code>api.operational</code>, <code>api.eventing</code> and <code>api.batch</code>, plus <code>organization</code>, <code>system.software</code>, <code>app</code>, <code>build</code>, <code>resource</code>, <code>role</code>, <code>credential</code> and <code>grant</code> across all six languages, with loader checks, cross-port <code>verify</code> rules gate, transition-enforcing services and routes, and TypeScript source deploy packs for Compose, systemd, Railway and Cloudflare.</td></tr>
+            <tr><td>Schema migrations and the live-database check</td><td>Postgres, SQLite and Cloudflare D1, from the Node <code>meta</code> CLI, for an app in any language (including data-preserving <code>@renamedFrom</code> renames and <code>rows/</code> fixed and load-once rows). On MySQL, SQL Server, Oracle and other databases, generate the types and validators and keep the migrations you have.</td></tr>
             <tr><td>Databases the generated code is tested against</td><td>Postgres in every port; SQLite and MySQL for parts of it. The generated C# <code>AppDbContext</code> uses Postgres column types.</td></tr>
-            <tr><td>Publishing and consuming a shared model</td><td>TypeScript, Python, Java, Kotlin and C#, over a folder path or an npm, Python, Maven or NuGet package</td></tr>
+            <tr><td>Publishing and consuming a shared model</td><td>All six languages, over a folder path or an npm, Python, Maven or NuGet package</td></tr>
             <tr><td>Runtime metadata</td><td>TypeScript, Java, Kotlin and Python</td></tr>
             <tr><td>Hand-edit protection</td><td>All six languages; three-way merge in TypeScript</td></tr>
+            <tr><td>Opt-in call timers and append-only tables</td><td>All six languages (<code>"timers": { "generate": true }</code> with <code>"libraries": ["timers"]</code>, and <code>@appendOnly: true</code>)</td></tr>
             <tr><td>OpenAPI 3.1 and JSON Schema documents</td><td>The TypeScript <code>openapi</code> and <code>contract-schema</code> generators</td></tr>
-            <tr><td>UI generation and runtime (forms, grids, TanStack hooks)</td><td>TypeScript and React. A server in any language can serve it.</td></tr>
-            <tr><td>Scaffolding a new generator from a command</td><td>TypeScript (<code>meta generator new</code>). The other languages start from a class or function: see <a href="/generators.html#own">Write your own generators</a>.</td></tr>
-            <tr><td>Libraries</td><td><code>ai</code> is stable; <code>iam</code> is in preview. Both load in all six ports.</td></tr>
+            <tr><td>UI generation and runtime (screens, forms, record pages, lists, TanStack hooks)</td><td>TypeScript and React: generated lists, forms, record pages, menus and routes (<code>formFile()</code>, <code>recordFile()</code>, <code>screensRoutes()</code>), plus no-codegen browser UI from <code>GET /_meta</code> (<code>@metaobjectsdev/runtime-web</code>, <code>@metaobjectsdev/tanstack</code>, <code>@metaobjectsdev/react</code>) and source-only Angular packages. A server in any language can serve it.</td></tr>
+            <tr><td>Scaffolding a new generator from a command</td><td>TypeScript (<code>meta generator new</code>) and Python (<code>metaobjects generator new</code>). The other languages start from a class or crate: see <a href="/generators.html#own">Write your own generators</a>.</td></tr>
+            <tr><td>Libraries</td><td><code>ai</code> is stable; <code>iam</code>, <code>audit</code> and <code>timers</code> are in preview. All four load in all six ports.</td></tr>
           </tbody>
         </table>
         </div>
