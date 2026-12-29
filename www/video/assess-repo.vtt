@@ -13,74 +13,70 @@ Is one shape declared twice in your repo?
 Your git history remembers the day the copies disagreed.
 
 4
-00:00:09.679 --> 00:00:16.162
+00:00:09.679 --> 00:00:16.201
 Open your git log and read the fix commits — the ones that say sync this with that, or forgot to update.
 
 5
-00:00:16.162 --> 00:00:16.972
-That's drift.
+00:00:16.201 --> 00:00:18.835
+That is drift, and it has already shipped.
 
 6
-00:00:16.972 --> 00:00:17.969
-Already shipped.
+00:00:20.235 --> 00:00:28.203
+So point your coding agent at your repo — Claude, Cursor, or Copilot, whatever you run — and paste one message.
 
 7
-00:00:19.369 --> 00:00:26.632
-So point your coding agent at your repo — Claude Code, Cursor, Copilot, whatever you run — and paste one message.
+00:00:28.203 --> 00:00:31.505
+Nothing gets installed, and nothing is edited.
 
 8
-00:00:26.632 --> 00:00:28.946
-Nothing installs, nothing is edited.
-
-9
-00:00:30.346 --> 00:00:37.277
+00:00:32.905 --> 00:00:39.836
 It reads your code, your migrations, and your commit log, and builds a drift ledger — every row cites a file and line, or a commit.
 
-10
-00:00:37.277 --> 00:00:37.753
+9
+00:00:39.836 --> 00:00:40.312
 No vibes.
 
-11
-00:00:39.153 --> 00:00:48.618
+10
+00:00:41.712 --> 00:00:51.177
 In a blinded test on a real production codebase, it found an enum constraint that drifted across a hundred and forty-six migrations — fixed only after production errors.
 
-12
-00:00:48.618 --> 00:00:52.874
+11
+00:00:51.177 --> 00:00:55.433
 A column the database widened weeks earlier that the code didn't know about.
 
-13
-00:00:52.874 --> 00:00:55.730
+12
+00:00:55.433 --> 00:00:58.289
 And one field that took twenty-eight edits to land.
 
-14
-00:00:57.130 --> 00:01:03.381
-And every finding names the verify gate that turns it into a build failure, not an incident.
+13
+00:00:59.689 --> 00:01:13.262
+And every finding names the verify gate that turns it into a build failure — across generated code, prompt templates, your live database, requirement links with JUnit XML proof, shared dependencies, and whole-model security rules.
 
-15
-00:01:03.381 --> 00:01:05.827
+14
+00:01:13.262 --> 00:01:15.386
 Not it might drift — it already did.
 
+15
+00:01:16.786 --> 00:01:20.901
+It never asks whether to adopt — it tells you how far to go first.
+
 16
-00:01:07.227 --> 00:01:08.532
-It's built to say no.
+00:01:20.901 --> 00:01:26.699
+Every project lands on one of four tiers: Metadata Only, Contract Spine, Generators, or Full.
 
 17
-00:01:08.532 --> 00:01:13.689
-Verdicts include not a fit, and every report ships a what-you-will-not-get section.
+00:01:26.699 --> 00:01:34.056
+Every report names what you will not get today, turns any gap into a sized work item, and hands you a first-week plan.
 
 18
-00:01:13.689 --> 00:01:15.801
-If yes, you get a first-week plan.
+00:01:35.456 --> 00:01:39.007
+It takes one URL: metaobjects.dev/assess.md.
 
 19
-00:01:17.201 --> 00:01:22.044
-One U R L — metaobjects dot dev slash assess dot em-dee.
+00:01:39.007 --> 00:01:44.010
+Worst case, you start at Metadata Only with a live system map.
 
 20
-00:01:22.044 --> 00:01:24.552
-Worst case, your repo's fine.
-
-21
-00:01:24.552 --> 00:01:28.703
+00:01:44.010 --> 00:01:47.883
 Best case, you stop shipping the same bug twice.
 

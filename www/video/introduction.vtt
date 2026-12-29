@@ -1,398 +1,220 @@
 WEBVTT
 
-1
-00:00:00.500 --> 00:00:01.369
+00:00:00.450 --> 00:00:01.497
 MetaObjects.
 
-2
-00:00:01.369 --> 00:00:06.150
+00:00:01.497 --> 00:00:07.257
 One model your database, your API, your UI, and your AI all share.
 
-3
-00:00:06.150 --> 00:00:10.134
-Here's the problem it solves — and what it actually is.
+00:00:07.257 --> 00:00:12.232
+Here's the problem it solves — and how version 1.4 works.
 
-4
-00:00:11.534 --> 00:00:22.656
-Today, when you build an app with AI, the AI writes every layer by hand — the database, the API, the forms, the prompts, even the docs.
+00:00:13.482 --> 00:00:24.040
+Today, when you build an app with AI, the AI writes every layer by hand — the database, the API, the screens, the prompts, even the docs.
 
-5
-00:00:22.656 --> 00:00:26.116
-Each one a separate, hand-shaped artifact.
+00:00:24.040 --> 00:00:27.971
+Each one is a separate copy, and every copy drifts.
 
-6
-00:00:26.116 --> 00:00:29.741
-They never quite fit, and every copy drifts.
-
-7
-00:00:29.741 --> 00:00:31.263
+00:00:27.971 --> 00:00:29.543
 MetaObjects flips that.
 
-8
-00:00:31.263 --> 00:00:32.852
+00:00:29.543 --> 00:00:31.184
 The AI writes one model.
 
-9
-00:00:32.852 --> 00:00:39.803
-From it you either generate idiomatic code, or embed the model live to drive your server and UI directly.
+00:00:31.184 --> 00:00:39.115
+From it you generate idiomatic code across six languages, or drive your server and browser screens live over /_meta.
 
-10
-00:00:39.803 --> 00:00:41.458
-One model, the whole app.
+00:00:40.365 --> 00:00:42.488
+Look at the problem up close.
 
-11
-00:00:42.858 --> 00:00:45.041
-Let's see that problem up close.
+00:00:42.488 --> 00:00:46.442
+Every app defines the same domain model over and over.
 
-12
-00:00:45.041 --> 00:00:48.726
-Every app defines the same domain model a dozen times.
-
-13
-00:00:48.726 --> 00:00:50.704
+00:00:46.442 --> 00:00:48.565
 It's in your database schema.
 
-14
-00:00:50.704 --> 00:00:54.126
+00:00:48.565 --> 00:00:51.987
 It's in the validators that re-list every field.
 
-15
-00:00:54.126 --> 00:00:56.754
+00:00:51.987 --> 00:00:54.615
 It's in your API routes and their types.
 
-16
-00:00:56.754 --> 00:00:58.601
+00:00:54.615 --> 00:00:56.462
 It's in the forms on your screen.
 
-17
-00:00:58.601 --> 00:01:04.513
-And now it's even hand-built into your LLM prompt — and again, in every language you ship.
+00:00:56.462 --> 00:01:02.878
+And now it's hand-built into your LLM prompt — repeated again in every language you ship.
 
-18
-00:01:04.513 --> 00:01:08.066
-Rename one field, and you chase it through every copy.
+00:01:02.878 --> 00:01:06.242
+Rename one field and you chase it through every copy.
 
-19
-00:01:08.066 --> 00:01:14.382
-And now an AI writes all of them — faster than you ever could, and with no guarantee they agree.
+00:01:06.242 --> 00:01:11.003
+An AI writes them faster than you ever could, with no guarantee they agree.
 
-20
-00:01:15.782 --> 00:01:16.953
-And it's not just you.
+00:01:12.253 --> 00:01:13.211
+It's not just you.
 
-21
-00:01:16.953 --> 00:01:23.496
+00:01:13.211 --> 00:01:19.753
 Practitioners call it prompt sprawl: hundreds of prompts scattered across services, impossible to reason about as a system.
 
-22
-00:01:23.496 --> 00:01:33.052
-And the academics are converging on the cause: the software model gets lost in code generation, and has to be recovered just to make sense of what the AI wrote.
+00:01:19.753 --> 00:01:27.251
+And researchers point to the root cause: the software model gets lost in code generation, and has to be recovered just to make sense of what the AI wrote.
 
-23
-00:01:34.452 --> 00:01:38.080
-So here's the cure, and it's refreshingly simple.
+00:01:28.501 --> 00:01:29.674
+Here's the cure.
 
-24
-00:01:38.080 --> 00:01:47.927
-You declare your domain model once, in plain, readable text — an entity called Subscriber: its fields, its identity, its constraints.
+00:01:29.674 --> 00:01:39.860
+You declare your domain model once, in plain readable YAML — an entity like Subscriber, with its fields, validators, views, and references.
 
-25
-00:01:47.927 --> 00:01:54.368
-Not code, not a database: one model, standing in for that dozen hand-maintained copies.
+00:01:39.860 --> 00:01:42.937
+One typed model instead of a dozen copies.
 
-26
-00:01:54.368 --> 00:01:56.330
-So what is MetaObjects, exactly?
+00:01:42.937 --> 00:01:45.875
+MetaObjects is that one model, plus two verbs.
 
-27
-00:01:56.330 --> 00:01:58.231
-One typed model, and two verbs.
+00:01:45.875 --> 00:01:50.793
+Generate: emit idiomatic code, or drive live screens directly from the model.
 
-28
-00:01:58.231 --> 00:02:04.301
-Generate: from that model you get idiomatic code — or you load it live and drive your app directly.
+00:01:50.793 --> 00:01:56.222
+Verify: check every generated artifact against the model and fail the build on drift.
 
-29
-00:02:04.301 --> 00:02:08.532
-Verify: the build checks that everything still agrees with the model.
+00:01:56.222 --> 00:02:09.708
+From that single model come your domain objects, database schema, guarded API, UI screens, and prompt I/O — across six languages: TypeScript, C#, Java, Kotlin, Python, and Rust.
 
-30
-00:02:08.532 --> 00:02:09.329
-And the name?
+00:02:10.958 --> 00:02:13.043
+This model is built to extend.
 
-31
-00:02:09.329 --> 00:02:16.258
-Your metadata is made of MetaData classes — and MetaObject, the one that describes an object, is the primary one.
+00:02:13.043 --> 00:02:21.733
+Concrete entities inherit from abstract cores, downstream teams overlay without forking, and you can register your own types.
 
-32
-00:02:16.258 --> 00:02:18.281
-That's where the name comes from.
+00:02:21.733 --> 00:02:29.380
+Four layered libraries ship ready to opt into by name: ai, now stable, plus iam, audit, and timers in preview.
 
-33
-00:02:18.281 --> 00:02:19.913
-And this isn't abstract.
+00:02:29.380 --> 00:02:31.766
+Scale that across an organization.
 
-34
-00:02:19.913 --> 00:02:32.285
-From that one model you get real artifacts — your domain objects, your database schema, your API with validation and filters, your UI forms and grids, the typed I/O for your prompts.
+00:02:31.766 --> 00:02:37.169
+One team publishes a shared concrete model; another extends it for more apps.
 
-35
-00:02:32.285 --> 00:02:35.208
-The core of every layer, in five languages.
+00:02:37.169 --> 00:02:45.730
+In version 1.4, TypeScript, Java, Kotlin, C#, Python, and Rust all publish and consume hash-locked shared-model snapshots.
 
-36
-00:02:36.608 --> 00:02:38.284
-And this model is no toy.
+00:02:46.980 --> 00:02:51.057
+Now look at the two delivery modes, starting with code generation.
 
-37
-00:02:38.284 --> 00:02:44.388
-It's a metamodel that's been evolving for more than twenty years, and it's built to extend.
+00:02:51.057 --> 00:03:02.610
+Every generated line traces back to the model: a field's max length becomes the column length and validation rule; enum values become a database check; a unique identity becomes an index.
 
-38
-00:02:44.388 --> 00:02:57.334
-You start from abstract, core models that give you consistent behavior; your concrete entities extend those; and downstream you can overlay — augment and enhance the model — without forking it.
-
-39
-00:02:57.334 --> 00:02:59.413
-Need something it doesn't ship?
-
-40
-00:02:59.413 --> 00:03:02.029
-Register your own types and attributes.
-
-41
-00:03:02.029 --> 00:03:09.608
-And whole reusable designs — identity and access, AI-call tracing — ship as declared models you opt into by name.
-
-42
-00:03:09.608 --> 00:03:11.701
-Now scale that across an enterprise.
-
-43
-00:03:11.701 --> 00:03:14.665
-One app builds on a shared concrete model directly.
-
-44
-00:03:14.665 --> 00:03:20.187
-Another team expands it — adds more objects — into a second model, and more apps build on that.
-
-45
-00:03:20.187 --> 00:03:23.036
-Many apps, many languages, one lineage of models.
-
-46
-00:03:23.036 --> 00:03:31.871
-And that sharing is live today: the TypeScript toolchain publishes a shared model, and TypeScript and Python consume it; the other languages are coming.
-
-47
-00:03:31.871 --> 00:03:37.451
-It's how a large organization stays consistent, not just inside one app, but across all of them.
-
-48
-00:03:38.851 --> 00:03:43.808
-Now, Generate itself has two modes — build the code, or drive it live.
-
-49
-00:03:43.808 --> 00:03:45.650
-Let's start with building.
-
-50
-00:03:45.650 --> 00:04:04.630
-From that same model, MetaObjects emits idiomatic code in every language, and every line traces back to the metadata: the field's maxLength becomes the column length and a validation rule; your enum values become a database CHECK; the unique identity becomes an index.
-
-51
-00:04:04.630 --> 00:04:06.843
+00:03:02.610 --> 00:03:04.926
 The same model generates your DTOs.
 
-52
-00:04:06.843 --> 00:04:15.634
-Because this one is an object dot value — no identity, no table — you get a typed payload your code fills in, with a schema to validate it.
+00:03:04.926 --> 00:03:11.676
+An object.value has no identity and no table, so you get a typed payload and schema ready to validate.
 
-53
-00:04:15.634 --> 00:04:24.647
-And your read-only views: an object dot projection over a database view becomes read-only code — queries, but no inserts or updates.
+00:03:11.676 --> 00:03:18.660
+And an object.projection over a database view generates read-only code — queries, with no inserts or updates.
 
-54
-00:04:24.647 --> 00:04:29.495
-Entities, value objects, projections — every shape, from the one model.
+00:03:19.910 --> 00:03:23.442
+Now see both modes side by side on your user interface.
 
-55
-00:04:30.895 --> 00:04:35.323
-Now the two modes, side by side — same model, same metadata.
+00:03:23.442 --> 00:03:25.047
+First, generated screens.
 
-56
-00:04:35.323 --> 00:04:36.430
-First, codegen.
+00:03:25.047 --> 00:03:37.760
+With group.views, place.page, and @opens in your model, meta gen emits full typed lists, forms, record pages, and menus — a build-time snapshot you own, with a three-way merge when you edit by hand.
 
-57
-00:04:36.430 --> 00:04:45.432
-At build time, meta gen walks the model — its fields, their views, the grid layout — and freezes your columns into a file.
+00:03:37.760 --> 00:03:41.714
+Second, live browser runtime UI — same model, zero UI codegen.
 
-58
-00:04:45.432 --> 00:04:50.524
-That file is a snapshot: when the model changes, you re-run meta gen.
+00:03:41.714 --> 00:03:45.349
+All six backends serve the effective model at GET /_meta.
 
-59
-00:04:50.524 --> 00:04:54.760
-Now the runtime way — same diagram, same metadata, but live.
+00:03:45.349 --> 00:03:50.132
+In the browser, MetaList, MetaForm, and MetaRecord render straight from it.
 
-60
-00:04:54.760 --> 00:05:00.337
-buildGrid walks that same loaded model on every render and returns the columns.
+00:03:50.132 --> 00:03:53.958
+Change the YAML and the live screen updates with no rebuild.
 
-61
-00:05:00.337 --> 00:05:04.644
-Nothing's frozen: change the model and the grid just follows.
+00:03:55.208 --> 00:04:01.599
+Driving the model live is the half most tools leave out, and it's just as important as code generation.
 
-62
-00:05:04.644 --> 00:05:09.868
-One model, two delivery modes — a snapshot you regenerate, or a live feed.
+00:04:01.599 --> 00:04:07.431
+Code generation cannot reach a client that already shipped or an agent that connects tomorrow.
 
-63
-00:05:11.268 --> 00:05:17.432
-Now, the other mode — driving the model live — is the half most tools miss, and it's just as big as codegen.
+00:04:07.431 --> 00:04:16.552
+Serving the model live at /_meta powers browser screens, dynamic CRUD, validation, LLM tools, and prompt extraction across every connected surface.
 
-64
-00:05:17.432 --> 00:05:22.112
-You load the same model into your running app and drive behavior straight from it.
+00:04:17.802 --> 00:04:18.829
+Now the AI layer.
 
-65
-00:05:22.112 --> 00:05:33.697
-It's how Salesforce runs the biggest apps in the world, and how Airbnb ships UI without an app-store release — there's no codegen path to a phone that already shipped, or an agent that connects tomorrow.
+00:04:18.829 --> 00:04:27.653
+The moment your app calls an LLM, you add two untyped surfaces nothing in your stack checks: the prompt going in, and the messy reply coming back.
 
-66
-00:05:33.697 --> 00:05:35.410
-A live model reaches them all.
+00:04:27.653 --> 00:04:29.776
+First, the prompt lives in the model.
 
-67
-00:05:35.410 --> 00:05:50.608
-And the loaded model drives a lot: dynamic CRUD, validation and relationships, server-driven admin grids that re-shape when the model changes, entities as LLM tools, prompt rendering and extraction — none of it needing a rebuild or a redeploy.
+00:04:29.776 --> 00:04:33.332
+You declare a typed payload and an external Mustache template.
 
-68
-00:05:52.008 --> 00:05:53.215
-Now the AI itself.
+00:04:33.332 --> 00:04:40.158
+The template can only reference fields on that payload, and version 1.4 blocks @secret fields from reaching any prompt.
 
-69
-00:05:53.215 --> 00:06:02.869
-The moment your app calls an LLM, you add two surfaces nothing in your stack is checking: the prompt going in, and the messy output coming back.
+00:04:40.158 --> 00:04:41.215
+Then the reply.
 
-70
-00:06:02.869 --> 00:06:05.380
-First, the prompt — and it's part of the model.
+00:04:41.215 --> 00:04:47.063
+Real model output arrives wrapped in prose, code fences, and off-vocabulary values.
 
-71
-00:06:05.380 --> 00:06:13.127
-You declare a typed payload, the exact fields the prompt needs, and the text lives in an external Mustache template that references those fields.
+00:04:47.063 --> 00:04:55.094
+MetaObjects generates a tolerant extract function that returns typed data with a repair report — and never throws.
 
-72
-00:06:13.127 --> 00:06:20.446
-The template can only use fields that exist on the payload, so a renamed field breaks the build instead of silently degrading the prompt.
+00:04:56.344 --> 00:05:00.447
+One honest caveat: MetaObjects does not write your whole app.
 
-73
-00:06:20.446 --> 00:06:21.473
-Then the output.
+00:05:00.447 --> 00:05:07.777
+It generates the repeating core — entities, data access, guarded routes, validation, screens, and prompt I/O.
 
-74
-00:06:21.473 --> 00:06:26.543
-Real model output is dirty: prose wrappers, code fences, off-vocabulary values.
+00:05:07.777 --> 00:05:14.838
+Your pricing rules, workflows, and domain logic stay hand-written, built directly on that generated code.
 
-75
-00:06:26.543 --> 00:06:31.484
-MetaObjects generates a tolerant extract function from that same declaration.
+00:05:14.838 --> 00:05:17.280
+And that pays off when the model changes.
 
-76
-00:06:31.484 --> 00:06:36.875
-It returns typed data, with a report of exactly what it fixed — and it never throws.
+00:05:17.280 --> 00:05:24.965
+Regenerate after a rename, and your custom logic breaks with a compile error on the exact line — never a silent runtime surprise.
 
-77
-00:06:38.275 --> 00:06:41.855
-Now, an honest word: does MetaObjects write your whole app?
+00:05:24.965 --> 00:05:30.266
+An agent sees the exact lines to update, so drift turns from a bug hunt into a checklist.
 
-78
-00:06:41.855 --> 00:06:42.037
-No.
+00:05:31.516 --> 00:05:33.982
+One command keeps the generated side honest.
 
-79
-00:06:42.037 --> 00:06:52.350
-It generates the core — entities, data access, routes, validation, forms, grids, prompt I/O — often as much as eighty percent, the boilerplate that's the same everywhere.
+00:05:33.982 --> 00:05:43.791
+meta verify checks your generated code, your prompt templates, your database schema, and your declared requirements against the model — never your hand-written business logic.
 
-80
-00:06:52.350 --> 00:07:03.270
-The other twenty percent — your pricing rules, your workflows, the logic that makes the app yours — you still write, against the generated code: typed, and right there to build on.
+00:05:43.791 --> 00:05:48.218
+If any generated artifact drifts or a requirement link breaks, the build fails.
 
-81
-00:07:03.270 --> 00:07:05.404
-And here's the part that pays off.
+00:05:48.218 --> 00:05:52.310
+Verify guards the generated side; your compiler guards your custom logic.
 
-82
-00:07:05.404 --> 00:07:18.649
-Because your logic builds on the generated code, when you change the model and regenerate, that logic breaks exactly where the change landed — a compile error, on the precise line, not a silent runtime surprise.
+00:05:53.560 --> 00:06:00.300
+Across the industry, teams are moving toward letting agents author declarative models instead of raw code.
 
-83
-00:07:18.649 --> 00:07:25.177
-The AI changes the model, regenerates, and the breakage points it straight at the custom code to update.
+00:06:00.300 --> 00:06:05.133
+Google's A2UI has agents emit a declarative UI format — not executable code.
 
-84
-00:07:25.177 --> 00:07:28.567
-Drift stops being a bug hunt and becomes a to-do list.
+00:06:05.133 --> 00:06:07.168
+Most tools solve just one slice.
 
-85
-00:07:29.967 --> 00:07:32.665
-And one command ties the generated side together.
+00:06:07.168 --> 00:06:17.244
+MetaObjects spans the full stack today — one typed, extensible, portable model for your database, API, UI, and AI, shipping across six languages and five registries.
 
-86
-00:07:32.665 --> 00:07:39.658
-Meta verify checks that your code, your schema, and your prompts still agree with the model, and fails the build if they don't.
+00:06:18.494 --> 00:06:28.446
+Generate idiomatic code in TypeScript, C#, Java, Kotlin, Python, or Rust — or drive live browser screens from GET /_meta.
 
-87
-00:07:39.658 --> 00:07:47.862
-And it reads your requirements: a feature marked live that nothing implements gets a warning, and if the code it pointed at is gone, that's an error.
+00:06:28.446 --> 00:06:34.122
+Install the CLI for your language and take a look at metaobjects.dev.
 
-88
-00:07:47.862 --> 00:07:52.597
-It checks that the claim points at something real — not that the something is correct.
-
-89
-00:07:52.597 --> 00:07:57.058
-Verify keeps the generated side honest, and the compiler keeps your logic honest.
-
-90
-00:07:57.058 --> 00:08:00.251
-The AI writes the code — the model keeps all of it honest.
-
-91
-00:08:01.651 --> 00:08:07.506
-And this is where the whole industry is heading: let the AI author a model, not raw code.
-
-92
-00:08:07.506 --> 00:08:15.070
-Google's A2UI now has agents author the user interface as a declarative model — a data format, not executable code.
-
-93
-00:08:15.070 --> 00:08:20.793
-But it's only the UI, a fixed palette — and every tool out there solves just one slice.
-
-94
-00:08:20.793 --> 00:08:29.684
-MetaObjects spans it, shipping today — one typed, extensible, portable model for your database, API, UI, and AI.
-
-95
-00:08:29.684 --> 00:08:30.795
-Not a roadmap.
-
-96
-00:08:30.795 --> 00:08:32.065
-Installable now.
-
-97
-00:08:33.465 --> 00:08:40.942
-So: generate idiomatic code in any of five languages — or drive your model live, today in four of them.
-
-98
-00:08:40.942 --> 00:08:44.499
-Go take a look — everything's at metaobjects.dev.
-
-99
-00:08:44.499 --> 00:08:45.951
+00:06:34.122 --> 00:06:35.767
 Thanks for watching.
-
