@@ -215,14 +215,14 @@
         <div class="video-text">
           <h2>One deploy model, four platforms</h2>
           <p>
-            Declare systems, resources, credentials, roles, and grants once, and generate Docker Compose, systemd, Railway, and Cloudflare configs from the same model — byte-identical environment contracts on every platform, with <code>meta verify</code> blocking plaintext secrets.
+            Declare systems, resources, credentials, roles, and grants once, and generate Docker Compose, systemd, Railway, and Cloudflare configs from the same model — one byte-identical names contract on every platform, with <code>meta verify</code> refusing plaintext secrets in settings. The deploy packs are a preview: in the source repository, not on npm yet.
           </p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
                  poster="/video/deploy-model-poster.png"
                  width="1280" height="720"
-                 aria-label="One deploy model, four platforms: declare systems, resources, credentials, roles, and grants once and generate Docker Compose, systemd, Railway, and Cloudflare configs.">
+                 aria-label="One deploy model, four platforms: declare systems, resources, credentials, roles, and grants once and generate Docker Compose, systemd, Railway, and Cloudflare configs. The deploy packs are a preview, not on npm yet.">
             <source src="https://metaobjects.com/video/deploy-model.mp4" type="video/mp4">
             <track kind="captions" src="/video/deploy-model.vtt" srclang="en" label="English">
             Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/deploy-model.mp4">download the deploy-model video</a>.
@@ -235,14 +235,14 @@
         <div class="video-text">
           <h2>Guarded APIs, secrets, and append-only audit trails</h2>
           <p>
-            Security that ships with the model: <code>api.guard</code> is on by default, IAM policies and tenant isolation generate with the rest, <code>securityTests()</code> comes written, <code>@appendOnly</code> refuses edits with 405s while writing to <code>audit/db</code> atomically, and <code>@secret</code> fields are blocked from LLM prompts at build time.
+            Security that ships with the model: new projects start with <code>api.guard</code> set to <code>required</code>; TypeScript can generate IAM policies, tenant isolation and an audit row in the same transaction as each write; <code>securityTests()</code> writes the HTTP security tests; <code>@appendOnly</code> entities answer edits with 405; and <code>meta verify</code> blocks <code>@secret</code> fields from LLM prompts.
           </p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
                  poster="/video/guarded-apis-audit-poster.png"
                  width="1280" height="720"
-                 aria-label="Guarded APIs, secrets, and append-only audit trails: default-on API guards, IAM policies and tenant isolation, generated security tests, append-only audit writes, and secret fields blocked from LLM prompts.">
+                 aria-label="Guarded APIs, secrets, and append-only audit trails: API guards on in new projects, IAM policies and tenant isolation in TypeScript, generated security tests, append-only entities, audit rows, and secret fields blocked from LLM prompts.">
             <source src="https://metaobjects.com/video/guarded-apis-audit.mp4" type="video/mp4">
             <track kind="captions" src="/video/guarded-apis-audit.vtt" srclang="en" label="English">
             Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/guarded-apis-audit.mp4">download the guarded-apis-audit video</a>.
@@ -275,14 +275,14 @@
         <div class="video-text">
           <h2>Opt-in call timers across all six languages</h2>
           <p>
-            Two lines of config instrument routes, services, and queries with fixed-memory latency and failure metrics — served over an authenticated <code>GET /timers</code> and, in TypeScript, the <code>/timers/page</code> UI. Flip them off and everything stays byte-identical.
+            Two lines of config time routes and services in all six languages, and data access in all but C#, with fixed-memory latency and failure metrics. Mount one route and set a key in an environment variable to read them over an authenticated <code>GET /timers</code> or, in TypeScript, the <code>/timers/page</code> UI. Flip them off and everything stays byte-identical.
           </p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
                  poster="/video/call-timers-poster.png"
                  width="1280" height="720"
-                 aria-label="Opt-in call timers across all six languages: two config lines instrument routes, services, and queries with latency and failure metrics, served over an authenticated timers endpoint and a TypeScript UI.">
+                 aria-label="Opt-in call timers across all six languages: two config lines time routes and services, and data access in all but C#, with latency and failure metrics, served over an authenticated timers endpoint and a TypeScript UI.">
             <source src="https://metaobjects.com/video/call-timers.mp4" type="video/mp4">
             <track kind="captions" src="/video/call-timers.vtt" srclang="en" label="English">
             Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/call-timers.mp4">download the call-timers video</a>.
