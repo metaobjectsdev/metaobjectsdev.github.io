@@ -17,142 +17,146 @@ You adopt it, incrementally.
 Here's how.
 
 5
-00:00:11.700 --> 00:00:14.446
+00:00:11.700 --> 00:00:14.811
 And the first step isn't even installing anything.
 
 6
-00:00:14.446 --> 00:00:24.444
-One line to your coding agent runs a fit assessment against your actual repo — read only, propose only — and it comes back with a verdict for your app, including a no when it's a no.
+00:00:14.811 --> 00:00:26.885
+One line to your coding agent runs a fit assessment against your actual repo — read only, propose only — and tells you which tier to start at: Metadata Only, Contract Spine, Generators, or Full.
 
 7
-00:00:24.444 --> 00:00:25.598
-Let's say it's a yes.
+00:00:26.885 --> 00:00:28.254
+Let's adopt one table.
 
 8
-00:00:25.598 --> 00:00:25.982
-Onward.
-
-9
-00:00:27.382 --> 00:00:32.148
+00:00:29.654 --> 00:00:34.420
 This is a real app — real tables, a real database, none of it built by MetaObjects.
 
-10
-00:00:32.148 --> 00:00:37.890
+9
+00:00:34.420 --> 00:00:40.162
 We're going to point MetaObjects at one table, and get typed code for it, without touching the rest.
 
-11
-00:00:39.290 --> 00:00:42.498
+10
+00:00:41.562 --> 00:00:44.515
 There's no magic import — and honestly, that's fine.
 
-12
-00:00:42.498 --> 00:00:45.274
+11
+00:00:44.515 --> 00:00:47.069
 You describe one existing entity in metadata.
 
-13
-00:00:45.274 --> 00:00:54.773
-And you don't write it from scratch: hand your schema to Claude Code, which already knows the workflow from meta init, and it drafts the metadata for you.
+12
+00:00:47.069 --> 00:00:56.154
+And you don't write it from scratch: hand your schema to your coding agent, which already knows the workflow from meta init, and it drafts the metadata for you.
 
-14
-00:00:54.773 --> 00:01:00.571
+13
+00:00:56.154 --> 00:01:01.490
 Adopting an existing app is a judgment call, not a one-click button — so start with one table.
 
-15
-00:01:01.971 --> 00:01:06.090
+14
+00:01:02.890 --> 00:01:06.933
 Here's that one table described — matching the columns you already have.
 
-16
-00:01:06.090 --> 00:01:11.525
-The source points at your existing customers table, and fullName maps to your full name column.
+15
+00:01:06.933 --> 00:01:12.828
+The source points at your existing customers table, and the fullName field maps to your full_name column.
 
-17
-00:01:11.525 --> 00:01:18.562
+16
+00:01:12.828 --> 00:01:19.733
 And look at the email field: validators live right on it, as child metadata — a required check and an email-format pattern.
 
-18
-00:01:18.562 --> 00:01:22.909
+17
+00:01:19.733 --> 00:01:24.000
 That's validation you get to layer on, that the raw database never enforced.
 
-19
-00:01:24.309 --> 00:01:26.212
+18
+00:01:25.400 --> 00:01:27.242
 Now — what should this generate?
 
-20
-00:01:26.212 --> 00:01:28.114
+19
+00:01:27.242 --> 00:01:29.084
 MetaObjects doesn't decide that.
 
+20
+00:01:29.084 --> 00:01:40.825
+You can import stock generators straight from the package, or run meta eject for entity, names, queries, routes, and barrel — plain TypeScript generators copied into your repo, yours to own and customize.
+
 21
-00:01:28.114 --> 00:01:33.642
-Claude asks the catalog, and takes what the app needs: entity, queries, routes, and a barrel.
+00:01:42.225 --> 00:01:43.413
+Then run meta gen.
 
 22
-00:01:33.642 --> 00:01:38.755
-Meta eject copies each one into your repo — plain TypeScript generators, yours to own.
+00:01:43.413 --> 00:01:54.303
+In 1.4, package layout is the default, so you get a typed entity, names, queries, and routes under src/generated/shop/ — right alongside your app, not instead of it.
 
 23
-00:01:40.155 --> 00:01:41.130
-Then meta gen.
+00:01:55.703 --> 00:02:03.308
+And the generated code maps your real schema — Drizzle and Zod wired through CustomerNames, with fullName pointing at your full_name column.
 
 24
-00:01:41.130 --> 00:01:49.355
-You get a typed entity, queries, and routes for your existing table — generated alongside your app, not instead of it.
+00:02:03.308 --> 00:02:09.826
+Notice the top header: change the model and run meta gen; hand edits are three-way merged, and meta verify reports them.
 
 25
-00:01:50.755 --> 00:01:57.886
-And the generated code maps your real schema — Drizzle and Zod for your customers table, with fullName wired to full name.
-
-26
-00:01:57.886 --> 00:02:04.200
-And the validators you layered on come through too: the email format check is right there in the Zod schema.
-
-27
-00:02:04.200 --> 00:02:06.596
+00:02:09.826 --> 00:02:12.053
 Typed, idiomatic, ready to use right now.
 
+26
+00:02:13.453 --> 00:02:18.942
+Before you move a single call site, prove the generated types match your existing code.
+
+27
+00:02:18.942 --> 00:02:33.075
+The shipped brownfield recipe uses a small Differs<A, B> type helper in TypeScript for Drizzle and Zod, or JSON Schema tests for Pydantic — and if your app uses Prisma, setting orm: "prisma" generates schema.prisma directly.
+
 28
-00:02:07.996 --> 00:02:11.760
-Run verify against your live database, and it tells you exactly where you stand.
+00:02:33.075 --> 00:02:38.816
+Break one field to watch the proof fail, fix the model, then move call sites one at a time.
 
 29
-00:02:11.760 --> 00:02:13.077
-Customers matches the model.
+00:02:40.216 --> 00:02:43.980
+Run verify against your live database, and it tells you exactly where you stand.
 
 30
-00:02:13.077 --> 00:02:17.076
-Orders isn't modeled yet — so that's your next table to adopt, whenever you're ready.
+00:02:43.980 --> 00:02:45.297
+Customers matches the model.
 
 31
-00:02:18.476 --> 00:02:20.055
-This is low-risk by design.
+00:02:45.297 --> 00:02:49.296
+Orders isn't modeled yet — so that's your next table to adopt, whenever you're ready.
 
 32
-00:02:20.055 --> 00:02:30.110
-At runtime the generated entity module needs only Drizzle and Zod; the routes mount through one ordinary open-source package — so adopting it is reversible, table by table.
+00:02:50.696 --> 00:02:52.467
+This is low-risk by design.
 
 33
-00:02:30.110 --> 00:02:36.191
-The rest of your app is untouched, and you keep your escape hatches for anything metadata can't express.
+00:02:52.467 --> 00:03:02.503
+At runtime the generated entity module needs only Drizzle and Zod — or Prisma if you target schema.prisma — so adopting it is reversible, table by table.
 
 34
-00:02:37.591 --> 00:02:45.389
-That's adoption: assess the fit, describe one table, choose your generators, generate, adopt — no big rewrite, no magic.
+00:03:02.503 --> 00:03:09.325
+The rest of your app is untouched, and you keep your escape hatches for anything metadata can't express.
 
 35
-00:02:45.389 --> 00:02:52.084
-Then, table by table, the model becomes the spine, and meta verify keeps it honest as you grow into it.
+00:03:10.725 --> 00:03:19.386
+That's adoption: assess your tier, describe one table, generate under package layout, prove type equivalence, and move call sites — no big rewrite, no magic.
 
 36
-00:02:53.484 --> 00:02:56.087
-You don't have to start over to start.
+00:03:19.386 --> 00:03:25.068
+Then, table by table, the model becomes the spine, and meta verify keeps it honest as you grow into it.
 
 37
-00:02:56.087 --> 00:03:01.432
-Have your agent assess the fit, run meta init, describe a table, and meta gen.
+00:03:26.468 --> 00:03:29.134
+You don't have to start over to start.
 
 38
-00:03:01.432 --> 00:03:05.269
-That's the MetaObjects series — more at metaobjects.dev.
+00:03:29.134 --> 00:03:37.061
+Have your agent run the fit assessment, run meta init, describe a table, prove the types match, and run meta gen.
 
 39
-00:03:05.269 --> 00:03:06.640
+00:03:37.061 --> 00:03:40.990
+That's the MetaObjects series — more at metaobjects.dev.
+
+40
+00:03:40.990 --> 00:03:42.393
 Thanks for watching.
 
