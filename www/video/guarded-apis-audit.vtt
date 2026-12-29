@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:05.570
+Most security bugs live in the gaps between your model, your routes, and your database.
+
+00:00:05.570 --> 00:00:11.513
+MetaObjects 1.4.0 wires guards, tenancy, audit trails, and secret protection straight from the model.
+
+00:00:12.813 --> 00:00:15.510
+Four things go wrong in almost every app.
+
+00:00:15.510 --> 00:00:17.351
+A new route ships unguarded.
+
+00:00:17.351 --> 00:00:19.588
+A query forgets the tenant filter.
+
+00:00:19.588 --> 00:00:21.758
+An audit log can still be edited.
+
+00:00:21.758 --> 00:00:24.192
+Or a secret leaks into an LLM prompt.
+
+00:00:24.192 --> 00:00:27.020
+MetaObjects closes all four from one model.
+
+00:00:28.320 --> 00:00:31.271
+Every new project starts guarded by default.
+
+00:00:31.271 --> 00:00:35.565
+New configs enable required API guards across all six languages.
+
+00:00:35.565 --> 00:00:41.468
+Add the IAM and audit database libraries, and point tenancy at your organisation entity.
+
+00:00:41.468 --> 00:00:44.890
+One config file activates the whole security layer.
+
+00:00:46.190 --> 00:00:52.865
+In TypeScript, the IAM policy generator writes your permission list and role checker straight from the model.
+
+00:00:52.865 --> 00:00:59.907
+Seed the permissions on deploy, wire your actor lookup, and switch on row check when one record needs its own rule.
+
+00:01:01.207 --> 00:01:07.844
+With tenancy enabled, generated services never read the tenant from a request body or header.
+
+00:01:07.844 --> 00:01:09.485
+Missing actors get 401.
+
+00:01:09.485 --> 00:01:11.198
+Missing tenants get 403.
+
+00:01:11.198 --> 00:01:16.622
+Another customer's row answers 404 — identical to a row that does not exist.
+
+00:01:17.922 --> 00:01:20.408
+You do not take those guards on faith.
+
+00:01:20.408 --> 00:01:32.838
+The security tests generator emits a full suite for every route across all six languages, checking 401, 403, granted access, pagination limits, and in TypeScript, cross-tenant 404 isolation.
+
+00:01:34.138 --> 00:01:36.419
+Need a table that can never be altered?
+
+00:01:36.419 --> 00:01:38.057
+Mark any entity append only.
+
+00:01:38.057 --> 00:01:43.028
+Across all six languages, update, delete, and transitions vanish from generated code.
+
+00:01:43.028 --> 00:01:49.404
+Patch, put, and delete answer 405 method not allowed — and database grants drop update, delete, and truncate.
+
+00:01:50.704 --> 00:01:59.747
+Add the audit database library and wire audit events, and every generated TypeScript service write records an audit entry row in the exact same transaction.
+
+00:01:59.747 --> 00:02:02.588
+If the audit insert fails, the change rolls back.
+
+00:02:02.588 --> 00:02:05.776
+Readers query a read-only view, scoped to their tenant.
+
+00:02:07.076 --> 00:02:09.214
+Mark a credential field with secret true.
+
+00:02:09.214 --> 00:02:17.348
+Generated reads leave it out of responses, filters refuse it, and audit events automatically list it under left out so secrets never land in your audit log.
+
+00:02:18.648 --> 00:02:24.008
+And what if someone wires a secret into an LLM prompt payload, even through inheritance or a nested object?
+
+00:02:24.008 --> 00:02:27.364
+Meta verify stops the build with a prompt payload credential error.
+
+00:02:27.364 --> 00:02:30.920
+There is no off switch, and every one of the six languages enforces it.
+
+00:02:32.220 --> 00:02:44.440
+Four layers from one model: guarded routes and IAM policies, generated security tests, append-only tables with atomic audit trails, and build-time secret blocking for LLM prompts.
+
+00:02:45.740 --> 00:02:51.396
+Start a guarded project today with MetaObjects 1.4.0, and let meta verify hold the line.
+
+00:02:51.396 --> 00:02:52.939
+More at metaobjects.dev.
+
+00:02:52.939 --> 00:02:54.224
+Thanks for watching.

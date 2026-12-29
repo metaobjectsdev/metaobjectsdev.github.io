@@ -1,0 +1,102 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:06.735
+Every deployment platform wants its own config format, its own secret plumbing, and its own variable names.
+
+2
+00:00:06.735 --> 00:00:14.312
+In MetaObjects 1.4.0, you describe what runs once — and generate Docker Compose, systemd, Railway, and Cloudflare from one model.
+
+3
+00:00:15.612 --> 00:00:17.235
+The trick is a clean split.
+
+4
+00:00:17.235 --> 00:00:21.986
+Your YAML model says what runs and what it can reach, with zero platform names.
+
+5
+00:00:21.986 --> 00:00:28.419
+A separate settings file says where it runs, which products back it, and which secret store holds its keys.
+
+6
+00:00:28.419 --> 00:00:32.688
+meta gen emits the platform files, and meta verify blocks secret leaks.
+
+7
+00:00:33.988 --> 00:00:35.774
+Start with the software system.
+
+8
+00:00:35.774 --> 00:00:41.248
+Declare your database, your key-value cache, and any partner credentials like a Stripe API key.
+
+9
+00:00:41.248 --> 00:00:49.256
+Then declare each service role and its exact grants — which schema it reads and writes, which cache prefix it owns, and which API it calls.
+
+10
+00:00:50.556 --> 00:01:00.761
+Next, attach the apps that run as those roles: an API service with its build command, port, health path, and settings group, plus a nightly billing job on a cron schedule.
+
+11
+00:01:00.761 --> 00:01:06.550
+Finally, place the system in production at a region — still without naming a single cloud vendor.
+
+12
+00:01:07.850 --> 00:01:10.923
+Platform choices live in .metaobjects/settings.json.
+
+13
+00:01:10.923 --> 00:01:21.266
+Here we map that region to a Docker host running the compose emitter, pick Postgres 18 and Valkey 9 as defaults, and point generated and adopted secrets at an Infisical vault.
+
+14
+00:01:21.266 --> 00:01:23.985
+Swap this file to target a different platform.
+
+15
+00:01:25.285 --> 00:01:39.274
+Point the emitter at compose, and MetaObjects emits ten files: Docker Compose with Postgres, Valkey ACLs, health checks, database provisioning SQL, and deploy scripts.
+
+16
+00:01:39.274 --> 00:01:48.780
+Switch the emitter to systemd, and the exact same model generates Linux service units, a billing timer, atomic release directories, migrations, and automatic rollback.
+
+17
+00:01:48.780 --> 00:01:58.414
+Switch to Railway, and it emits Railway Infrastructure as Code with preserve() calls for every secret, plus secret sync and doctor scripts.
+
+18
+00:01:58.414 --> 00:02:08.828
+Switch to Cloudflare, and the same model emits a wrangler.jsonc with D1 and KV bindings, custom domains, cron triggers, and token-scoped deploy scripts.
+
+19
+00:02:10.128 --> 00:02:13.181
+Best of all, your application code never changes.
+
+20
+00:02:13.181 --> 00:02:23.273
+The names contract and database provisioning scripts are byte-identical across all four platforms, so your app reads the same environment variables on every host.
+
+21
+00:02:24.573 --> 00:02:29.888
+And what if someone accidentally commits a plaintext secret into .metaobjects/settings.json?
+
+22
+00:02:29.888 --> 00:02:38.438
+Meta verify catches both leaked API credentials and secret settings with ERR_SECRET_VALUE_IN_SETTINGS, exiting one before a secret ever reaches git.
+
+23
+00:02:39.738 --> 00:02:46.921
+One platform-neutral deploy model in core metamodel 1.4.0, four TypeScript deploy packs, and zero secrets in your repo.
+
+24
+00:02:46.921 --> 00:02:49.576
+Explore the deploy packs at metaobjects.dev.
+
+25
+00:02:49.576 --> 00:02:50.783
+Thanks for watching.
+
