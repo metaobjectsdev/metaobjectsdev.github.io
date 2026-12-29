@@ -51,22 +51,22 @@ Rename one field and you chase it through every copy.
 00:01:06.242 --> 00:01:11.003
 An AI writes them faster than you ever could, with no guarantee they agree.
 
-00:01:12.253 --> 00:01:13.211
+00:01:12.253 --> 00:01:13.210
 It's not just you.
 
-00:01:13.211 --> 00:01:19.753
+00:01:13.210 --> 00:01:19.753
 Practitioners call it prompt sprawl: hundreds of prompts scattered across services, impossible to reason about as a system.
 
 00:01:19.753 --> 00:01:27.251
 And researchers point to the root cause: the software model gets lost in code generation, and has to be recovered just to make sense of what the AI wrote.
 
-00:01:28.501 --> 00:01:29.674
+00:01:28.501 --> 00:01:29.673
 Here's the cure.
 
-00:01:29.674 --> 00:01:39.860
+00:01:29.673 --> 00:01:39.859
 You declare your domain model once, in plain readable YAML — an entity like Subscriber, with its fields, validators, views, and references.
 
-00:01:39.860 --> 00:01:42.937
+00:01:39.859 --> 00:01:42.937
 One typed model instead of a dozen copies.
 
 00:01:42.937 --> 00:01:45.875
@@ -81,10 +81,10 @@ Verify: check every generated artifact against the model and fail the build on d
 00:01:56.222 --> 00:02:09.708
 From that single model come your domain objects, database schema, guarded API, UI screens, and prompt I/O — across six languages: TypeScript, C#, Java, Kotlin, Python, and Rust.
 
-00:02:10.958 --> 00:02:13.043
+00:02:10.958 --> 00:02:13.044
 This model is built to extend.
 
-00:02:13.043 --> 00:02:21.733
+00:02:13.044 --> 00:02:21.733
 Concrete entities inherit from abstract cores, downstream teams overlay without forking, and you can register your own types.
 
 00:02:21.733 --> 00:02:29.380
@@ -114,10 +114,10 @@ An object.value has no identity and no table, so you get a typed payload and sch
 00:03:11.676 --> 00:03:18.660
 And an object.projection over a database view generates read-only code — queries, with no inserts or updates.
 
-00:03:19.910 --> 00:03:23.442
+00:03:19.910 --> 00:03:23.441
 Now see both modes side by side on your user interface.
 
-00:03:23.442 --> 00:03:25.047
+00:03:23.441 --> 00:03:25.047
 First, generated screens.
 
 00:03:25.047 --> 00:03:37.760
@@ -150,10 +150,10 @@ Now the AI layer.
 00:04:18.829 --> 00:04:27.653
 The moment your app calls an LLM, you add two untyped surfaces nothing in your stack checks: the prompt going in, and the messy reply coming back.
 
-00:04:27.653 --> 00:04:29.776
+00:04:27.653 --> 00:04:29.775
 First, the prompt lives in the model.
 
-00:04:29.776 --> 00:04:33.332
+00:04:29.775 --> 00:04:33.332
 You declare a typed payload and an external Mustache template.
 
 00:04:33.332 --> 00:04:40.158
@@ -162,59 +162,59 @@ The template can only reference fields on that payload, and version 1.4 blocks @
 00:04:40.158 --> 00:04:41.215
 Then the reply.
 
-00:04:41.215 --> 00:04:47.063
+00:04:41.215 --> 00:04:47.062
 Real model output arrives wrapped in prose, code fences, and off-vocabulary values.
 
-00:04:47.063 --> 00:04:55.094
+00:04:47.062 --> 00:04:55.094
 MetaObjects generates a tolerant extract function that returns typed data with a repair report — and never throws.
 
-00:04:56.344 --> 00:05:00.447
+00:04:56.344 --> 00:05:00.446
 One honest caveat: MetaObjects does not write your whole app.
 
-00:05:00.447 --> 00:05:07.777
+00:05:00.446 --> 00:05:07.777
 It generates the repeating core — entities, data access, guarded routes, validation, screens, and prompt I/O.
 
 00:05:07.777 --> 00:05:14.838
 Your pricing rules, workflows, and domain logic stay hand-written, built directly on that generated code.
 
-00:05:14.838 --> 00:05:17.280
+00:05:15.071 --> 00:05:17.548
 And that pays off when the model changes.
 
-00:05:17.280 --> 00:05:24.965
-Regenerate after a rename, and your custom logic breaks with a compile error on the exact line — never a silent runtime surprise.
+00:05:17.548 --> 00:05:26.127
+Regenerate after a rename, and your compiler or type checker flags your custom logic on the exact line — instead of a silent runtime surprise.
 
-00:05:24.965 --> 00:05:30.266
+00:05:26.127 --> 00:05:31.503
 An agent sees the exact lines to update, so drift turns from a bug hunt into a checklist.
 
-00:05:31.516 --> 00:05:33.982
+00:05:32.755 --> 00:05:35.221
 One command keeps the generated side honest.
 
-00:05:33.982 --> 00:05:43.791
+00:05:35.221 --> 00:05:45.029
 meta verify checks your generated code, your prompt templates, your database schema, and your declared requirements against the model — never your hand-written business logic.
 
-00:05:43.791 --> 00:05:48.218
+00:05:45.029 --> 00:05:49.457
 If any generated artifact drifts or a requirement link breaks, the build fails.
 
-00:05:48.218 --> 00:05:52.310
+00:05:49.457 --> 00:05:53.549
 Verify guards the generated side; your compiler guards your custom logic.
 
-00:05:53.560 --> 00:06:00.300
+00:05:54.799 --> 00:06:01.539
 Across the industry, teams are moving toward letting agents author declarative models instead of raw code.
 
-00:06:00.300 --> 00:06:05.133
+00:06:01.539 --> 00:06:06.372
 Google's A2UI has agents emit a declarative UI format — not executable code.
 
-00:06:05.133 --> 00:06:07.168
+00:06:06.372 --> 00:06:08.407
 Most tools solve just one slice.
 
-00:06:07.168 --> 00:06:17.244
+00:06:08.407 --> 00:06:18.483
 MetaObjects spans the full stack today — one typed, extensible, portable model for your database, API, UI, and AI, shipping across six languages and five registries.
 
-00:06:18.494 --> 00:06:28.446
+00:06:19.733 --> 00:06:29.685
 Generate idiomatic code in TypeScript, C#, Java, Kotlin, Python, or Rust — or drive live browser screens from GET /_meta.
 
-00:06:28.446 --> 00:06:34.122
+00:06:29.685 --> 00:06:35.361
 Install the CLI for your language and take a look at metaobjects.dev.
 
-00:06:34.122 --> 00:06:35.767
+00:06:35.361 --> 00:06:37.006
 Thanks for watching.

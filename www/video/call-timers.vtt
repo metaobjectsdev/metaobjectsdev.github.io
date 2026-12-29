@@ -15,56 +15,56 @@ One instruments generated code; the library adds the read endpoint.
 00:00:22.005 --> 00:00:24.976
 Off stays byte-identical, with zero database tables.
 
-00:00:26.076 --> 00:00:33.039
-Regenerate, and routes, services, and queries wire themselves in at the shared helpers they already call.
+00:00:26.067 --> 00:00:32.154
+Regenerate, and routes, services, and queries wire themselves in through @metaobjectsdev/runtime-ts.
 
-00:00:33.039 --> 00:00:35.558
-No boilerplate, and no new dependency.
+00:00:32.154 --> 00:00:35.076
+No boilerplate, and no external metrics library.
 
-00:00:36.658 --> 00:00:41.384
+00:00:36.176 --> 00:00:41.386
 The same opt-in works in TypeScript, C#, Java, Kotlin, Python, and Rust.
 
-00:00:41.384 --> 00:00:48.997
-Every port records routes, services, and data access under the full model name, and mounts the same timers endpoint.
+00:00:41.386 --> 00:00:52.674
+Every port records routes and services — and every port except C# also records data access — under the full model name, and mounts the same timers endpoint.
 
-00:00:50.097 --> 00:00:57.147
+00:00:53.771 --> 00:01:00.821
 For an external API, an AI call, or custom SQL, wrap just that call in one line with timed, passing the full model name.
 
-00:00:57.147 --> 00:00:59.731
+00:01:00.821 --> 00:01:03.405
 It works even when generated timers are off.
 
-00:01:00.831 --> 00:01:02.769
+00:01:04.505 --> 00:01:06.443
 Memory stays fixed forever.
 
-00:01:02.769 --> 00:01:08.224
+00:01:06.443 --> 00:01:11.898
 Each call keeps counters plus one hundred log buckets for p50, p95, and p99.
 
-00:01:08.224 --> 00:01:13.966
+00:01:11.898 --> 00:01:17.640
 Names cap at ten thousand with one overflow row, and reads never reset counters.
 
-00:01:15.066 --> 00:01:16.396
+00:01:18.740 --> 00:01:20.070
 Security stays tight.
 
-00:01:16.396 --> 00:01:23.177
+00:01:20.070 --> 00:01:26.851
 Alongside required API guards on your routes, the timers mount reads a secret by environment variable name.
 
-00:01:23.177 --> 00:01:27.486
+00:01:26.851 --> 00:01:31.160
 Unset stays unregistered, and a wrong Bearer token gets a plain 404.
 
-00:01:28.586 --> 00:01:34.881
+00:01:32.260 --> 00:01:38.555
 The timers endpoint returns compact text sorted by share of time, ideal for a terminal or an AI agent.
 
-00:01:34.881 --> 00:01:39.941
+00:01:38.555 --> 00:01:43.615
 Request JSON for typed timer rows, and narrow results with five validated filters.
 
-00:01:41.041 --> 00:01:47.357
+00:01:44.715 --> 00:01:51.031
 In TypeScript, one extra line mounts the self-contained timers page under a strict SHA-256 security policy.
 
-00:01:47.357 --> 00:01:52.611
+00:01:51.031 --> 00:01:56.285
 It ships empty until you enter the key in memory, then highlights failing and slow calls.
 
-00:01:53.711 --> 00:01:59.311
+00:01:57.385 --> 00:02:02.985
 Two config lines, fixed memory, six languages, zero new infrastructure.
 
-00:01:59.311 --> 00:02:04.280
+00:02:02.985 --> 00:02:07.954
 Try opt-in call timers in MetaObjects 1.4.0 at metaobjects.dev.

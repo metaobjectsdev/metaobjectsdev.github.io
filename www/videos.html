@@ -93,7 +93,6 @@
           <p>
             The problem MetaObjects solves, what it actually is, and how the codegen and runtime halves work together — about six and a half minutes.
           </p>
-          <p class="note video-note"><strong>Note:</strong> The generated entity code at 02:51 and the <code>meta verify</code> output at 05:33 are illustrative; in 1.4.0, <code>meta verify --templates --db</code> skips codegen drift unless <code>--codegen</code> is also passed (bare <code>meta verify</code> runs both codegen and templates). At 05:17, compile-time breaks apply to TypeScript, C#, Java, Kotlin, and Rust; Python catches renamed fields with a type checker or tests.</p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
@@ -117,7 +116,6 @@
           <p>
             Watch Claude Code build a working task tracker on MetaObjects: one model becomes the database, validation, and a CRUD API, and drift fails the build instead of shipping.
           </p>
-          <p class="note video-note"><strong>Note:</strong> At 02:58, <code>api.guard: "required"</code> is written by <code>meta init</code> for new projects; a config that omits <code>api.guard</code> stays open and gets a warning from <code>meta verify</code>.</p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
@@ -158,7 +156,6 @@
           <p>
             Point MetaObjects at one table of a real app, get typed code for it, and leave the rest untouched. <a href="#assess-repo">Run the fit assessment first</a> to see which table to start with.
           </p>
-          <p class="note video-note"><strong>Note:</strong> At 01:43, <code>outputLayout: "package"</code> is what <code>meta init</code> writes for new configs; when omitted in an existing config, the default layout is still <code>flat</code>.</p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
@@ -179,7 +176,6 @@
           <p>
             <code>meta verify</code> checks your generated code, your prompts, and your database schema against the model, and drift in any of them fails the build. It also checks your declared requirements: a claim nothing implements warns, and one whose implementation is gone fails.
           </p>
-          <p class="note video-note"><strong>Note:</strong> At 01:14, a requirement's broken <code>@implementedBy</code> link is reported by <code>meta verify</code> rather than at model load. At 02:16, Postgres role and grant checks run when the model declares its database roles.</p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
@@ -201,7 +197,6 @@
           <p>
             The list, the edit form, and the record page — one model (<code>group.views</code>, <code>place.page</code>, <code>@opens</code>) drives all three, either generated as React and TanStack code you own or rendered live from <code>GET /_meta</code> across all six languages with zero UI codegen.
           </p>
-          <p class="note video-note"><strong>Note:</strong> At 00:38, all six languages load validators and transitions, while only TypeScript and Rust generated services enforce <code>@transitions</code>. In the config at 00:51, also include <code>entityFile()</code> so the generated screens can import each entity module.</p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
@@ -222,7 +217,6 @@
           <p>
             Declare systems, resources, credentials, roles, and grants once, and generate Docker Compose, systemd, Railway, and Cloudflare configs from the same model — one byte-identical names contract on every platform, with <code>meta verify</code> refusing plaintext secrets in settings. The deploy packs are a preview: in the source repository, not on npm yet.
           </p>
-          <p class="note video-note"><strong>Note:</strong> At 02:13, <code>names.json</code> is identical on all four platforms, while the database provisioning script and address variables apply to Compose, systemd, and Railway; on Cloudflare the database is a D1 binding with no provisioning SQL. At 02:29, <code>meta verify</code> catches plaintext secrets when you run it before committing or in CI.</p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
@@ -243,7 +237,6 @@
           <p>
             Security that ships with the model: new projects start with <code>api.guard</code> set to <code>required</code>; TypeScript can generate IAM policies, tenant isolation and an audit row in the same transaction as each write; <code>securityTests()</code> writes the HTTP security tests; <code>@appendOnly</code> entities answer edits with 405; and <code>meta verify</code> blocks <code>@secret</code> fields from LLM prompts.
           </p>
-          <p class="note video-note"><strong>Note:</strong> At 01:43, only the preview TypeScript delivery pack generates database role grants; across projects, <code>meta verify --db</code> checks declared Postgres roles for <code>UPDATE</code>, <code>DELETE</code>, or <code>TRUNCATE</code> grants on <code>@appendOnly</code> tables.</p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
@@ -262,15 +255,14 @@
         <div class="video-text">
           <h2>Zero-data-loss renames, seed rows, and safe migrations</h2>
           <p>
-            Renaming a live column never wipes data: MetaObjects refuses a forgotten rename, <code>@renamedFrom</code> carries the old name through the migration, seed rows in <code>rows/</code> ship fixed or <code>once: true</code>, <code>meta migrate status</code> is read-only, and <code>meta verify --db</code> checks Postgres roles and grants against the model.
+            Renaming a live column never wipes data: MetaObjects refuses a forgotten rename, <code>@renamedFrom</code> carries the old name through the migration, seed rows in <code>rows/</code> ship fixed or <code>once: true</code>, <code>meta migrate status</code> is read-only, and when the model declares its database roles, <code>meta verify --db</code> checks Postgres roles and grants against the model.
           </p>
-          <p class="note video-note"><strong>Note:</strong> At 01:50, Postgres role, grant, and schema-owner checks in <code>meta verify --db</code> run only when the model declares its database roles.</p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
                  poster="/video/safe-migrations-poster.png"
                  width="1280" height="720"
-                 aria-label="Zero-data-loss renames, seed rows, and safe migrations: rename refusals, data-preserving column renames, managed seed rows, read-only migration status, and database role and grant checks.">
+                 aria-label="Zero-data-loss renames, seed rows, and safe migrations: rename refusals, data-preserving column renames, managed seed rows, read-only migration status, and checks for declared database roles and grants.">
             <source src="https://metaobjects.com/video/safe-migrations.mp4" type="video/mp4">
             <track kind="captions" src="/video/safe-migrations.vtt" srclang="en" label="English">
             Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/safe-migrations.mp4">download the safe-migrations video</a>.
@@ -285,7 +277,6 @@
           <p>
             Two lines of config time routes and services in all six languages, and data access in all but C#, with fixed-memory latency and failure metrics. Mount one route and set a key in an environment variable to read them over an authenticated <code>GET /timers</code> or, in TypeScript, the <code>/timers/page</code> UI. Flip them off and everything stays byte-identical.
           </p>
-          <p class="note video-note"><strong>Note:</strong> At 00:33, turning timers on in TypeScript adds an import from <code>@metaobjectsdev/runtime-ts/timers</code>, so your project needs <code>@metaobjectsdev/runtime-ts</code>.</p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
