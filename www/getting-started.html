@@ -369,7 +369,7 @@ import { barrel } from <span class="s">"./codegen/generators/barrel.js"</span>;
 
 export default defineConfig({
   outDir:    <span class="s">"src/generated"</span>,
-  dialect:   <span class="s">"sqlite"</span>,    <span class="c">// sqlite | postgres | d1</span>
+  dialect:   <span class="s">"sqlite"</span>,    <span class="c">// sqlite | postgres | mysql (Cloudflare D1: sqlite)</span>
   outputLayout: <span class="s">"package"</span>, <span class="c">// one directory per metadata package: src/generated/app/</span>
   extStyle:  <span class="s">"js"</span>,        <span class="c">// ".js" import suffixes — right for Node ESM + tsc</span>
   dbImport:  <span class="s">"../db"</span>,     <span class="c">// where the generated routes import `db` from</span>
