@@ -90,56 +90,56 @@ Notice the updated header: change the model and run meta gen.
 00:02:45.006 --> 00:02:53.406
 If you edit a generated file by hand, a three-way merge preserves your edits — and verify flags them whenever your config forbids hand edits.
 
-00:02:54.706 --> 00:02:58.969
+00:02:54.873 --> 00:02:59.475
 Run meta migrate to create the tables, start the server, and the API is live.
 
-00:02:58.969 --> 00:03:06.332
-Because api.guard defaults to required, an unauthenticated request answers 401 — and an authenticated request returns your task rows.
+00:02:59.475 --> 00:03:07.782
+Because meta init sets api.guard to required, an unauthenticated request answers 401 — and an authenticated request returns your task rows.
 
-00:03:07.632 --> 00:03:11.149
+00:03:09.106 --> 00:03:12.623
 The filters are generated and enforced from the model, too.
 
-00:03:11.149 --> 00:03:21.341
+00:03:12.623 --> 00:03:22.815
 In version 1.4, primary keys like id and relationship back-references like projectId are automatically filterable alongside your marked fields — anything else answers 400.
 
-00:03:22.641 --> 00:03:24.320
+00:03:24.115 --> 00:03:25.793
 Now the part that matters.
 
-00:03:24.320 --> 00:03:28.709
+00:03:25.793 --> 00:03:30.183
 Claude renames due date to deadline in the model and skips meta gen.
 
-00:03:28.709 --> 00:03:31.872
+00:03:30.183 --> 00:03:33.346
 The model moved; the generated task files didn't.
 
-00:03:31.872 --> 00:03:36.132
+00:03:33.346 --> 00:03:37.606
 One meta verify catches it immediately: exit one, the build fails.
 
-00:03:36.132 --> 00:03:39.369
+00:03:37.606 --> 00:03:40.843
 Now run meta gen to regenerate, and verify goes green again.
 
-00:03:39.369 --> 00:03:43.630
+00:03:40.843 --> 00:03:45.104
 Drift fails the build instead of shipping — even when an agent writes the code.
 
-00:03:44.930 --> 00:03:47.539
+00:03:46.404 --> 00:03:49.013
 So what did that one model actually replace?
 
-00:03:47.539 --> 00:04:02.184
+00:03:49.013 --> 00:04:03.658
 Counted across the generated Task module and the migration: the three status values are written once, and spelled ten times in the output — from the SQL check and Drizzle table to TypeScript types, Zod schemas, form options, and filter allowlists.
 
-00:04:02.184 --> 00:04:04.674
+00:04:03.658 --> 00:04:06.148
 The title length limit appears four times.
 
-00:04:04.674 --> 00:04:08.647
+00:04:06.148 --> 00:04:10.121
 Change either in the model, and meta gen moves every copy together.
 
-00:04:09.947 --> 00:04:12.882
+00:04:11.421 --> 00:04:14.357
 That's getting started on MetaObjects 1.4.0.
 
-00:04:12.882 --> 00:04:17.819
+00:04:14.357 --> 00:04:19.294
 Install the CLI, run meta init, and your agent already knows the workflow.
 
-00:04:17.819 --> 00:04:19.954
+00:04:19.294 --> 00:04:21.429
 Everything's at metaobjects.dev.
 
-00:04:19.954 --> 00:04:21.289
+00:04:21.429 --> 00:04:22.763
 Thanks for watching.

@@ -69,14 +69,14 @@ After migrating, meta verify checks the live database against the model.
 00:01:42.201 --> 00:01:48.790
 It confirms every table, verifies fixed and load-once rows, and tells you when a @renamedFrom line is no longer needed.
 
-00:01:50.040 --> 00:02:02.382
-On Postgres, meta verify also audits database roles, grants, and schema owners — catching missing privileges, unnamed roles, wrong owners, and any role still holding update, delete, or truncate on an append-only table.
+00:01:50.117 --> 00:02:05.109
+On Postgres, when your model declares database roles, meta verify also audits roles, grants, and schema owners — catching missing privileges, unnamed roles, wrong owners, and any role still holding update, delete, or truncate on an append-only table.
 
-00:02:03.632 --> 00:02:09.058
+00:02:06.274 --> 00:02:11.700
 Keep every row safe across renames, seeds, and deploys with MetaObjects 1.4.0.
 
-00:02:09.058 --> 00:02:10.728
+00:02:11.700 --> 00:02:13.370
 More at metaobjects.dev.
 
-00:02:10.728 --> 00:02:12.119
+00:02:13.370 --> 00:02:14.761
 Thanks for watching.

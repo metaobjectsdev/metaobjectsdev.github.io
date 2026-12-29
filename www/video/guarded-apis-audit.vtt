@@ -60,50 +60,50 @@ You do not take those guards on faith.
 00:01:20.408 --> 00:01:32.838
 The security tests generator emits a full suite for every route across all six languages, checking 401, 403, granted access, pagination limits, and in TypeScript, cross-tenant 404 isolation.
 
-00:01:34.138 --> 00:01:36.419
+00:01:34.150 --> 00:01:36.243
 Need a table that can never be altered?
 
-00:01:36.419 --> 00:01:38.057
+00:01:36.243 --> 00:01:37.745
 Mark any entity append only.
 
-00:01:38.057 --> 00:01:43.028
-Across all six languages, update, delete, and transitions vanish from generated code.
+00:01:37.745 --> 00:01:45.419
+Across all six languages, update, delete, and transitions vanish from generated code, and patch, put, and delete answer 405 method not allowed.
 
-00:01:43.028 --> 00:01:49.404
-Patch, put, and delete answer 405 method not allowed — and database grants drop update, delete, and truncate.
+00:01:45.419 --> 00:01:50.947
+On Postgres, meta verify checks any declared role that can still update, delete, or truncate the table.
 
-00:01:50.704 --> 00:01:59.747
+00:01:52.234 --> 00:02:01.277
 Add the audit database library and wire audit events, and every generated TypeScript service write records an audit entry row in the exact same transaction.
 
-00:01:59.747 --> 00:02:02.588
+00:02:01.277 --> 00:02:04.118
 If the audit insert fails, the change rolls back.
 
-00:02:02.588 --> 00:02:05.776
+00:02:04.118 --> 00:02:07.306
 Readers query a read-only view, scoped to their tenant.
 
-00:02:07.076 --> 00:02:09.214
+00:02:08.606 --> 00:02:10.744
 Mark a credential field with secret true.
 
-00:02:09.214 --> 00:02:17.348
+00:02:10.744 --> 00:02:18.878
 Generated reads leave it out of responses, filters refuse it, and audit events automatically list it under left out so secrets never land in your audit log.
 
-00:02:18.648 --> 00:02:24.008
+00:02:20.178 --> 00:02:25.538
 And what if someone wires a secret into an LLM prompt payload, even through inheritance or a nested object?
 
-00:02:24.008 --> 00:02:27.364
+00:02:25.538 --> 00:02:28.894
 Meta verify stops the build with a prompt payload credential error.
 
-00:02:27.364 --> 00:02:30.920
+00:02:28.894 --> 00:02:32.450
 There is no off switch, and every one of the six languages enforces it.
 
-00:02:32.220 --> 00:02:44.440
+00:02:33.750 --> 00:02:45.970
 Four layers from one model: guarded routes and IAM policies, generated security tests, append-only tables with atomic audit trails, and build-time secret blocking for LLM prompts.
 
-00:02:45.740 --> 00:02:51.396
+00:02:47.270 --> 00:02:52.926
 Start a guarded project today with MetaObjects 1.4.0, and let meta verify hold the line.
 
-00:02:51.396 --> 00:02:52.939
+00:02:52.926 --> 00:02:54.469
 More at metaobjects.dev.
 
-00:02:52.939 --> 00:02:54.224
+00:02:54.469 --> 00:02:55.754
 Thanks for watching.

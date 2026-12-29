@@ -651,9 +651,6 @@ blockquote { padding: 2px 0 2px 20px; border-left: 3px solid var(--accent); font
 .video { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 14px 40px; align-items: start; }
 .video h2 { font-size: var(--fs-xl); letter-spacing: -.02em; }
 .video .video-text > p { margin-top: 10px; font-size: var(--fs-sm); line-height: 1.55; }
-.video .video-text > .video-note { margin-top: 14px; padding: 11px 14px; font-size: var(--fs-xs); line-height: 1.5; color: var(--muted); }
-.video .video-text > .video-note strong { color: var(--text); }
-.video .video-text > .video-note code { font-size: var(--fs-xs); }
 .video .media video { aspect-ratio: 16 / 9; }
 
 /* ------------------------------------------------------------ The generated metamodel reference (/reference) */
