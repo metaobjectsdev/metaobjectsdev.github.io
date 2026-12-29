@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Videos: MetaObjects</title>
-  <meta name="description" content="Watch the MetaObjects video series: the introduction, plus getting started, adopting an existing app, drift detection, and runtime-driven UI.">
+  <meta name="description" content="Watch the MetaObjects 1.4.0 video series: the introduction, plus getting started, assessing your repo, adopting an existing app, drift detection, browser screens, deploy models, guarded APIs and audit trails, safe migrations, and opt-in call timers.">
   <meta name="theme-color" content="#3A5788">
   <link rel="icon" href="/images/mo-icon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/images/mo-mark.svg" type="image/svg+xml" sizes="any">
@@ -16,7 +16,7 @@
   <script src="/site.js" defer></script>
 
   <meta property="og:title" content="MetaObjects — Video series">
-  <meta property="og:description" content="The introduction plus getting started, adopt an existing app, drift detection, and runtime-driven UI.">
+  <meta property="og:description" content="The 1.4.0 series: the introduction plus getting started, assessing your repo, adopting an existing app, drift detection, browser screens, deploy models, guarded APIs and audit trails, safe migrations, and opt-in call timers.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://metaobjects.dev/videos.html">
   <meta property="og:image" content="https://metaobjects.dev/images/mo-og.png">
@@ -77,7 +77,11 @@
         <li><a href="#assess-repo">Assessing your repo</a></li>
         <li><a href="#adopt-existing">Adopting an existing app</a></li>
         <li><a href="#drift-detection">Drift detection</a></li>
-        <li><a href="#runtime-ui">Runtime metadata</a></li>
+        <li><a href="#browser-screens">Full browser screens</a></li>
+        <li><a href="#deploy-model">One deploy model, four platforms</a></li>
+        <li><a href="#guarded-apis-audit">Guarded APIs, secrets, and audit trails</a></li>
+        <li><a href="#safe-migrations">Zero-data-loss renames and safe migrations</a></li>
+        <li><a href="#call-timers">Opt-in call timers</a></li>
       </ol>
     </details>
 
@@ -185,22 +189,103 @@
         </figure>
       </section>
 
-      <!-- Runtime UI -->
-      <section class="doc-sec video" id="runtime-ui">
+      <!-- Browser screens — also carries the retired runtime-ui video's #runtime-ui anchor -->
+      <section class="doc-sec video" id="browser-screens">
+        <span id="runtime-ui" aria-hidden="true"></span>
         <div class="video-text">
-          <h2>Runtime metadata: a UI driven by the model</h2>
+          <h2>Full browser screens from one model</h2>
           <p>
-            The same model can drive your app live, at runtime. One generic function builds a grid for any object you've described, with no code generation.
+            The list, the edit form, and the record page — one model (<code>group.views</code>, <code>place.page</code>, <code>@opens</code>) drives all three, either generated as React and TanStack code you own or rendered live from <code>GET /_meta</code> across all six languages with zero UI codegen.
           </p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
-                 poster="/video/runtime-ui-poster.png"
+                 poster="/video/browser-screens-poster.png"
                  width="1280" height="720"
-                 aria-label="Runtime metadata: one generic buildGrid function renders a grid for any modeled object, live, with no codegen.">
-            <source src="https://metaobjects.com/video/runtime-ui.mp4" type="video/mp4">
-            <track kind="captions" src="/video/runtime-ui.vtt" srclang="en" label="English">
-            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/runtime-ui.mp4">download the runtime-UI video</a>.
+                 aria-label="Full browser screens from one model: a list, an edit form, and a record page, generated as React code or rendered live from the model with no UI codegen.">
+            <source src="https://metaobjects.com/video/browser-screens.mp4" type="video/mp4">
+            <track kind="captions" src="/video/browser-screens.vtt" srclang="en" label="English">
+            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/browser-screens.mp4">download the browser-screens video</a>.
+          </video>
+        </figure>
+      </section>
+
+      <!-- Deploy model -->
+      <section class="doc-sec video" id="deploy-model">
+        <div class="video-text">
+          <h2>One deploy model, four platforms</h2>
+          <p>
+            Declare systems, resources, credentials, roles, and grants once, and generate Docker Compose, systemd, Railway, and Cloudflare configs from the same model — byte-identical environment contracts on every platform, with <code>meta verify</code> blocking plaintext secrets.
+          </p>
+        </div>
+        <figure class="media">
+          <video controls preload="metadata" playsinline
+                 poster="/video/deploy-model-poster.png"
+                 width="1280" height="720"
+                 aria-label="One deploy model, four platforms: declare systems, resources, credentials, roles, and grants once and generate Docker Compose, systemd, Railway, and Cloudflare configs.">
+            <source src="https://metaobjects.com/video/deploy-model.mp4" type="video/mp4">
+            <track kind="captions" src="/video/deploy-model.vtt" srclang="en" label="English">
+            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/deploy-model.mp4">download the deploy-model video</a>.
+          </video>
+        </figure>
+      </section>
+
+      <!-- Guarded APIs and audit trails -->
+      <section class="doc-sec video" id="guarded-apis-audit">
+        <div class="video-text">
+          <h2>Guarded APIs, secrets, and append-only audit trails</h2>
+          <p>
+            Security that ships with the model: <code>api.guard</code> is on by default, IAM policies and tenant isolation generate with the rest, <code>securityTests()</code> comes written, <code>@appendOnly</code> refuses edits with 405s while writing to <code>audit/db</code> atomically, and <code>@secret</code> fields are blocked from LLM prompts at build time.
+          </p>
+        </div>
+        <figure class="media">
+          <video controls preload="metadata" playsinline
+                 poster="/video/guarded-apis-audit-poster.png"
+                 width="1280" height="720"
+                 aria-label="Guarded APIs, secrets, and append-only audit trails: default-on API guards, IAM policies and tenant isolation, generated security tests, append-only audit writes, and secret fields blocked from LLM prompts.">
+            <source src="https://metaobjects.com/video/guarded-apis-audit.mp4" type="video/mp4">
+            <track kind="captions" src="/video/guarded-apis-audit.vtt" srclang="en" label="English">
+            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/guarded-apis-audit.mp4">download the guarded-apis-audit video</a>.
+          </video>
+        </figure>
+      </section>
+
+      <!-- Safe migrations -->
+      <section class="doc-sec video" id="safe-migrations">
+        <div class="video-text">
+          <h2>Zero-data-loss renames, seed rows, and safe migrations</h2>
+          <p>
+            Renaming a live column never wipes data: MetaObjects refuses a forgotten rename, <code>@renamedFrom</code> carries the old name through the migration, seed rows in <code>rows/</code> ship fixed or <code>once: true</code>, <code>meta migrate status</code> is read-only, and <code>meta verify --db</code> checks Postgres roles and grants against the model.
+          </p>
+        </div>
+        <figure class="media">
+          <video controls preload="metadata" playsinline
+                 poster="/video/safe-migrations-poster.png"
+                 width="1280" height="720"
+                 aria-label="Zero-data-loss renames, seed rows, and safe migrations: rename refusals, data-preserving column renames, managed seed rows, read-only migration status, and database role and grant checks.">
+            <source src="https://metaobjects.com/video/safe-migrations.mp4" type="video/mp4">
+            <track kind="captions" src="/video/safe-migrations.vtt" srclang="en" label="English">
+            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/safe-migrations.mp4">download the safe-migrations video</a>.
+          </video>
+        </figure>
+      </section>
+
+      <!-- Call timers -->
+      <section class="doc-sec video" id="call-timers">
+        <div class="video-text">
+          <h2>Opt-in call timers across all six languages</h2>
+          <p>
+            Two lines of config instrument routes, services, and queries with fixed-memory latency and failure metrics — served over an authenticated <code>GET /timers</code> and, in TypeScript, the <code>/timers/page</code> UI. Flip them off and everything stays byte-identical.
+          </p>
+        </div>
+        <figure class="media">
+          <video controls preload="metadata" playsinline
+                 poster="/video/call-timers-poster.png"
+                 width="1280" height="720"
+                 aria-label="Opt-in call timers across all six languages: two config lines instrument routes, services, and queries with latency and failure metrics, served over an authenticated timers endpoint and a TypeScript UI.">
+            <source src="https://metaobjects.com/video/call-timers.mp4" type="video/mp4">
+            <track kind="captions" src="/video/call-timers.vtt" srclang="en" label="English">
+            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/call-timers.mp4">download the call-timers video</a>.
           </video>
         </figure>
       </section>
