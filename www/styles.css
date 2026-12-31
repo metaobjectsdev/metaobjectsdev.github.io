@@ -399,6 +399,23 @@ h1 code, h2 code, h3 code { font-size: .86em; }
 .media video { width: 100%; color: var(--code); } /* the fallback text sits on the dark frame */
 .media-cap { margin-top: 10px; font-size: var(--fs-sm); color: var(--muted); }
 
+/* click-to-play YouTube embed */
+.yt-video { max-width: 960px; }
+.yt-frame { position: relative; aspect-ratio: 16 / 9; width: 100%; border-radius: var(--r-md); background: var(--win); box-shadow: 0 0 0 1px var(--win-line); }
+.yt-trigger, .yt-link { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--r-md); overflow: hidden;
+  background: var(--win); color: var(--on-accent); cursor: pointer; text-decoration: none; }
+.yt-link:active { color: var(--on-accent); }
+.yt-trigger:focus-visible, .yt-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.yt-poster { display: block; width: 100%; height: 100%; object-fit: cover; }
+.yt-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72px; height: 52px; border-radius: var(--r-md);
+  background: var(--accent); color: var(--on-accent); display: grid; place-items: center;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .35), var(--shadow-float); transition: background-color .1s, transform .1s; pointer-events: none; }
+.yt-play svg { width: 28px; height: 28px; margin-left: 2px; }
+.yt-trigger:hover .yt-play, .yt-link:hover .yt-play { background: var(--field-lo); transform: translate(-50%, -50%) scale(1.04); }
+.yt-trigger:active .yt-play, .yt-link:active .yt-play { transform: translate(-50%, -50%) scale(.98); }
+.yt-embed { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: var(--r-md); display: block; background: var(--win); }
+.yt-caption { margin-top: 10px; font-size: var(--fs-sm); color: var(--muted); }
+
 /* ------------------------------------------------------------ Tables */
 .table-card { background: var(--surface); border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--line); overflow-x: auto; max-width: none; }
 table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); line-height: 1.45; }
@@ -554,8 +571,9 @@ pre .err, pre .tok-err { color: var(--code-bad); }
   font-size: var(--fs-md); letter-spacing: 0; transform: translateY(-3px); }
 .doc-sec p, .doc-sec ul, .doc-sec ol, .doc-sec blockquote { margin-top: 14px; max-width: calc(var(--measure) + 40px); }
 .doc-sec .code, .doc-sec .table-card { margin-top: 16px; }
-.doc-sec .rows, .doc-sec .note, .doc-sec .split, .doc-sec .btn-row, .doc-sec blockquote { margin-top: 22px; }
-.doc-sec .rows + *, .doc-sec .split + *, .doc-sec blockquote + * { margin-top: 22px; }
+.doc-sec .rows, .doc-sec .note, .doc-sec .split, .doc-sec .btn-row, .doc-sec blockquote, .doc-sec .yt-video { margin-top: 22px; }
+.doc-sec .rows + *, .doc-sec .split + *, .doc-sec blockquote + *, .doc-sec .yt-video + * { margin-top: 22px; }
+.doc-body--wide .yt-video { max-width: 860px; }
 .doc-sec .note > :first-child, .doc-sec > .btn-row:first-child { margin-top: 0; }
 .doc-sec li + li { margin-top: 8px; }
 .doc-sec ul, .doc-sec ol { padding-left: 1.2em; }
@@ -652,6 +670,7 @@ blockquote { padding: 2px 0 2px 20px; border-left: 3px solid var(--accent); font
 .video h2 { font-size: var(--fs-xl); letter-spacing: -.02em; }
 .video .video-text > p { margin-top: 10px; font-size: var(--fs-sm); line-height: 1.55; }
 .video .media video { aspect-ratio: 16 / 9; }
+.video .yt-video { margin-top: 0; max-width: none; }
 
 /* ------------------------------------------------------------ The generated metamodel reference (/reference) */
 main.reference { max-width: 1160px; padding: 40px var(--pad) 96px; }
@@ -707,6 +726,8 @@ main.reference .reference-breadcrumb { font-family: var(--body); font-size: var(
   .release { grid-template-columns: 220px minmax(0, 1fr); column-gap: 48px; }
   .videos { max-width: 1640px; }
   .video { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); column-gap: 64px; }
+  .yt-video { max-width: 1180px; }
+  .video .yt-video { max-width: none; }
   main.reference { max-width: 1480px; }
 }
 
@@ -837,6 +858,8 @@ main.reference .reference-breadcrumb { font-family: var(--body); font-size: var(
   .linkrow { gap: 0 20px; }
   .linkrow a, .milestone-head a { min-height: 44px; display: inline-flex; align-items: center; }
   .next .btn { flex: 1 1 auto; }
+  .yt-play { width: 64px; height: 46px; }
+  .yt-play svg { width: 24px; height: 24px; }
 
   /* prose tables read as stacked entries, each cell under its column's heading
      (site.js copies the headings into data-th; without it the table scrolls sideways in its card) */

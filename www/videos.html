@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Videos: MetaObjects</title>
-  <meta name="description" content="Watch the MetaObjects 1.4.0 video series: the introduction, plus getting started, assessing your repo, adopting an existing app, drift detection, browser screens, deploy models, guarded APIs and audit trails, safe migrations, and opt-in call timers.">
+  <meta name="description" content="Watch the MetaObjects 1.4.0 video series: MetaObjects in two minutes, the introduction, getting started, assessing your repo, adopting an existing app, drift detection, browser screens, deploy models, guarded APIs and audit trails, safe migrations, and opt-in call timers.">
   <meta name="theme-color" content="#3A5788">
   <link rel="icon" href="/images/mo-icon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/images/mo-mark.svg" type="image/svg+xml" sizes="any">
@@ -16,7 +16,7 @@
   <script src="/site.js" defer></script>
 
   <meta property="og:title" content="MetaObjects — Video series">
-  <meta property="og:description" content="The 1.4.0 series: the introduction plus getting started, assessing your repo, adopting an existing app, drift detection, browser screens, deploy models, guarded APIs and audit trails, safe migrations, and opt-in call timers.">
+  <meta property="og:description" content="The 1.4.0 series: MetaObjects in two minutes, the introduction, getting started, assessing your repo, adopting an existing app, drift detection, browser screens, deploy models, guarded APIs and audit trails, safe migrations, and opt-in call timers.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://metaobjects.dev/videos.html">
   <meta property="og:image" content="https://metaobjects.dev/images/mo-og.png">
@@ -64,7 +64,7 @@
     <div class="page-head">
       <p class="crumbs">The video series</p>
       <h1>Videos</h1>
-      <p class="page-lede">Start with the introduction for the whole idea, then the short feature videos. Each one shows a single capability end to end, from one model.</p>
+      <p class="page-lede">Start with the two-minute overview or the introduction for the whole idea, then the short feature videos. Each one shows a single capability end to end, from one model.</p>
     </div>
   </div>
 
@@ -72,6 +72,7 @@
     <details class="toc" open>
       <summary>On this page <span class="now"></span></summary>
       <ol>
+        <li><a href="#in-2-minutes">MetaObjects in two minutes</a></li>
         <li><a href="#introduction">Introduction</a></li>
         <li><a href="#getting-started">Getting started</a></li>
         <li><a href="#assess-repo">Assessing your repo</a></li>
@@ -86,26 +87,45 @@
     </details>
 
     <div class="doc-body videos">
+      <!-- MetaObjects in 2 Minutes -->
+      <section class="doc-sec video" id="in-2-minutes">
+        <div class="video-text">
+          <h2>MetaObjects in two minutes</h2>
+          <p>
+            Why coding agents drift across layers, how one typed model generates your database, API, UI, and prompts, and how the build fails when anything falls out of step — in two minutes.
+          </p>
+        </div>
+        <figure class="yt-video">
+          <div class="yt-frame" data-yt-id="TPRWAHB5fT8" data-yt-title="MetaObjects in 2 Minutes">
+            <a class="yt-link" href="https://www.youtube.com/watch?v=TPRWAHB5fT8" aria-label="Play video: MetaObjects in 2 Minutes">
+              <img class="yt-poster" src="/video/in-2-minutes-cover.webp" alt="MetaObjects in 2 Minutes" width="1280" height="720" decoding="async">
+              <span class="yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              </span>
+            </a>
+          </div>
+          <figcaption class="yt-caption">Playing loads the video from YouTube.</figcaption>
+        </figure>
+      </section>
+
       <!-- Introduction -->
       <section class="doc-sec video" id="introduction">
         <div class="video-text">
           <h2>Introduction</h2>
           <p>
-            The problem MetaObjects solves, what it actually is, and how the codegen and runtime halves work together — about six and a half minutes. <a href="/video-files.html#video-02">Complete files and commands</a>
+            The problem MetaObjects solves, what it actually is, and how the codegen and runtime halves work together — about seven minutes. <a href="/video-files.html#video-02">Complete files and commands</a>
           </p>
         </div>
-        <figure class="media">
-          <video controls preload="metadata" playsinline
-                 poster="/video/introduction-poster.png"
-                 width="1280" height="720"
-                 aria-label="Introduction to MetaObjects: one model your database, API, UI, and AI all share.">
-            <!-- mp4 served from metaobjects.com (Cloudflare): the GitHub Pages deploy
-                 backend rejects large mp4s. Poster + captions stay same-origin so
-                 the <track> needs no CORS. -->
-            <source src="https://metaobjects.com/video/introduction.mp4" type="video/mp4">
-            <track kind="captions" src="/video/introduction.vtt" srclang="en" label="English">
-            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/introduction.mp4">download the introduction</a>.
-          </video>
+        <figure class="yt-video">
+          <div class="yt-frame" data-yt-id="aNtngt1YG5w" data-yt-title="Introduction to MetaObjects">
+            <a class="yt-link" href="https://www.youtube.com/watch?v=aNtngt1YG5w" aria-label="Play video: Introduction to MetaObjects">
+              <img class="yt-poster" src="/video/introduction-cover.webp" alt="Introduction to MetaObjects" width="1280" height="720" loading="lazy" decoding="async">
+              <span class="yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              </span>
+            </a>
+          </div>
+          <figcaption class="yt-caption">Playing loads the video from YouTube.</figcaption>
         </figure>
       </section>
 
@@ -117,15 +137,16 @@
             Watch Claude Code build a working task tracker on MetaObjects: one model becomes the database, validation, and a CRUD API, and drift fails the build instead of shipping. <a href="/video-files.html#video-03">Complete files and commands</a>
           </p>
         </div>
-        <figure class="media">
-          <video controls preload="metadata" playsinline
-                 poster="/video/getting-started-poster.png"
-                 width="1280" height="720"
-                 aria-label="Getting started: Claude Code builds a task tracker on MetaObjects from a single model.">
-            <source src="https://metaobjects.com/video/getting-started.mp4" type="video/mp4">
-            <track kind="captions" src="/video/getting-started.vtt" srclang="en" label="English">
-            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/getting-started.mp4">download the getting-started video</a>.
-          </video>
+        <figure class="yt-video">
+          <div class="yt-frame" data-yt-id="T4UR-BzDbfI" data-yt-title="Getting Started with MetaObjects">
+            <a class="yt-link" href="https://www.youtube.com/watch?v=T4UR-BzDbfI" aria-label="Play video: Getting Started with MetaObjects">
+              <img class="yt-poster" src="/video/getting-started-cover.webp" alt="Getting Started with MetaObjects" width="1280" height="720" loading="lazy" decoding="async">
+              <span class="yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              </span>
+            </a>
+          </div>
+          <figcaption class="yt-caption">Playing loads the video from YouTube.</figcaption>
         </figure>
       </section>
 
@@ -137,15 +158,16 @@
             Before you adopt anything: paste one message into your coding agent and it runs a read-only fit assessment against your repo, including a drift ledger mined from your own git history. Nothing installed, nothing edited. <a href="/#assess">Try it on your repo</a>
           </p>
         </div>
-        <figure class="media">
-          <video controls preload="metadata" playsinline
-                 poster="/video/assess-repo-poster.png"
-                 width="1280" height="720"
-                 aria-label="Assess your repo: a coding agent runs the read-only MetaObjects fit assessment and finds git-verified drift incidents.">
-            <source src="https://metaobjects.com/video/assess-repo.mp4" type="video/mp4">
-            <track kind="captions" src="/video/assess-repo.vtt" srclang="en" label="English">
-            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/assess-repo.mp4">download the assess-your-repo video</a>.
-          </video>
+        <figure class="yt-video">
+          <div class="yt-frame" data-yt-id="DJIVTnYRw2M" data-yt-title="Assess Your Repo with MetaObjects">
+            <a class="yt-link" href="https://www.youtube.com/watch?v=DJIVTnYRw2M" aria-label="Play video: Assess Your Repo with MetaObjects">
+              <img class="yt-poster" src="/video/assess-repo-cover.webp" alt="Assess Your Repo with MetaObjects" width="1280" height="720" loading="lazy" decoding="async">
+              <span class="yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              </span>
+            </a>
+          </div>
+          <figcaption class="yt-caption">Playing loads the video from YouTube.</figcaption>
         </figure>
       </section>
 
@@ -157,15 +179,16 @@
             Point MetaObjects at one table of a real app, get typed code for it, and leave the rest untouched. <a href="#assess-repo">Run the fit assessment first</a> to see which table to start with.
           </p>
         </div>
-        <figure class="media">
-          <video controls preload="metadata" playsinline
-                 poster="/video/adopt-existing-poster.png"
-                 width="1280" height="720"
-                 aria-label="Adopt an existing app: describe one existing table in metadata and generate typed code without a rewrite.">
-            <source src="https://metaobjects.com/video/adopt-existing.mp4" type="video/mp4">
-            <track kind="captions" src="/video/adopt-existing.vtt" srclang="en" label="English">
-            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/adopt-existing.mp4">download the adopt-existing video</a>.
-          </video>
+        <figure class="yt-video">
+          <div class="yt-frame" data-yt-id="iYGyolFVpA8" data-yt-title="Adopt MetaObjects in an Existing App">
+            <a class="yt-link" href="https://www.youtube.com/watch?v=iYGyolFVpA8" aria-label="Play video: Adopt MetaObjects in an Existing App">
+              <img class="yt-poster" src="/video/adopt-existing-cover.webp" alt="Adopt MetaObjects in an Existing App" width="1280" height="720" loading="lazy" decoding="async">
+              <span class="yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              </span>
+            </a>
+          </div>
+          <figcaption class="yt-caption">Playing loads the video from YouTube.</figcaption>
         </figure>
       </section>
 
@@ -177,15 +200,16 @@
             <code>meta verify</code> checks your generated code, your prompts, and your database schema against the model, and drift in any of them fails the build. It also checks your declared requirements: a claim nothing implements warns, and one whose implementation is gone fails. <a href="/video-files.html#video-06">Complete files and commands</a>
           </p>
         </div>
-        <figure class="media">
-          <video controls preload="metadata" playsinline
-                 poster="/video/drift-detection-poster.png"
-                 width="1280" height="720"
-                 aria-label="Drift detection: meta verify checks generated code, prompts, schema, and declared requirements against one model. Drift fails the build; an unimplemented claim warns.">
-            <source src="https://metaobjects.com/video/drift-detection.mp4" type="video/mp4">
-            <track kind="captions" src="/video/drift-detection.vtt" srclang="en" label="English">
-            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/drift-detection.mp4">download the drift-detection video</a>.
-          </video>
+        <figure class="yt-video">
+          <div class="yt-frame" data-yt-id="cL5oT_hH9vo" data-yt-title="Drift Detection with MetaObjects">
+            <a class="yt-link" href="https://www.youtube.com/watch?v=cL5oT_hH9vo" aria-label="Play video: Drift Detection with MetaObjects">
+              <img class="yt-poster" src="/video/drift-detection-cover.webp" alt="Drift Detection with MetaObjects" width="1280" height="720" loading="lazy" decoding="async">
+              <span class="yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              </span>
+            </a>
+          </div>
+          <figcaption class="yt-caption">Playing loads the video from YouTube.</figcaption>
         </figure>
       </section>
 
@@ -198,15 +222,16 @@
             The list, the edit form, and the record page — one model (<code>group.views</code>, <code>place.page</code>, <code>@opens</code>) drives all three, either generated as React and TanStack code you own or rendered live from <code>GET /_meta</code> across all six languages with zero UI codegen. <a href="/video-files.html#video-07">Complete files and commands</a>
           </p>
         </div>
-        <figure class="media">
-          <video controls preload="metadata" playsinline
-                 poster="/video/browser-screens-poster.png"
-                 width="1280" height="720"
-                 aria-label="Full browser screens from one model: a list, an edit form, and a record page, generated as React code or rendered live from the model with no UI codegen.">
-            <source src="https://metaobjects.com/video/browser-screens.mp4" type="video/mp4">
-            <track kind="captions" src="/video/browser-screens.vtt" srclang="en" label="English">
-            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/browser-screens.mp4">download the browser-screens video</a>.
-          </video>
+        <figure class="yt-video">
+          <div class="yt-frame" data-yt-id="_onnIiq0xEI" data-yt-title="Browser Screens from One Model">
+            <a class="yt-link" href="https://www.youtube.com/watch?v=_onnIiq0xEI" aria-label="Play video: Browser Screens from One Model">
+              <img class="yt-poster" src="/video/browser-screens-cover.webp" alt="Browser Screens from One Model" width="1280" height="720" loading="lazy" decoding="async">
+              <span class="yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              </span>
+            </a>
+          </div>
+          <figcaption class="yt-caption">Playing loads the video from YouTube.</figcaption>
         </figure>
       </section>
 
@@ -258,15 +283,16 @@
             Renaming a live column never wipes data: MetaObjects refuses a forgotten rename, <code>@renamedFrom</code> carries the old name through the migration, seed rows in <code>rows/</code> ship fixed or <code>once: true</code>, <code>meta migrate status</code> is read-only, and when the model declares its database roles, <code>meta verify --db</code> checks Postgres roles and grants against the model. <a href="/video-files.html#video-09">Complete files and commands</a>
           </p>
         </div>
-        <figure class="media">
-          <video controls preload="metadata" playsinline
-                 poster="/video/safe-migrations-poster.png"
-                 width="1280" height="720"
-                 aria-label="Zero-data-loss renames, seed rows, and safe migrations: rename refusals, data-preserving column renames, managed seed rows, read-only migration status, and checks for declared database roles and grants.">
-            <source src="https://metaobjects.com/video/safe-migrations.mp4" type="video/mp4">
-            <track kind="captions" src="/video/safe-migrations.vtt" srclang="en" label="English">
-            Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/safe-migrations.mp4">download the safe-migrations video</a>.
-          </video>
+        <figure class="yt-video">
+          <div class="yt-frame" data-yt-id="JG3oNLOpznw" data-yt-title="Safe Migrations with MetaObjects">
+            <a class="yt-link" href="https://www.youtube.com/watch?v=JG3oNLOpznw" aria-label="Play video: Safe Migrations with MetaObjects">
+              <img class="yt-poster" src="/video/safe-migrations-cover.webp" alt="Safe Migrations with MetaObjects" width="1280" height="720" loading="lazy" decoding="async">
+              <span class="yt-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              </span>
+            </a>
+          </div>
+          <figcaption class="yt-caption">Playing loads the video from YouTube.</figcaption>
         </figure>
       </section>
 
