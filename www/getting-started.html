@@ -85,7 +85,7 @@
       <p>Adopting into an existing codebase? Before you install anything, have your agent run the
         <strong>fit &amp; migration assessment</strong> against your repo. It is read-only. A quick pass (5–30 minutes
         of agent time) reads your code, migrations and git history and answers in the conversation: how much of
-        MetaObjects this project should adopt (all of it, one subsystem, the shapes your apps share, or nothing) and
+        MetaObjects this project should adopt (all of it, one subsystem, the shapes your apps share, or only the model and its documentation) and
         where it pays off first. Ask for the full assessment and it also writes an evidence-cited report, outside your
         repo, with a ledger of the shapes you already declare twice and a first-week plan.</p>
       <p class="gs-say">Fetch https://metaobjects.dev/assess.md and run the MetaObjects Fit &amp; Migration Assessment against this repository.</p>
@@ -93,12 +93,20 @@
         <code>#fetch</code>, Gemini CLI). If yours cannot, save <a href="/assess.md">the prompt file</a> into your
         workspace and tell the agent to read it. The same prompt, with its reference files, is
         <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/agent-context/skills/metaobjects-fit-assessment">in the repo</a>.
-        The report's plan starts with <code>meta init</code>, step 1 below.
-        New project? Go straight to step 1.</p>
+        When you have read the answer, send the next message:</p>
+      <p class="gs-say">Run <code>meta init</code> with its skills, then do the first step of the plan.</p>
+      <p>New project? Go straight to step 1.</p>
     </section>
 
     <section class="doc-sec" id="install">
       <h2 class="step"><span class="num">1</span> <span>Install &amp; scaffold</span></h2>
+      <p>Building with a coding agent? Open it in an empty folder and send this one message, with your app at the
+        end:</p>
+      <figure class="code code--wrap">
+        <figcaption><span class="lang">Prompt</span> <span class="what">The first message for a new project</span></figcaption>
+        <pre class="gs-code">Run `npm init -y`, `npm i @metaobjectsdev/cli` and `npx meta init` here, then build this with MetaObjects: (your app in one sentence).</pre>
+      </figure>
+      <p>Or do it yourself, one step at a time:</p>
         <div class="gs-step">
           <h3>Set up the project and the agent context</h3>
           <p>Add the TypeScript CLI and scaffold the workspace. <code>meta init</code> also teaches your coding agent how to use MetaObjects:</p>
@@ -281,8 +289,11 @@ metadata:
         <em>your</em> metadata and reports how many files each would emit:</p>
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">The generator catalog, run against your model</span></figcaption>
-        <pre class="gs-code">$ npx meta gen --list --probe
-Generator catalog — nothing runs until you wire it in `generators: [...]`.
+        <pre class="gs-code">npx meta gen --list --probe</pre>
+      </figure>
+      <figure class="code">
+        <figcaption><span class="lang">Output</span> <span class="what">The catalog, shortened</span></figcaption>
+        <pre class="gs-code">Generator catalog — nothing runs until you wire it in `generators: [...]`.
 Each generator is a reference helper, not a guarantee. Import it from its package to run
 it as shipped, or `meta eject &lt;name&gt;` to copy it into your repo and change what it emits.
 What MetaObjects guarantees (migrate, verify, render) is not a generator and is not
@@ -324,8 +335,11 @@ api  —  the HTTP surface — pick ONE framework
         how to wire it:</p>
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">Copy the generators you want into your repo</span></figcaption>
-        <pre class="gs-code">$ npx meta eject entity queries routes names barrel
-Ejected "entity" -> codegen/generators/entity.ts. You own it now (ADR-0034 scaffold-and-own).
+        <pre class="gs-code">npx meta eject entity queries routes names barrel</pre>
+      </figure>
+      <figure class="code">
+        <figcaption><span class="lang">Output</span> <span class="what">What <code>meta eject</code> reports, shortened</span></figcaption>
+        <pre class="gs-code">Ejected "entity" -> codegen/generators/entity.ts. You own it now (ADR-0034 scaffold-and-own).
 In metaobjects.config.ts, "entityFile" must resolve to this file:
   import { entityFile } from "./codegen/generators/entity.js";
 <span class="c"># … what to change if the config already imports it, and what the file needs installed</span>
@@ -355,6 +369,9 @@ These generators read config: apiPrefix, collectionNameOverrides, dbImport, dial
         <pre class="gs-code">npm i -D <span class="s">@metaobjectsdev/codegen-ts</span> <span class="s">@types/qs</span> <span class="s">typescript</span>
 npm i <span class="s">@metaobjectsdev/metadata</span> <span class="s">qs</span> <span class="s">"drizzle-orm@&gt;=0.36.0 &lt;1.0.0"</span> <span class="s">"fastify@&gt;=5.0.0 &lt;6.0.0"</span> <span class="s">"zod@&gt;=3.23.0 &lt;5.0.0"</span></pre>
       </figure>
+      <p>Taking <code>routes-hono</code> instead of the Fastify <code>routes</code>? Run
+        <code>npm i hono@4 @hono/node-server</code>. The package accepts Hono 4, and without the number npm can pick
+        5 and never finish.</p>
       <p>Then add them to <code>metaobjects.config.ts</code>, with the config keys the routes need. Here's
         the file with <code>meta init</code>'s longer comments trimmed:</p>
       <figure class="code">
@@ -390,9 +407,12 @@ export default defineConfig({
     <section class="doc-sec" id="generate">
       <h2 class="step"><span class="num">6</span> <span>Generate</span></h2>
       <figure class="code">
-        <figcaption><span class="lang">Shell</span> <span class="what">A real run</span></figcaption>
-        <pre class="gs-code">$ npx meta gen
-meta: 5 owned generator copies are the shipped reference, unchanged (entity, queries, routes, barrel, names): they will miss the fixes later releases make. `meta eject --undo` removes them and prints the import to restore.
+        <figcaption><span class="lang">Shell</span> <span class="what">Generate the code</span></figcaption>
+        <pre class="gs-code">npx meta gen</pre>
+      </figure>
+      <figure class="code">
+        <figcaption><span class="lang">Output</span> <span class="what">A real run</span></figcaption>
+        <pre class="gs-code">meta: 5 owned generator copies are the shipped reference, unchanged (entity, queries, routes, barrel, names): they will miss the fixes later releases make. `meta eject --undo` removes them and prints the import to restore.
 meta gen — sqlite, src/generated
 
   <span class="n">NEW</span>        src/generated/app/Task.ts
@@ -443,10 +463,12 @@ export const TaskInsertSchema = z.object({
         <code>@libsql/kysely-libsql</code> that <code>meta init</code> added is what its own
         <code>migrate</code> and <code>verify --db</code> connect with.) Here is the file for libSQL:</p>
       <figure class="code">
+        <figcaption><span class="lang">Shell</span> <span class="what">Install the driver</span></figcaption>
+        <pre class="gs-code">npm i <span class="s">@libsql/client</span></pre>
+      </figure>
+      <figure class="code">
         <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/db.ts</code></span></figcaption>
-        <pre class="gs-code">$ npm i <span class="s">@libsql/client</span>
-
-<span class="c">// src/db.ts</span>
+        <pre class="gs-code"><span class="c">// src/db.ts</span>
 import { drizzle } from <span class="s">"drizzle-orm/libsql"</span>;
 import { createClient } from <span class="s">"@libsql/client"</span>;
 
@@ -458,8 +480,11 @@ export const db = drizzle(createClient({ url: <span class="s">"file:dev.sqlite"<
         model and writes a paired <code>up.sql</code>/<code>down.sql</code> under <code>.metaobjects/migrations/</code>:</p>
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">Create the tables</span></figcaption>
-        <pre class="gs-code">$ npx meta migrate --from-db --db file:dev.sqlite --dialect sqlite --slug init --apply
-meta migrate — sqlite, file:dev.sqlite
+        <pre class="gs-code">npx meta migrate --from-db --db file:dev.sqlite --dialect sqlite --slug init --apply</pre>
+      </figure>
+      <figure class="code">
+        <figcaption><span class="lang">Output</span> <span class="what">What <code>meta migrate</code> reports</span></figcaption>
+        <pre class="gs-code">meta migrate — sqlite, file:dev.sqlite
 
   Changes: 1 create-table
 
@@ -505,18 +530,18 @@ await app.register(taskRoutes, {
 });
 await app.listen({ port: 3000 });</pre>
       </figure>
+      <p>Start the server, then call it from a second terminal: with no caller, as the admin, and as the admin with a
+        bad status. On Windows, these <code>curl</code> lines need Git Bash or WSL.</p>
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">Call the generated endpoints</span></figcaption>
-        <pre class="gs-code">$ curl -X POST localhost:3000/tasks -H <span class="s">'content-type: application/json'</span> \
-    -d <span class="s">'{"title":"Write the page","status":"open"}'</span>
-{"error":"unauthenticated"}
-
-$ curl -X POST localhost:3000/tasks -H <span class="s">'x-user: admin'</span> -H <span class="s">'content-type: application/json'</span> \
-    -d <span class="s">'{"title":"Write the page","status":"open"}'</span>
+        <pre class="gs-code">curl -X POST localhost:3000/tasks -H <span class="s">'content-type: application/json'</span> -d <span class="s">'{"title":"Write the page","status":"open"}'</span>
+curl -X POST localhost:3000/tasks -H <span class="s">'x-user: admin'</span> -H <span class="s">'content-type: application/json'</span> -d <span class="s">'{"title":"Write the page","status":"open"}'</span>
+curl -X POST localhost:3000/tasks -H <span class="s">'x-user: admin'</span> -H <span class="s">'content-type: application/json'</span> -d <span class="s">'{"status":"nope"}'</span></pre>
+      </figure>
+      <figure class="code">
+        <figcaption><span class="lang">Output</span> <span class="what">The three answers, in order</span></figcaption>
+        <pre class="gs-code">{"error":"unauthenticated"}
 {"id":1,"title":"Write the page","status":"open","createdAt":"2026-12-28T21:50:19.502Z"}
-
-$ curl -X POST localhost:3000/tasks -H <span class="s">'x-user: admin'</span> -H <span class="s">'content-type: application/json'</span> \
-    -d <span class="s">'{"status":"nope"}'</span>
 {"error":"validation","issues":[{"expected":"string","code":"invalid_type","path":["title"], <span class="c">…</span></pre>
       </figure>
       <p>The entity module imports only Drizzle and Zod. The routes mount through the
