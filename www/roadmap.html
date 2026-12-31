@@ -87,6 +87,7 @@
         </li>
         <li><a href="#next">Next</a>
           <ol>
+            <li><a href="#six-languages">Every feature in all six languages</a></li>
             <li><a href="#milestone-1-4-x">1.4.x</a></li>
             <li><a href="#milestone-1-5">1.5 (planned)</a></li>
           </ol>
@@ -253,6 +254,24 @@
         work is grouped under <code>1.5</code>. Planned items carry no date and no promise; track
         live status on GitHub.
       </p>
+
+      <section class="milestone" id="six-languages">
+        <header class="milestone-head">
+          <div class="release-card-head">
+            <h3>Every feature in all six languages</h3>
+            <span class="status status-planned">Fixing now</span>
+          </div>
+        </header>
+        <p>We checked every feature in every language and found nine that our pages promised everywhere and that were missing in at least one. These come first.</p>
+        <div class="note planned-card">
+          <ul>
+            <li><strong>No feature can go missing unnoticed:</strong> one list says what works in each language, and "works" counts only when a test ran in that language. A change or a release with a gap nobody wrote down is stopped. If you ask for something your language does not have, you get a clear message. The page of language differences is made from the same list.</li>
+            <li><strong>What is already built comes out first:</strong> names as constants in Rust, and the names of permissions, states and error codes as constants in Python, Java and Kotlin.</li>
+            <li><strong>The missing pieces:</strong> search and several sort orders in Python, several kinds of record in one table and links with a two-part key in Kotlin, database call timers in C# and Python, libraries switched on with one setting in Java, Kotlin and C#, your own text templates in Kotlin and Rust, and shared models checked from a package in C# and Rust.</li>
+            <li><strong>The larger ones, language by language, Rust first:</strong> keeping each customer's data apart, permission checks on a single record, steps with rules, and a written history of changes. TypeScript has these today, and Rust has the steps.</li>
+          </ul>
+        </div>
+      </section>
 
       <section class="milestone" id="milestone-1-4-x">
         <header class="milestone-head">

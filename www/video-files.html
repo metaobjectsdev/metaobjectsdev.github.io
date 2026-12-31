@@ -185,10 +185,15 @@ pip install "metaobjects[pydantic]" fastapi uvicorn</pre>
         <h3>What you should see</h3>
         <figure class="code" data-kind="output">
           <figcaption><span class="lang">Output</span> <span class="what">Expected results</span></figcaption>
-          <pre class="gs-code">npx meta verify --templates                                   # exits 0, 1 template clean
-npx meta migrate ... --slug init --apply                      # creates programs and subscribers tables
-npx meta verify --codegen --templates --db file:subscribers.db # exits 0, templates and live DB clean</pre>
+          <pre class="gs-code">npx meta verify --templates
+npx meta migrate ... --slug init --apply
+npx meta verify --codegen --templates --db file:subscribers.db</pre>
         </figure>
+        <ul>
+          <li><code>npx meta verify --templates</code>: exits 0, 1 template clean</li>
+          <li><code>npx meta migrate ... --slug init --apply</code>: creates programs and subscribers tables</li>
+          <li><code>npx meta verify --codegen --templates --db file:subscribers.db</code>: exits 0, templates and live DB clean</li>
+        </ul>
       </section>
 
       <!-- ================================================================ Video 03 -->
