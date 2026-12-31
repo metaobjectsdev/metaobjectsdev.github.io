@@ -366,7 +366,7 @@ These generators read config: apiPrefix, collectionNameOverrides, dbImport, dial
         with the compiler for the typecheck in step 7:</p>
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">Install what the generators import</span></figcaption>
-        <pre class="gs-code">npm i -D <span class="s">@metaobjectsdev/codegen-ts</span> <span class="s">@types/qs</span> <span class="s">typescript</span>
+        <pre class="gs-code">npm i -D <span class="s">@metaobjectsdev/codegen-ts</span> <span class="s">@types/qs</span> <span class="s">typescript</span> <span class="s">tsx</span>
 npm i <span class="s">@metaobjectsdev/metadata</span> <span class="s">qs</span> <span class="s">"drizzle-orm@&gt;=0.36.0 &lt;1.0.0"</span> <span class="s">"fastify@&gt;=5.0.0 &lt;6.0.0"</span> <span class="s">"zod@&gt;=3.23.0 &lt;5.0.0"</span></pre>
       </figure>
       <p>Taking <code>routes-hono</code> instead of the Fastify <code>routes</code>? Run
@@ -511,7 +511,7 @@ npx tsc --noEmit</pre>
         requires <code>getActor</code> and a <code>policy</code> when you register it:</p>
       <figure class="code">
         <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/server.ts</code></span></figcaption>
-        <pre class="gs-code"><span class="c">// src/server.ts — run it with: npx tsx src/server.ts (npx fetches tsx on first use)</span>
+        <pre class="gs-code"><span class="c">// src/server.ts — run it with: npx tsx src/server.ts</span>
 import Fastify, { type FastifyRequest } from <span class="s">"fastify"</span>;
 import { taskRoutes, type TaskPermission } from <span class="s">"./generated/app/Task.routes.js"</span>;
 
@@ -561,12 +561,15 @@ curl -X POST localhost:3000/tasks -H <span class="s">'x-user: admin'</span> -H <
     <section class="doc-sec" id="sync">
       <h2 class="step"><span class="num">9</span> <span>Keep it in sync</span></h2>
       <p>As the model evolves, <code>meta verify</code> fails the build the moment generated code, the
-        database schema, or a prompt template drifts from it:</p>
+        database schema, or a prompt template drifts from it. The plain command checks the generated
+        code, the templates and the requirements. <code>--codegen</code> runs the generated-code check on
+        its own; <code>--db file:dev.sqlite</code> compares the live database schema, which the plain
+        run never touches:</p>
       <figure class="code">
         <figcaption><span class="lang">Shell</span> <span class="what">The checks</span></figcaption>
-        <pre class="gs-code">npx meta verify                         <span class="c"># the default: generated code, templates and requirements</span>
-npx meta verify --codegen               <span class="c"># generated code vs the model, on its own</span>
-npx meta verify --db file:dev.sqlite    <span class="c"># live database schema vs the model (never part of the default)</span></pre>
+        <pre class="gs-code">npx meta verify
+npx meta verify --codegen
+npx meta verify --db file:dev.sqlite</pre>
       </figure>
       <p><a href="/checks.html">What fails the build</a> lists every check, the command that runs it and what you see
         when it fails.</p>
