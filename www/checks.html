@@ -148,11 +148,17 @@
         </p>
         <figure class="code">
           <figcaption><b class="lang">Shell</b><span class="what">The checks, in a TypeScript project</span></figcaption>
-          <pre class="example-code"><code>npx meta verify                         <span class="comment"># the default: generated code, templates and requirements</span>
-npx meta verify --codegen               <span class="comment"># generated code vs the model, on its own</span>
-npx meta verify --db file:dev.sqlite    <span class="comment"># live database schema vs the model</span>
-npx meta verify --deps                  <span class="comment"># a shared model vs its publisher</span></code></pre>
+          <pre class="example-code"><code>npx meta verify
+npx meta verify --codegen
+npx meta verify --db file:dev.sqlite
+npx meta verify --deps</code></pre>
         </figure>
+        <ul>
+          <li><code>npx meta verify</code>: the default; checks generated code, templates and requirements</li>
+          <li><code>--codegen</code>: generated code vs the model, on its own</li>
+          <li><code>--db file:dev.sqlite</code>: live database schema vs the model</li>
+          <li><code>--deps</code>: a shared model vs its publisher</li>
+        </ul>
       </section>
 
       <section class="doc-sec" id="details">
