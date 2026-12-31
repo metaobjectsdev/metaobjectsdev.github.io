@@ -55,9 +55,6 @@ packaged ones. What 1.4.0 scaffolds around that flow:
 - The install line `meta eject` prints no longer includes `typescript`; the page's own install
   block adds it, because the typecheck step needs it.
 
-`www/video/getting-started.vtt` captions a recording made before 1.0.4, when
-`init` still scaffolded the generators; `www/videos.html` says so beside it.
-
 ## Editing the `pre.gs-code` blocks
 
 `www/getting-started.html` hand-writes its syntax highlighting with `<span class="c">`

@@ -162,6 +162,38 @@
     mark();
   }
 
+  /* ---- click-to-play YouTube embeds: upgrade each fallback link into a real <button>
+     and insert the youtube-nocookie iframe only when the visitor presses play ---- */
+  $$(".yt-frame[data-yt-id]").forEach((frame) => {
+    if (frame.dataset.ytReady) return;
+    frame.dataset.ytReady = "1";
+
+    const id = frame.dataset.ytId;
+    const title = frame.dataset.ytTitle || "Video";
+    const link = $("a.yt-link", frame);
+    if (!id || !link) return;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "yt-trigger";
+    button.setAttribute("aria-label", `Play video: ${title}`);
+    button.append(...link.childNodes);
+    link.replaceWith(button);
+
+    button.addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.className = "yt-embed";
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1`;
+      iframe.title = title;
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.setAttribute("allowfullscreen", "");
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.replaceChildren(iframe);
+      iframe.focus();
+    }, { once: true });
+  });
+
   /* ---- the workbench: one field traced from the model into each generated file ---- */
   const stage = $(".stage");
   if (stage) {
