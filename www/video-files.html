@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video files and commands | MetaObjects</title>
+  <meta name="description" content="Complete files and commands for MetaObjects 1.4.0 videos 02, 03, 06, 07 and 09, tested end to end in clean Node 22 containers.">
+  <meta name="theme-color" content="#3A5788">
+  <link rel="icon" href="/images/mo-icon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/images/mo-mark.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/images/mo-apple-touch-icon.png">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="/site.js" defer></script>
+
+  <meta property="og:title" content="Video files and commands | MetaObjects">
+  <meta property="og:description" content="Complete files and commands for MetaObjects 1.4.0 videos 02, 03, 06, 07 and 09, ready to copy and run.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://metaobjects.dev/video-files.html">
+  <meta property="og:image" content="https://metaobjects.dev/images/mo-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The MetaObjects M mark and wordmark">
+  <link rel="canonical" href="https://metaobjects.dev/video-files.html">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <div class="field">
+    <header class="site-header">
+      <a href="/" class="brand">
+        <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#fff"/><path d="M8 21V10l7 7 7-7v11" fill="none" stroke="#3A5788" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="brand-name">MetaObjects</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        Menu
+      </button>
+      <nav id="site-nav" aria-label="Site">
+        <a href="/getting-started.html" class="nav-link">Get started</a>
+        <a href="/checks.html" class="nav-link">What it checks</a>
+        <a href="/generators.html" class="nav-link">Generators</a>
+        <a href="/compare.html" class="nav-link">Compare</a>
+        <a href="/adopters.html" class="nav-link">Built with it</a>
+        <div class="nav-group">
+          <button class="nav-link nav-group-btn is-current" type="button" aria-expanded="false" aria-controls="nav-docs">Docs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="nav-menu" id="nav-docs">
+            <a href="/requirements.html" class="nav-link">Requirements</a>
+            <a href="/videos.html" class="nav-link">Videos</a>
+            <a href="/roadmap.html" class="nav-link">Roadmap</a>
+            <a href="/story.html" class="nav-link">Story</a>
+            <a href="/reference/" class="nav-link">Reference</a>
+            <a href="https://github.com/metaobjectsdev/metaobjects/tree/main/spec" class="nav-link">Spec</a>
+          </div>
+        </div>
+        <a href="https://github.com/metaobjectsdev/metaobjects" class="nav-link nav-icon" aria-label="GitHub">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </nav>
+    </header>
+
+    <div class="page-head">
+      <p class="crumbs">Video companion files</p>
+      <h1>Complete files and commands for the videos</h1>
+      <p class="page-lede">The video screens show parts of each file to keep slides readable. Copy the complete files below and run the commands in order in an empty folder with Node 22. Every block on this page is pinned to and verified against <code>@metaobjectsdev/*@1.4.0</code>.</p>
+    </div>
+  </div>
+
+  <main id="main" class="doc doc--index">
+    <details class="toc" open>
+      <summary>On this page <span class="now"></span></summary>
+      <ol>
+        <li><a href="#video-02">Video 02: Introduction</a></li>
+        <li><a href="#video-03">Video 03: Getting started</a></li>
+        <li><a href="#video-06">Video 06: Drift detection</a></li>
+        <li><a href="#video-07">Video 07: Full browser screens</a></li>
+        <li><a href="#video-09">Video 09: Safe migrations</a></li>
+      </ol>
+    </details>
+
+    <div class="doc-body">
+
+      <!-- ================================================================ Video 02 -->
+      <section class="doc-sec" id="video-02">
+        <h2>Video 02: Introduction to MetaObjects</h2>
+        <p>One <code>meta.subscribers.yaml</code> model defines entities, field validators, a currency view, a typed prompt payload, and a live SQLite database check across six languages. The video screen shows part of the YAML file; copy the complete files below. Tested with <code>@metaobjectsdev/cli@1.4.0</code> (and <code>metaobjects==1.4.0</code> for Python).</p>
+        <p class="note"><strong>What differs from the screen:</strong> The YAML file needs the top-level <code>metadata:</code> wrapper, the referenced <code>Program</code> entity, and <code>name:</code> on each validator. For Python, generated models import Pydantic and FastAPI, so install <code>pip install "metaobjects[pydantic]" fastapi uvicorn</code> rather than bare <code>pip install metaobjects</code>.</p>
+
+        <h3>Folder layout</h3>
+        <figure class="code" data-kind="tree">
+          <figcaption><span class="lang">Project tree</span> <span class="what">Files for Video 02</span></figcaption>
+          <pre class="gs-code">subscribers-demo/
+├── metaobjects/
+│   └── meta.subscribers.yaml
+└── prompts/
+    └── subscriber/
+        └── welcome.mustache</pre>
+        </figure>
+
+        <h3>1. Initialize the project</h3>
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Install MetaObjects 1.4.0 and scaffold</span></figcaption>
+          <pre class="gs-code">npm init -y
+npm i @metaobjectsdev/cli@1.4.0 @libsql/client
+npx meta init</pre>
+        </figure>
+
+        <h3>2. Complete files</h3>
+        <figure class="code" data-file="metaobjects/meta.subscribers.yaml">
+          <figcaption><span class="lang">YAML</span> <span class="what"><code>metaobjects/meta.subscribers.yaml</code></span></figcaption>
+          <pre class="gs-code">metadata:
+  package: app
+  children:
+    - object.entity:
+        name: Program
+        children:
+          - source.rdb: { table: programs }
+          - field.long: { name: id }
+          - identity.primary: { name: pk, fields: [id], generation: increment }
+    - object.entity:
+        name: Subscriber
+        children:
+          - source.rdb: { table: subscribers }
+          - field.long: { name: id }
+          - field.string:
+              name: email
+              required: true
+              maxLength: 200
+              children:
+                - validator.regex: { name: emailFmt, pattern: "^[^@]+@[^@]+$" }
+          - field.string:
+              name: firstName
+              children:
+                - validator.length: { name: firstNameLen, min: 1, max: 80 }
+          - field.currency:
+              name: monthlyFeeCents
+              currency: USD
+              children:
+                - view.currency: { name: display, locale: en-US }
+          - field.enum: { name: status, values: [ACTIVE, PENDING, CANCELLED] }
+          - field.long: { name: programId }
+          - identity.primary: { name: pk, fields: [id], generation: increment }
+          - identity.secondary: { name: byEmail, fields: [email] }
+          - identity.reference: { name: fkProgram, fields: [programId], references: Program }
+    - object.value:
+        name: WelcomePayload
+        children:
+          - field.string: { name: firstName }
+          - field.string: { name: email }
+          - field.enum: { name: status, values: [ACTIVE, PENDING, CANCELLED] }
+    - template.prompt:
+        name: welcomeNote
+        payloadRef: app::WelcomePayload
+        textRef: subscriber/welcome
+        format: xml</pre>
+        </figure>
+
+        <figure class="code" data-file="prompts/subscriber/welcome.mustache">
+          <figcaption><span class="lang">Mustache</span> <span class="what"><code>prompts/subscriber/welcome.mustache</code></span></figcaption>
+          <pre class="gs-code">&lt;welcome&gt;
+  &lt;to&gt;{{firstName}}&lt;/to&gt;
+  &lt;email&gt;{{email}}&lt;/email&gt;
+  &lt;status&gt;{{status}}&lt;/status&gt;
+&lt;/welcome&gt;</pre>
+        </figure>
+
+        <h3>3. Run the checks</h3>
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Verify templates, create the SQLite database, and verify all surfaces</span></figcaption>
+          <pre class="gs-code">npx meta verify --templates
+npx meta migrate --from-db --db file:subscribers.db --dialect sqlite --slug init --apply
+npx meta verify --codegen --templates --db file:subscribers.db</pre>
+        </figure>
+
+        <h3>Python install (for generated Python models and routes)</h3>
+        <p>In a Python 3.11+ virtual environment, install the <code>pydantic</code> extra with FastAPI and Uvicorn so generated Python code runs without missing-module errors (from <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/docs/ports/python.md"><code>docs/ports/python.md</code></a>):</p>
+        <figure class="code" data-kind="python-install">
+          <figcaption><span class="lang">Shell</span> <span class="what">Python 3.11+ install</span></figcaption>
+          <pre class="gs-code">python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install "metaobjects[pydantic]" fastapi uvicorn</pre>
+        </figure>
+
+        <h3>What you should see</h3>
+        <figure class="code" data-kind="output">
+          <figcaption><span class="lang">Output</span> <span class="what">Expected results</span></figcaption>
+          <pre class="gs-code">npx meta verify --templates                                   # exits 0, 1 template clean
+npx meta migrate ... --slug init --apply                      # creates programs and subscribers tables
+npx meta verify --codegen --templates --db file:subscribers.db # exits 0, templates and live DB clean</pre>
+        </figure>
+      </section>
+
+      <!-- ================================================================ Video 03 -->
+      <section class="doc-sec" id="video-03">
+        <h2>Video 03: Getting started — typed task tracker</h2>
+        <p>Scaffold a TypeScript workspace, model <code>Project</code> and <code>Task</code>, eject five generators, boot the guarded Fastify CRUD API with typed filters, and watch <code>meta verify</code> catch field-rename drift. The video screen shows parts of the setup because Claude Code wires the config, database, and server; copy the complete files below to run it by hand. Pinned to <code>@metaobjectsdev/*@1.4.0</code>.</p>
+        <p class="note"><strong>What differs from the screen:</strong> After a local <code>npm i @metaobjectsdev/cli@1.4.0</code>, run commands with <code>npx meta</code> rather than bare <code>meta</code>. Manual runs also need <code>metaobjects.config.ts</code>, <code>src/db.ts</code>, <code>src/server.ts</code>, and explicit <code>npx meta migrate</code> flags.</p>
+
+        <h3>Folder layout</h3>
+        <figure class="code" data-kind="tree">
+          <figcaption><span class="lang">Project tree</span> <span class="what">Files for Video 03</span></figcaption>
+          <pre class="gs-code">tasks-demo/
+├── metaobjects/
+│   └── meta.tasks.yaml
+├── codegen/                   # populated by npx meta eject
+├── metaobjects.config.ts
+└── src/
+    ├── db.ts
+    ├── server.ts
+    └── generated/tasks/       # written by npx meta gen</pre>
+        </figure>
+
+        <h3>1. Initialize the workspace</h3>
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Install the CLI and scaffold</span></figcaption>
+          <pre class="gs-code">npm init -y
+npm i @metaobjectsdev/cli@1.4.0
+npx meta init</pre>
+        </figure>
+
+        <h3>2. Write the model</h3>
+        <figure class="code" data-file="metaobjects/meta.tasks.yaml">
+          <figcaption><span class="lang">YAML</span> <span class="what"><code>metaobjects/meta.tasks.yaml</code></span></figcaption>
+          <pre class="gs-code">metadata:
+  package: tasks
+  children:
+    - object.entity:
+        name: Project
+        children:
+          - source.rdb: { table: projects }
+          - field.long: { name: id }
+          - field.string:
+              name: name
+              required: true
+              maxLength: 120
+          - relationship.composition:
+              name: tasks
+              objectRef: Task
+              cardinality: many
+          - identity.primary:
+              fields: [id]
+              generation: increment
+    - object.entity:
+        name: Task
+        children:
+          - source.rdb: { table: tasks }
+          - field.long: { name: id }
+          - field.string:
+              name: title
+              required: true
+              filterable: true
+              children:
+                - validator.length: { name: titleLen, min: 1, max: 200 }
+          - field.enum: { name: status, values: [TODO, DOING, DONE], required: true, filterable: true }
+          - field.timestamp: { name: dueDate, filterable: true }
+          - field.boolean: { name: done, required: true, filterable: true }
+          - field.long: { name: projectId, required: true }
+          - identity.primary: { fields: [id], generation: increment }
+          - identity.reference: { name: project, fields: [projectId], references: Project }
+          - layout.dataGrid: { name: default, columns: [title, status, dueDate, done] }</pre>
+        </figure>
+
+        <h3>3. Probe, eject, and install generator dependencies</h3>
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Probe the catalog, eject five generators, and install their dependencies</span></figcaption>
+          <pre class="gs-code">npx meta gen --list --probe --format text
+npx meta eject entity queries routes names barrel --format text
+npm i -D @metaobjectsdev/codegen-ts@1.4.0 @types/qs@^6.9.0 tsx
+npm i @metaobjectsdev/metadata@1.4.0 "drizzle-orm@&gt;=0.36.0 &lt;1.0.0" "fastify@&gt;=5.0.0 &lt;6.0.0" qs@^6.13.0 "zod@&gt;=3.23.0 &lt;5.0.0" @libsql/client</pre>
+        </figure>
+
+        <h3>4. Complete wiring files</h3>
+        <figure class="code" data-file="metaobjects.config.ts">
+          <figcaption><span class="lang">TypeScript</span> <span class="what"><code>metaobjects.config.ts</code></span></figcaption>
+          <pre class="gs-code">import { defineConfig } from "@metaobjectsdev/cli";
+import { entityFile } from "./codegen/generators/entity.js";
+import { queriesFile } from "./codegen/generators/queries.js";
+import { routesFile } from "./codegen/generators/routes.js";
+import { namesFile } from "./codegen/generators/names.js";
+import { barrel } from "./codegen/generators/barrel.js";
+
+export default defineConfig({
+  outDir: "src/generated",
+  dialect: "sqlite",
+  outputLayout: "package",
+  apiPrefix: "/api",
+  dbImport: "../db",
+  generators: [entityFile(), queriesFile(), routesFile(), namesFile(), barrel()],
+});</pre>
+        </figure>
+
+        <figure class="code" data-file="src/db.ts">
+          <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/db.ts</code></span></figcaption>
+          <pre class="gs-code">import { createClient } from "@libsql/client";
+import { drizzle } from "drizzle-orm/libsql";
+
+export const db = drizzle(createClient({ url: "file:dev.sqlite" }));</pre>
+        </figure>
+
+        <figure class="code" data-file="src/server.ts">
+          <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/server.ts</code></span></figcaption>
+          <pre class="gs-code">import Fastify from "fastify";
+import { projectRoutes } from "./generated/tasks/Project.routes.js";
+import { taskRoutes } from "./generated/tasks/Task.routes.js";
+
+const app = Fastify();
+const guard = {
+  getActor: (req: { headers: Record&lt;string, unknown&gt; }) =&gt;
+    typeof req.headers["x-user"] === "string" ? { id: req.headers["x-user"] } : undefined,
+  policy: {
+    allows: (_perm: string, actor: { id: string } | undefined) =&gt; actor !== undefined,
+  },
+};
+
+await app.register(projectRoutes, guard);
+await app.register(taskRoutes, guard);
+await app.listen({ port: 3917, host: "127.0.0.1" });
+console.log("Task API listening on http://127.0.0.1:3917");</pre>
+        </figure>
+
+        <h3>5. Generate, migrate, and call the guarded API</h3>
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Generate code and create the SQLite tables</span></figcaption>
+          <pre class="gs-code">npx meta gen
+npx meta migrate --from-db --db file:dev.sqlite --dialect sqlite --slug init --apply</pre>
+        </figure>
+
+        <figure class="code" data-run="server" data-ready-url="http://127.0.0.1:3917/api/tasks">
+          <figcaption><span class="lang">Shell</span> <span class="what">Start the server (keep running in one terminal)</span></figcaption>
+          <pre class="gs-code">npx tsx src/server.ts</pre>
+        </figure>
+
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Seed sample rows and run the four curl checks in a second terminal</span></figcaption>
+          <pre class="gs-code">curl -s -X POST -H "x-user: demo" -H "content-type: application/json" -d '{"name":"Launch"}' http://127.0.0.1:3917/api/projects
+curl -s -X POST -H "x-user: demo" -H "content-type: application/json" -d '{"title":"Model entities","status":"DONE","done":true,"projectId":1}' http://127.0.0.1:3917/api/tasks
+curl -s -X POST -H "x-user: demo" -H "content-type: application/json" -d '{"title":"Wire routes","status":"DOING","done":false,"projectId":1}' http://127.0.0.1:3917/api/tasks
+curl -s -X POST -H "x-user: demo" -H "content-type: application/json" -d '{"title":"Ship to metaobjects.dev","status":"TODO","done":false,"projectId":1}' http://127.0.0.1:3917/api/tasks
+
+curl -sg -w "\nHTTP %{http_code}\n" http://127.0.0.1:3917/api/tasks
+curl -sg -w "\nHTTP %{http_code}\n" -H "x-user: demo" http://127.0.0.1:3917/api/tasks
+curl -sg -w "\nHTTP %{http_code}\n" -H "x-user: demo" "http://127.0.0.1:3917/api/tasks?filter[status]=TODO"
+curl -sg -w "\nHTTP %{http_code}\n" -H "x-user: demo" "http://127.0.0.1:3917/api/tasks?filter[ssn]=x"</pre>
+        </figure>
+
+        <h3>6. Trigger drift, regenerate, and pass again</h3>
+        <figure class="code" data-run="shell-expect-fail" data-expect-text="Task.ts">
+          <figcaption><span class="lang">Shell</span> <span class="what">Rename dueDate to deadline and watch verify fail (exit 1)</span></figcaption>
+          <pre class="gs-code">node -e 'const fs=require("fs"); fs.writeFileSync("metaobjects/meta.tasks.yaml", fs.readFileSync("metaobjects/meta.tasks.yaml","utf8").replaceAll("dueDate","deadline"));'
+npx meta verify --codegen</pre>
+        </figure>
+
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Regenerate and verify clean (exit 0)</span></figcaption>
+          <pre class="gs-code">npx meta gen
+npx meta verify --codegen</pre>
+        </figure>
+
+        <h3>What you should see</h3>
+        <figure class="code" data-kind="output">
+          <figcaption><span class="lang">Output</span> <span class="what">Expected results</span></figcaption>
+          <pre class="gs-code">GET /api/tasks (no header)       -&gt; HTTP 401 {"error":"unauthenticated"}
+GET /api/tasks (x-user: demo)    -&gt; HTTP 200 with 3 tasks
+GET /api/tasks?filter[status]=TODO -&gt; HTTP 200 with 1 task
+GET /api/tasks?filter[ssn]=x     -&gt; HTTP 400 {"error":"invalid_filter_field","field":"ssn","allowed":["id","title","status","dueDate","done","projectId"]}
+npx meta verify --codegen        -&gt; exit 1 naming 3 Task files, then exit 0 after npx meta gen</pre>
+        </figure>
+      </section>
+
+      <!-- ================================================================ Video 06 -->
+      <section class="doc-sec" id="video-06">
+        <h2>Video 06: Drift detection with <code>meta verify</code></h2>
+        <p>Check four surfaces against one model: generated code, prompt templates (plus <code>@secret</code> guards), the live SQLite database schema, and declared capability requirements with JUnit XML test proof. The video screen shows part of <code>meta.app.yaml</code>; copy the complete files below. Pinned to <code>@metaobjectsdev/*@1.4.0</code>.</p>
+        <p class="note"><strong>What differs from the screen:</strong> <code>meta.app.yaml</code> needs the top-level <code>metadata:</code> wrapper and real <code>level</code>, <code>status</code>, <code>statement</code>, and <code>counterexample</code> attributes on each <code>requirement.functional</code>. To fail a CI build when a live requirement is not proven in JUnit XML, pass <code>--require-verified</code> alongside <code>--requirement-results junit.xml</code>.</p>
+
+        <h3>Folder layout</h3>
+        <figure class="code" data-kind="tree">
+          <figcaption><span class="lang">Project tree</span> <span class="what">Files for Video 06</span></figcaption>
+          <pre class="gs-code">verify-demo/
+├── metaobjects/
+│   └── meta.app.yaml
+├── prompts/
+│   └── welcome/
+│       └── note.mustache
+├── metaobjects.config.ts
+└── junit.xml</pre>
+        </figure>
+
+        <h3>1. Initialize the workspace</h3>
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Install MetaObjects 1.4.0 and scaffold</span></figcaption>
+          <pre class="gs-code">npm init -y
+npm i @metaobjectsdev/cli@1.4.0 @metaobjectsdev/codegen-ts@1.4.0 "drizzle-orm@&gt;=0.36.0 &lt;1.0.0" "zod@&gt;=3.23.0 &lt;5.0.0" @libsql/client
+npx meta init
+rm -f metaobjects/meta.requirements.json</pre>
+        </figure>
+
+        <h3>2. Complete files</h3>
+        <figure class="code" data-file="metaobjects/meta.app.yaml">
+          <figcaption><span class="lang">YAML</span> <span class="what"><code>metaobjects/meta.app.yaml</code></span></figcaption>
+          <pre class="gs-code">metadata:
+  package: app
+  children:
+    - object.entity:
+        name: Task
+        children:
+          - source.rdb: { table: tasks }
+          - field.long: { name: id }
+          - field.string:
+              name: title
+              required: true
+              children:
+                - validator.length: { name: titleLen, min: 1, max: 120 }
+          - field.timestamp: { name: dueDate }
+          - identity.primary: { fields: [id], generation: increment }
+    - object.value:
+        name: WelcomePayload
+        children:
+          - field.string: { name: title, extends: app::Task.title }
+          - field.string: { name: firstName }
+    - template.prompt:
+        name: welcomeNote
+        payloadRef: app::WelcomePayload
+        textRef: welcome/note
+    - requirement.functional:
+        name: tasks
+        level: 4
+        status: live
+        statement: Tasks store title and due date.
+        counterexample: A task saved without a title is accepted.
+        implementedBy: [app::Task]
+    - requirement.functional:
+        name: welcome
+        level: 4
+        status: live
+        statement: Welcome prompt greets user with task title.
+        counterexample: Welcome prompt renders without a task title.
+        implementedBy: [app::welcomeNote]</pre>
+        </figure>
+
+        <figure class="code" data-file="prompts/welcome/note.mustache">
+          <figcaption><span class="lang">Mustache</span> <span class="what"><code>prompts/welcome/note.mustache</code></span></figcaption>
+          <pre class="gs-code">Hello {{firstName}}, your task is {{title}}.</pre>
+        </figure>
+
+        <figure class="code" data-file="metaobjects.config.ts">
+          <figcaption><span class="lang">TypeScript</span> <span class="what"><code>metaobjects.config.ts</code></span></figcaption>
+          <pre class="gs-code">import { defineConfig } from "@metaobjectsdev/cli";
+import { entityFile, namesFile } from "@metaobjectsdev/codegen-ts/generators";
+
+export default defineConfig({
+  outDir: "src/generated",
+  dialect: "sqlite",
+  outputLayout: "package",
+  generators: [entityFile(), namesFile()],
+});</pre>
+        </figure>
+
+        <figure class="code" data-file="junit.xml">
+          <figcaption><span class="lang">XML</span> <span class="what"><code>junit.xml</code> (proves <code>app::tasks</code>, leaves <code>app::welcome</code> unproven)</span></figcaption>
+          <pre class="gs-code">&lt;testsuites&gt;
+  &lt;testsuite name="reqs" tests="1" failures="0"&gt;
+    &lt;testcase classname="app" name="app::tasks [object.entity]"/&gt;
+  &lt;/testsuite&gt;
+&lt;/testsuites&gt;</pre>
+        </figure>
+
+        <h3>3. Generate, migrate, and check all green</h3>
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Generate, create app.db, and verify everything passes</span></figcaption>
+          <pre class="gs-code">npx meta gen
+npx meta migrate --from-db --db file:app.db --dialect sqlite --slug init --apply
+npx meta verify --codegen --templates --db file:app.db</pre>
+        </figure>
+
+        <h3>4. Trigger each drift surface</h3>
+        <p>Each block below introduces one fault, runs <code>npx meta verify</code>, and restores the clean state afterward so you can run them in order.</p>
+
+        <figure class="code" data-run="shell-expect-fail" data-expect-text="Task.ts">
+          <figcaption><span class="lang">Shell</span> <span class="what">Surface 1: add priority without regenerating (exit 1)</span></figcaption>
+          <pre class="gs-code">cp metaobjects/meta.app.yaml metaobjects/meta.app.yaml.bak
+node -e 'const fs=require("fs"); fs.writeFileSync("metaobjects/meta.app.yaml", fs.readFileSync("metaobjects/meta.app.yaml","utf8").replace("dueDate }", "dueDate }\n          - field.int: { name: priority }"));'
+npx meta verify --codegen; rc=$?
+mv metaobjects/meta.app.yaml.bak metaobjects/meta.app.yaml
+exit $rc</pre>
+        </figure>
+
+        <figure class="code" data-run="shell-expect-fail" data-expect-text="ERR_VAR_NOT_ON_PAYLOAD">
+          <figcaption><span class="lang">Shell</span> <span class="what">Surface 2a: rename firstName so the prompt drifts (exit 1)</span></figcaption>
+          <pre class="gs-code">cp metaobjects/meta.app.yaml metaobjects/meta.app.yaml.bak
+node -e 'const fs=require("fs"); fs.writeFileSync("metaobjects/meta.app.yaml", fs.readFileSync("metaobjects/meta.app.yaml","utf8").replace("name: firstName", "name: givenName"));'
+npx meta verify --templates; rc=$?
+mv metaobjects/meta.app.yaml.bak metaobjects/meta.app.yaml
+exit $rc</pre>
+        </figure>
+
+        <figure class="code" data-run="shell-expect-fail" data-expect-text="ERR_PROMPT_PAYLOAD_CREDENTIAL">
+          <figcaption><span class="lang">Shell</span> <span class="what">Surface 2b: block @secret fields in prompt payloads (exit 1)</span></figcaption>
+          <pre class="gs-code">cp metaobjects/meta.app.yaml metaobjects/meta.app.yaml.bak
+node -e 'const fs=require("fs"); fs.writeFileSync("metaobjects/meta.app.yaml", fs.readFileSync("metaobjects/meta.app.yaml","utf8").replace("name: firstName }", "name: firstName }\n          - field.string: { name: apiToken, \"@secret\": true }"));'
+npx meta verify; rc=$?
+mv metaobjects/meta.app.yaml.bak metaobjects/meta.app.yaml
+exit $rc</pre>
+        </figure>
+
+        <figure class="code" data-run="shell-expect-fail" data-expect-text="due_date">
+          <figcaption><span class="lang">Shell</span> <span class="what">Surface 3: live database column drift (exit 1)</span></figcaption>
+          <pre class="gs-code">node -e 'import("@libsql/client").then(async ({createClient})=&gt;{const c=createClient({url:"file:app.db"}); await c.execute("ALTER TABLE tasks DROP COLUMN due_date"); c.close();});'
+npx meta verify --db file:app.db; rc=$?
+node -e 'import("@libsql/client").then(async ({createClient})=&gt;{const c=createClient({url:"file:app.db"}); await c.execute("ALTER TABLE tasks ADD COLUMN due_date TEXT"); c.close();});'
+exit $rc</pre>
+        </figure>
+
+        <figure class="code" data-run="shell" data-expect-text="WARN_REQUIREMENT_NOTHING_IMPLEMENTS">
+          <figcaption><span class="lang">Shell</span> <span class="what">Surface 4a: live requirement naming no implementation (warns, exit 0)</span></figcaption>
+          <pre class="gs-code">cp metaobjects/meta.app.yaml metaobjects/meta.app.yaml.bak
+node -e 'const fs=require("fs"); fs.appendFileSync("metaobjects/meta.app.yaml", "\n    - requirement.functional:\n        name: reminders\n        level: 4\n        status: live\n        statement: Send task reminders.\n        counterexample: Due tasks never trigger a reminder.\n");'
+npx meta verify; rc=$?
+mv metaobjects/meta.app.yaml.bak metaobjects/meta.app.yaml
+exit $rc</pre>
+        </figure>
+
+        <figure class="code" data-run="shell-expect-fail" data-expect-text="ERR_REQUIREMENT_DANGLING_REF">
+          <figcaption><span class="lang">Shell</span> <span class="what">Surface 4b: renamed implementation breaks implementedBy (exit 1)</span></figcaption>
+          <pre class="gs-code">cp metaobjects/meta.app.yaml metaobjects/meta.app.yaml.bak
+node -e 'const fs=require("fs"); fs.writeFileSync("metaobjects/meta.app.yaml", fs.readFileSync("metaobjects/meta.app.yaml","utf8").replace("name: welcomeNote", "name: welcomeEmail"));'
+npx meta verify; rc=$?
+mv metaobjects/meta.app.yaml.bak metaobjects/meta.app.yaml
+exit $rc</pre>
+        </figure>
+
+        <figure class="code" data-run="shell" data-expect-text="WARN_REQUIREMENT_LIVE_NOT_VERIFIED">
+          <figcaption><span class="lang">Shell</span> <span class="what">Surface 4c (advisory): JUnit XML check warns without failing (exit 0)</span></figcaption>
+          <pre class="gs-code">npx meta verify --requirement-results junit.xml</pre>
+        </figure>
+
+        <figure class="code" data-run="shell-expect-fail" data-expect-text="WARN_REQUIREMENT_LIVE_NOT_VERIFIED">
+          <figcaption><span class="lang">Shell</span> <span class="what">Surface 4c (CI build gate): add --require-verified so an unproven claim fails the build (exit 1)</span></figcaption>
+          <pre class="gs-code">npx meta verify --requirement-results junit.xml --require-verified</pre>
+        </figure>
+
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Confirm all four surfaces pass together (exit 0)</span></figcaption>
+          <pre class="gs-code">npx meta verify --codegen --templates --db file:app.db</pre>
+        </figure>
+
+        <h3>What you should see</h3>
+        <figure class="code" data-kind="output">
+          <figcaption><span class="lang">Output</span> <span class="what">Expected results</span></figcaption>
+          <pre class="gs-code">Surface 1 (--codegen)                    -&gt; exit 1 naming Task.names.ts and Task.ts
+Surface 2a (--templates)                 -&gt; exit 1 ERR_VAR_NOT_ON_PAYLOAD: firstName
+Surface 2b (@secret)                     -&gt; exit 1 ERR_PROMPT_PAYLOAD_CREDENTIAL
+Surface 3 (--db file:app.db)             -&gt; exit 1 schema drift: + column tasks.due_date
+Surface 4a (unimplemented live claim)    -&gt; exit 0 WARN_REQUIREMENT_NOTHING_IMPLEMENTS [reminders]
+Surface 4b (dangling implementedBy)      -&gt; exit 1 ERR_REQUIREMENT_DANGLING_REF [welcome]
+Surface 4c (--requirement-results)       -&gt; exit 0 warning; add --require-verified for exit 1
+All four together                        -&gt; exit 0</pre>
+        </figure>
+      </section>
+
+      <!-- ================================================================ Video 07 -->
+      <section class="doc-sec" id="video-07">
+        <h2>Video 07: Full browser screens — the workshop example</h2>
+        <p>One <code>meta.screens.yaml</code> model drives a list, record page, edit form, and state transition in the browser — using both paths shown in the video: generated React and TanStack screens (Path 1) and the live browser runtime over <code>GET /api/_meta</code> (Path 2). The video screen shows parts of the model and config; copy the complete small workshop app below. Pinned to <code>@metaobjectsdev/*@1.4.0</code>.</p>
+        <p class="note"><strong>What differs from the screen:</strong> <code>metaobjects/meta.screens.yaml</code> needs the top-level <code>metadata:</code> wrapper, database fields, and <code>default: pending</code> on <code>Purchase.status</code> (required when a field declares transitions). <code>metaobjects.config.ts</code> needs <code>dialect: "sqlite"</code>. The complete runnable workshop app promised in the video is right here.</p>
+
+        <h3>Folder layout</h3>
+        <figure class="code" data-kind="tree">
+          <figcaption><span class="lang">Project tree</span> <span class="what">Complete workshop app for Video 07</span></figcaption>
+          <pre class="gs-code">workshop-demo/
+├── index.html
+├── metaobjects/
+│   └── meta.screens.yaml
+├── metaobjects.config.ts
+├── tsconfig.json
+├── vite.config.ts
+└── src/
+    ├── db.ts
+    ├── screens.tsx
+    ├── server.ts
+    ├── client/
+    │   ├── app.tsx
+    │   └── main.tsx
+    └── generated/             # written by npx meta gen</pre>
+        </figure>
+
+        <h3>1. Initialize and install packages</h3>
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Install MetaObjects 1.4.0, React, TanStack, Fastify, Drizzle, and Vite</span></figcaption>
+          <pre class="gs-code">npm init -y
+npm i @metaobjectsdev/cli@1.4.0 @metaobjectsdev/codegen-ts@1.4.0 @metaobjectsdev/codegen-ts-react@1.4.0 @metaobjectsdev/codegen-ts-tanstack@1.4.0 @metaobjectsdev/metadata@1.4.0 @metaobjectsdev/runtime-ts@1.4.0 @metaobjectsdev/runtime-web@1.4.0 @metaobjectsdev/react@1.4.0 @metaobjectsdev/tanstack@1.4.0 @metaobjectsdev/sdk@1.4.0 "drizzle-orm@&gt;=0.36.0 &lt;1.0.0" "fastify@&gt;=5.0.0 &lt;6.0.0" qs@^6.13.0 "zod@&gt;=3.23.0 &lt;5.0.0" @libsql/client react@^19.0.0 react-dom@^19.0.0 @tanstack/react-table@^8.20.0 @tanstack/react-query@^5.60.0 react-hook-form@^7.54.0 @hookform/resolvers@^3.10.0
+npm i -D typescript @types/react @types/react-dom @types/node @types/qs tsx vite @vitejs/plugin-react
+npx meta init</pre>
+        </figure>
+
+        <h3>2. Complete files</h3>
+        <figure class="code" data-file="metaobjects/meta.screens.yaml">
+          <figcaption><span class="lang">YAML</span> <span class="what"><code>metaobjects/meta.screens.yaml</code></span></figcaption>
+          <pre class="gs-code">metadata:
+  package: app
+  children:
+    - object.entity:
+        name: Purchase
+        children:
+          - source.rdb: { table: purchases }
+          - field.long: { name: id }
+          - field.long: { name: programId, required: true, filterable: true }
+          - field.int: { name: amountCents, required: true, filterable: true }
+          - field.string: { name: promoNote }
+          - field.enum:
+              name: status
+              values: [pending, completed, refunded]
+              default: pending
+              required: true
+              filterable: true
+              children:
+                - transition.action: { name: complete, from: [pending], to: completed }
+          - identity.primary: { fields: [id], generation: increment }
+          - validator.requiredWhen: { name: promoReq, field: promoNote, when: status, equals: pending }
+          - group.views: { name: list, views: [id, programId, amountCents, status] }
+    - system.software:
+        name: Workshop
+        children:
+          - app.client: { name: web, shell: workshop }
+    - place: { name: workshop, title: Workshop, opens: [today, Purchase.list, importPurchases] }
+    - place.page: { name: today, title: Today, opens: [Purchase.list] }
+    - place.page: { name: importPurchases, title: Import purchases }</pre>
+        </figure>
+
+        <figure class="code" data-file="metaobjects.config.ts">
+          <figcaption><span class="lang">TypeScript</span> <span class="what"><code>metaobjects.config.ts</code></span></figcaption>
+          <pre class="gs-code">import { defineConfig } from "@metaobjectsdev/cli";
+import { entityFile, queriesFile, routesFile, namesFile } from "@metaobjectsdev/codegen-ts/generators";
+import { formFile, recordFile } from "@metaobjectsdev/codegen-ts-react";
+import { tanstackGrid, screensRoutes } from "@metaobjectsdev/codegen-ts-tanstack";
+
+export default defineConfig({
+  outDir: "src/generated",
+  dialect: "sqlite",
+  outputLayout: "flat",
+  dbImport: "../db",
+  apiPrefix: "/api",
+  generators: [
+    entityFile(),
+    queriesFile(),
+    routesFile({ runtimeImport: "@metaobjectsdev/runtime-ts" }),
+    namesFile(),
+    tanstackGrid({ screens: "../screens" }),
+    formFile({ screens: "../screens" }),
+    recordFile({ screens: "../screens" }),
+    screensRoutes(),
+  ],
+});</pre>
+        </figure>
+
+        <figure class="code" data-file="src/db.ts">
+          <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/db.ts</code></span></figcaption>
+          <pre class="gs-code">import { createClient } from "@libsql/client";
+import { drizzle } from "drizzle-orm/libsql";
+
+export const db = drizzle(createClient({ url: "file:workshop.sqlite" }));</pre>
+        </figure>
+
+        <figure class="code" data-file="src/screens.tsx">
+          <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/screens.tsx</code> (shared screens config for Path 1)</span></figcaption>
+          <pre class="gs-code">import { browserAddress, defineScreens, webOpen, type EntityFetcher } from "@metaobjectsdev/runtime-web";
+import { useOpen, type RoutePlace, type ScreensModel } from "./generated/screens.routes.js";
+
+export const apiFetcher: EntityFetcher = async &lt;T,&gt;(path: string, init?: RequestInit): Promise&lt;T&gt; =&gt; {
+  const res = await fetch(path.startsWith("/api") ? path : `/api${path}`, {
+    ...init,
+    headers: {
+      "x-user": "demo",
+      ...(init?.body !== undefined ? { "content-type": "application/json" } : {}),
+      ...init?.headers,
+    },
+  });
+  const text = await res.text();
+  if (!res.ok) throw Object.assign(new Error(text || res.statusText), { status: res.status });
+  return (text === "" ? undefined : JSON.parse(text)) as T;
+};
+
+function TodayPage() {
+  const open = useOpen("today");
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;Today&lt;/h2&gt;
+      &lt;p&gt;Generated pages and menus come from &lt;code&gt;metaobjects/meta.screens.yaml&lt;/code&gt;.&lt;/p&gt;
+      &lt;button type="button" onClick={() =&gt; open("Purchase.list")}&gt;Open purchases&lt;/button&gt;
+    &lt;/section&gt;
+  );
+}
+
+function ImportPurchasesPage() {
+  return (
+    &lt;section&gt;
+      &lt;h2&gt;Import purchases&lt;/h2&gt;
+      &lt;p&gt;Hand-written place declared in &lt;code&gt;metaobjects/meta.screens.yaml&lt;/code&gt;.&lt;/p&gt;
+    &lt;/section&gt;
+  );
+}
+
+export const screens = defineScreens&lt;ScreensModel&gt;({
+  fetcher: apiFetcher,
+  baseUrl: "/api",
+  can: () =&gt; true,
+  open: webOpen&lt;RoutePlace&gt;({
+    address: browserAddress(),
+    record: "page",
+    create: "page",
+    update: "page",
+  }),
+  pages: {
+    today: { path: "/today", component: TodayPage },
+    importPurchases: { path: "/import-purchases", component: ImportPurchasesPage },
+  },
+});</pre>
+        </figure>
+
+        <figure class="code" data-file="src/client/app.tsx">
+          <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/client/app.tsx</code> (switches between Path 1 generated and Path 2 live runtime)</span></figcaption>
+          <pre class="gs-code">import { useEffect, useState } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { loadMetaModel, type MetaModelRead } from "@metaobjectsdev/runtime-web";
+import { MetaForm, MetaModelProvider, MetaRecord } from "@metaobjectsdev/react";
+import { EntityFetcherProvider, MetaList } from "@metaobjectsdev/tanstack";
+import { ScreensApp } from "../generated/screens.routes.js";
+import { apiFetcher, screens } from "../screens.js";
+
+const queryClient = new QueryClient();
+
+function LiveRuntimeView() {
+  const [model, setModel] = useState&lt;MetaModelRead | null&gt;(null);
+  const [selectedId, setSelectedId] = useState&lt;number&gt;(1);
+  const [mode, setMode] = useState&lt;"create" | "update"&gt;("update");
+  const [rev, setRev] = useState(0);
+
+  useEffect(() =&gt; {
+    fetch("/api/_meta")
+      .then((r) =&gt; r.json())
+      .then((doc) =&gt; setModel(loadMetaModel(doc)));
+  }, []);
+
+  if (!model) return &lt;p&gt;Loading model from /api/_meta…&lt;/p&gt;;
+
+  return (
+    &lt;EntityFetcherProvider fetcher={apiFetcher} baseUrl="/api"&gt;
+      &lt;MetaModelProvider model={model}&gt;
+        &lt;section&gt;
+          &lt;h2&gt;Live runtime (GET /api/_meta)&lt;/h2&gt;
+          &lt;p&gt;
+            &lt;button type="button" onClick={() =&gt; setMode("create")}&gt;New purchase&lt;/button&gt;{" "}
+            &lt;button type="button" onClick={() =&gt; setMode("update")}&gt;Edit #{selectedId}&lt;/button&gt;
+          &lt;/p&gt;
+          &lt;MetaList
+            key={`list-${rev}`}
+            entity="Purchase"
+            onRowClick={(row) =&gt; {
+              const id = Number((row as { id?: unknown }).id);
+              if (!Number.isNaN(id)) {
+                setSelectedId(id);
+                setMode("update");
+              }
+            }}
+          /&gt;
+          &lt;MetaRecord key={`rec-${selectedId}-${rev}`} entity="Purchase" id={selectedId} /&gt;
+          &lt;MetaForm
+            key={`form-${mode}-${selectedId}-${rev}`}
+            entity="Purchase"
+            mode={mode}
+            {...(mode === "update" ? { id: selectedId } : {})}
+            onDone={() =&gt; setRev((n) =&gt; n + 1)}
+          /&gt;
+        &lt;/section&gt;
+      &lt;/MetaModelProvider&gt;
+    &lt;/EntityFetcherProvider&gt;
+  );
+}
+
+export function App() {
+  const [path, setPath] = useState&lt;"generated" | "live"&gt;("generated");
+  return (
+    &lt;QueryClientProvider client={queryClient}&gt;
+      &lt;div style={{ fontFamily: "system-ui, sans-serif", maxWidth: 960, margin: "0 auto", padding: 16 }}&gt;
+        &lt;nav style={{ display: "flex", gap: 8, marginBottom: 16, borderBottom: "1px solid #ccc", paddingBottom: 12 }}&gt;
+          &lt;button type="button" onClick={() =&gt; setPath("generated")} aria-pressed={path === "generated"}&gt;
+            Path 1: Generated React + TanStack
+          &lt;/button&gt;
+          &lt;button type="button" onClick={() =&gt; setPath("live")} aria-pressed={path === "live"}&gt;
+            Path 2: Live runtime (GET /api/_meta)
+          &lt;/button&gt;
+        &lt;/nav&gt;
+        {path === "generated" ? &lt;ScreensApp screens={screens} frame="workshop" title="Workshop" /&gt; : &lt;LiveRuntimeView /&gt;}
+      &lt;/div&gt;
+    &lt;/QueryClientProvider&gt;
+  );
+}</pre>
+        </figure>
+
+        <figure class="code" data-file="src/client/main.tsx">
+          <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/client/main.tsx</code></span></figcaption>
+          <pre class="gs-code">import { createRoot } from "react-dom/client";
+import { App } from "./app.js";
+
+createRoot(document.getElementById("root")!).render(&lt;App /&gt;);</pre>
+        </figure>
+
+        <figure class="code" data-file="src/server.ts">
+          <figcaption><span class="lang">TypeScript</span> <span class="what"><code>src/server.ts</code> (serves CRUD API, <code>GET /api/_meta</code>, and built browser app)</span></figcaption>
+          <pre class="gs-code">import { existsSync, readFileSync } from "node:fs";
+import { extname, join, resolve } from "node:path";
+import Fastify from "fastify";
+import { eq } from "drizzle-orm";
+import { META_CONTENT_TYPE, metaJson } from "@metaobjectsdev/runtime-ts";
+import { loadMemory } from "@metaobjectsdev/sdk";
+import { db } from "./db.js";
+import { purchases } from "./generated/Purchase.js";
+import { purchaseRoutes } from "./generated/Purchase.routes.js";
+
+const app = Fastify();
+const guard = {
+  getActor: (req: { headers: Record&lt;string, unknown&gt; }) =&gt;
+    typeof req.headers["x-user"] === "string" ? { id: req.headers["x-user"] } : { id: "demo" },
+  policy: { allows: () =&gt; true },
+};
+
+await app.register(purchaseRoutes, guard);
+
+app.post&lt;{ Params: { id: string } }&gt;("/api/purchases/:id/complete", async (req, reply) =&gt; {
+  const id = Number(req.params.id);
+  const [updated] = await db.update(purchases).set({ status: "completed" }).where(eq(purchases.id, id)).returning();
+  if (!updated) return reply.code(404).send({ error: "not_found" });
+  return updated;
+});
+
+app.get("/api/_meta", async (_req, reply) =&gt; {
+  const root = await loadMemory(resolve("metaobjects"));
+  return reply.type(META_CONTENT_TYPE).send(metaJson(root));
+});
+
+const MIME: Record&lt;string, string&gt; = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+};
+const distDir = resolve("dist");
+app.get("/*", async (req, reply) =&gt; {
+  const reqPath = req.url.split("?")[0] || "/";
+  const candidate = join(distDir, reqPath === "/" ? "index.html" : reqPath);
+  const file = existsSync(candidate) &amp;&amp; !candidate.endsWith("/") ? candidate : join(distDir, "index.html");
+  return reply.type(MIME[extname(file)] ?? "application/octet-stream").send(readFileSync(file));
+});
+
+const existing = await db.select().from(purchases).limit(1);
+if (existing.length === 0) {
+  await db.insert(purchases).values([
+    { programId: 10, amountCents: 4900, promoNote: "LAUNCH", status: "pending" },
+    { programId: 12, amountCents: 9900, promoNote: null, status: "completed" },
+  ]);
+}
+
+await app.listen({ port: 3918, host: "127.0.0.1" });
+console.log("Workshop listening on http://127.0.0.1:3918");</pre>
+        </figure>
+
+        <figure class="code" data-file="index.html">
+          <figcaption><span class="lang">HTML</span> <span class="what"><code>index.html</code></span></figcaption>
+          <pre class="gs-code">&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Workshop — MetaObjects&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id="root"&gt;&lt;/div&gt;
+  &lt;script type="module" src="/src/client/main.tsx"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+        </figure>
+
+        <figure class="code" data-file="vite.config.ts">
+          <figcaption><span class="lang">TypeScript</span> <span class="what"><code>vite.config.ts</code></span></figcaption>
+          <pre class="gs-code">import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+});</pre>
+        </figure>
+
+        <figure class="code" data-file="tsconfig.json">
+          <figcaption><span class="lang">JSON</span> <span class="what"><code>tsconfig.json</code></span></figcaption>
+          <pre class="gs-code">{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["src"]
+}</pre>
+        </figure>
+
+        <h3>3. Generate, migrate, build, and run</h3>
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Generate all 9 files, create the database, typecheck, and build the browser bundle</span></figcaption>
+          <pre class="gs-code">npx meta gen
+npx meta migrate --from-db --db file:workshop.sqlite --dialect sqlite --slug init --apply
+npx tsc --noEmit
+npx vite build</pre>
+        </figure>
+
+        <figure class="code" data-run="server" data-ready-url="http://127.0.0.1:3918/api/_meta">
+          <figcaption><span class="lang">Shell</span> <span class="what">Start the workshop server and open http://127.0.0.1:3918 in a browser</span></figcaption>
+          <pre class="gs-code">npx tsx src/server.ts</pre>
+        </figure>
+
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Smoke-test the HTML shell, live metadata feed, list endpoint, and complete transition</span></figcaption>
+          <pre class="gs-code">curl -sf http://127.0.0.1:3918/ | head -n 5
+curl -sf http://127.0.0.1:3918/api/_meta | head -c 200
+echo ""
+curl -sf http://127.0.0.1:3918/api/purchases
+echo ""
+curl -sf -X POST http://127.0.0.1:3918/api/purchases/1/complete
+echo ""</pre>
+        </figure>
+
+        <h3>What you should see</h3>
+        <figure class="code" data-kind="output">
+          <figcaption><span class="lang">Output</span> <span class="what">Expected results</span></figcaption>
+          <pre class="gs-code">npx meta gen   -&gt; 9 files written under src/generated/
+npx tsc --noEmit &amp;&amp; npx vite build -&gt; exit 0, dist/ built
+http://127.0.0.1:3918 -&gt; toggle between Path 1 (Generated React + TanStack) and Path 2 (Live runtime over GET /api/_meta)
+GET /api/_meta -&gt; returns the loaded Purchase model JSON
+GET /api/purchases -&gt; returns the 2 seeded purchases; POST /api/purchases/1/complete transitions status to "completed"</pre>
+        </figure>
+      </section>
+
+      <!-- ================================================================ Video 09 -->
+      <section class="doc-sec" id="video-09">
+        <h2>Video 09: Zero-data-loss renames, seed rows, and safe migrations</h2>
+        <p>Initialize a database snapshot, watch <code>meta migrate</code> refuse a forgotten rename, rename a column with <code>@renamedFrom</code> while keeping live rows, manage fixed and load-once seed rows in <code>rows/</code>, and run a safe deploy sequence. The video screen shows parts of the model and shortens the setup; copy the complete files below. Pinned to <code>@metaobjectsdev/cli@1.4.0</code>.</p>
+        <p class="note"><strong>What differs from the screen:</strong> Seed-row files go in <code>rows/</code> at the project root beside <code>metaobjects/</code>, not inside <code>metaobjects/rows/</code>. A fresh project needs an initial <code>--from-db</code> baseline migration before any rename. The closing deploy line needs <code>--db "$DATABASE_URL"</code> and <code>||</code> instead of <code>&amp;&amp;</code> because <code>meta migrate status</code> exits <code>1</code> when migrations are pending.</p>
+
+        <h3>Folder layout</h3>
+        <figure class="code" data-kind="tree">
+          <figcaption><span class="lang">Project tree</span> <span class="what">Files for Video 09 (note <code>rows/</code> sits beside <code>metaobjects/</code>)</span></figcaption>
+          <pre class="gs-code">shop-demo/
+├── metaobjects/
+│   └── meta.shop.yaml
+└── rows/
+    ├── OrderStatus.yaml
+    └── MessageTemplate.yaml</pre>
+        </figure>
+
+        <h3>1. Initialize and create the baseline snapshot</h3>
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Install MetaObjects 1.4.0 and scaffold</span></figcaption>
+          <pre class="gs-code">npm init -y
+npm i @metaobjectsdev/cli@1.4.0 @libsql/client
+npx meta init
+rm -f metaobjects/meta.requirements.json</pre>
+        </figure>
+
+        <figure class="code" data-file="metaobjects/meta.shop.yaml">
+          <figcaption><span class="lang">YAML</span> <span class="what"><code>metaobjects/meta.shop.yaml</code></span></figcaption>
+          <pre class="gs-code">metadata:
+  package: shop
+  children:
+    - object.entity:
+        name: Customer
+        children:
+          - source.rdb: { table: customers }
+          - field.long: { name: id }
+          - field.string:
+              name: email
+              required: true
+          - identity.primary: { fields: [id], generation: increment }
+    - object.entity:
+        name: OrderStatus
+        children:
+          - source.rdb: { table: order_status }
+          - field.long: { name: id }
+          - field.string: { name: code, required: true }
+          - field.string: { name: label, required: true }
+          - identity.primary: { fields: [id], generation: increment }
+          - identity.secondary: { name: orderStatusByCode, fields: [code] }
+    - object.entity:
+        name: CustomerOrder
+        children:
+          - source.rdb: { table: customer_order }
+          - field.long: { name: id }
+          - field.long: { name: statusId, required: true }
+          - identity.primary: { fields: [id], generation: increment }
+          - identity.reference: { name: status, fields: [statusId], references: OrderStatus }
+    - object.entity:
+        name: MessageTemplate
+        children:
+          - source.rdb: { table: message_template }
+          - field.long: { name: id }
+          - field.string: { name: code, required: true }
+          - field.string: { name: subject, required: true }
+          - identity.primary: { fields: [id], generation: increment }
+          - identity.secondary: { name: messageTemplateByCode, fields: [code] }</pre>
+        </figure>
+
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">First setup step before a rename: create the baseline snapshot and seed a live customer row</span></figcaption>
+          <pre class="gs-code">npx meta migrate --from-db --db file:shop.db --dialect sqlite --slug init --apply
+node -e 'import("@libsql/client").then(async ({createClient})=&gt;{const c=createClient({url:"file:shop.db"}); await c.execute("INSERT INTO customers (email) VALUES (\x27ada@example.com\x27)"); c.close();});'</pre>
+        </figure>
+
+        <h3>2. Forgotten rename refusal, then data-preserving rename</h3>
+        <figure class="code" data-run="shell-expect-fail" data-expect-text="@renamedFrom">
+          <figcaption><span class="lang">Shell</span> <span class="what">Rename email to workEmail without @renamedFrom (refused, exit 1)</span></figcaption>
+          <pre class="gs-code">node -e 'const fs=require("fs"); fs.writeFileSync("metaobjects/meta.shop.yaml", fs.readFileSync("metaobjects/meta.shop.yaml","utf8").replace("name: email", "name: workEmail"));'
+npx meta migrate --dialect sqlite --slug rename-email</pre>
+        </figure>
+
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Add @renamedFrom and generate the RENAME COLUMN migration (exit 0)</span></figcaption>
+          <pre class="gs-code">node -e 'const fs=require("fs"); fs.writeFileSync("metaobjects/meta.shop.yaml", fs.readFileSync("metaobjects/meta.shop.yaml","utf8").replace("name: workEmail\n              required: true", "name: workEmail\n              required: true\n              \"@renamedFrom\": { name: \"shop::Customer.email\" }"));'
+npx meta migrate --dialect sqlite --slug rename-email
+cat .metaobjects/migrations/*rename-email*/up.sql</pre>
+        </figure>
+
+        <h3>3. Fixed and load-once seed rows in <code>rows/</code></h3>
+        <figure class="code" data-file="rows/OrderStatus.yaml">
+          <figcaption><span class="lang">YAML</span> <span class="what"><code>rows/OrderStatus.yaml</code> (beside <code>metaobjects/</code>)</span></figcaption>
+          <pre class="gs-code">shop::OrderStatus:
+  rows:
+    - { code: new, label: New }
+    - { code: shipped, label: Shipped }
+    - { code: backordered, label: Backordered }
+  delete:
+    - { code: lost }</pre>
+        </figure>
+
+        <figure class="code" data-file="rows/MessageTemplate.yaml">
+          <figcaption><span class="lang">YAML</span> <span class="what"><code>rows/MessageTemplate.yaml</code> (beside <code>metaobjects/</code>)</span></figcaption>
+          <pre class="gs-code">shop::MessageTemplate:
+  once: true
+  rows:
+    - { code: welcome, subject: Welcome to the shop }
+    - { code: shipped, subject: Your order is on its way }</pre>
+        </figure>
+
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Generate the seed-rows migration</span></figcaption>
+          <pre class="gs-code">npx meta migrate --dialect sqlite --slug seed-rows
+cat .metaobjects/migrations/*seed-rows*/up.sql</pre>
+        </figure>
+
+        <h3>4. Working deploy sequence</h3>
+        <p>Use this sequence in place of the closing line in the video. <code>meta migrate status</code> is read-only and exits <code>1</code> when migrations are pending, so <code>||</code> runs <code>apply-pending</code> only when needed, and <code>meta verify --db</code> confirms the live tables, columns, and fixed rows.</p>
+        <figure class="code" data-run="shell">
+          <figcaption><span class="lang">Shell</span> <span class="what">Deploy sequence and verify live data survived the rename</span></figcaption>
+          <pre class="gs-code">export DATABASE_URL=file:shop.db
+npx meta migrate status --db "$DATABASE_URL" || npx meta migrate apply-pending --db "$DATABASE_URL"
+npx meta migrate status --db "$DATABASE_URL"
+npx meta verify --db "$DATABASE_URL"
+node -e 'import("@libsql/client").then(async ({createClient})=&gt;{const c=createClient({url:"file:shop.db"}); const r=await c.execute("SELECT id, work_email FROM customers"); console.log(JSON.stringify(r.rows)); c.close();});'</pre>
+        </figure>
+
+        <h3>What you should see</h3>
+        <figure class="code" data-kind="output">
+          <figcaption><span class="lang">Output</span> <span class="what">Expected results</span></figcaption>
+          <pre class="gs-code">Forgotten rename  -&gt; exit 1 without writing anything, prints "@renamedFrom": { "name": "shop::Customer.email" }
+With @renamedFrom -&gt; ALTER TABLE "customers" RENAME COLUMN "email" TO "work_email";
+rows/ migration   -&gt; ON CONFLICT DO UPDATE for OrderStatus, ON CONFLICT DO NOTHING for MessageTemplate
+Deploy sequence   -&gt; status exits 1 behind -&gt; apply-pending applies both -&gt; status exits 0 -&gt; verify --db exits 0
+Customer row      -&gt; [{"id":1,"work_email":"ada@example.com"}]</pre>
+        </figure>
+      </section>
+
+      <section class="doc-sec" aria-label="Next">
+        <div class="btn-row">
+          <a href="/videos.html" class="btn btn-secondary">Back to videos</a>
+          <a href="/getting-started.html" class="btn btn-primary">Get started</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p class="site-footer-links">
+        <strong>MetaObjects</strong>
+        <a href="https://github.com/metaobjectsdev/metaobjects">GitHub</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/LICENSE">Apache 2.0</a>
+        <a href="/roadmap.html">Roadmap</a>
+        <a href="/story.html">Story</a>
+        <a href="/story.html#help">Contribute</a>
+      </p>
+      <p class="site-footer-links">
+        <strong>For AI agents</strong>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+        <a href="https://github.com/metaobjectsdev/metaobjects/blob/main/CLAUDE.md">CLAUDE.md</a>
+      </p>
+      <p class="site-footer-meta">
+        Led and maintained by <a href="https://dougmealing.com">Doug Mealing</a>. Talk to the creator: <a href="https://metaobjects.com">metaobjects.com</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

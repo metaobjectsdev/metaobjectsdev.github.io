@@ -91,7 +91,7 @@
         <div class="video-text">
           <h2>Introduction</h2>
           <p>
-            The problem MetaObjects solves, what it actually is, and how the codegen and runtime halves work together — about six and a half minutes.
+            The problem MetaObjects solves, what it actually is, and how the codegen and runtime halves work together — about six and a half minutes. <a href="/video-files.html#video-02">Complete files and commands</a>
           </p>
         </div>
         <figure class="media">
@@ -114,7 +114,7 @@
         <div class="video-text">
           <h2>Getting started: a task tracker built with Claude Code</h2>
           <p>
-            Watch Claude Code build a working task tracker on MetaObjects: one model becomes the database, validation, and a CRUD API, and drift fails the build instead of shipping.
+            Watch Claude Code build a working task tracker on MetaObjects: one model becomes the database, validation, and a CRUD API, and drift fails the build instead of shipping. <a href="/video-files.html#video-03">Complete files and commands</a>
           </p>
         </div>
         <figure class="media">
@@ -174,7 +174,7 @@
         <div class="video-text">
           <h2>Drift detection</h2>
           <p>
-            <code>meta verify</code> checks your generated code, your prompts, and your database schema against the model, and drift in any of them fails the build. It also checks your declared requirements: a claim nothing implements warns, and one whose implementation is gone fails.
+            <code>meta verify</code> checks your generated code, your prompts, and your database schema against the model, and drift in any of them fails the build. It also checks your declared requirements: a claim nothing implements warns, and one whose implementation is gone fails. <a href="/video-files.html#video-06">Complete files and commands</a>
           </p>
         </div>
         <figure class="media">
@@ -195,7 +195,7 @@
           <span id="runtime-ui" aria-hidden="true"></span>
           <h2>Full browser screens from one model</h2>
           <p>
-            The list, the edit form, and the record page — one model (<code>group.views</code>, <code>place.page</code>, <code>@opens</code>) drives all three, either generated as React and TanStack code you own or rendered live from <code>GET /_meta</code> across all six languages with zero UI codegen.
+            The list, the edit form, and the record page — one model (<code>group.views</code>, <code>place.page</code>, <code>@opens</code>) drives all three, either generated as React and TanStack code you own or rendered live from <code>GET /_meta</code> across all six languages with zero UI codegen. <a href="/video-files.html#video-07">Complete files and commands</a>
           </p>
         </div>
         <figure class="media">
@@ -215,14 +215,14 @@
         <div class="video-text">
           <h2>One deploy model, four platforms</h2>
           <p>
-            Declare systems, resources, credentials, roles, and grants once, and generate Docker Compose, systemd, Railway, and Cloudflare configs from the same model — one byte-identical names contract on every platform, with <code>meta verify</code> refusing plaintext secrets in settings. The deploy packs are a preview: in the source repository, not on npm yet.
+            Declare systems, resources, credentials, roles, and grants once, and generate Docker Compose, systemd, Railway, and Cloudflare configs from the same model — one byte-identical names contract on every platform, with <code>meta verify</code> refusing plaintext secrets in settings. All seven <code>@metaobjectsdev/pack-*</code> deploy packs are live on npm at <code>0.1.0</code> (preview).
           </p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
                  poster="/video/deploy-model-poster.png"
                  width="1280" height="720"
-                 aria-label="One deploy model, four platforms: declare systems, resources, credentials, roles, and grants once and generate Docker Compose, systemd, Railway, and Cloudflare configs. The deploy packs are a preview, not on npm yet.">
+                 aria-label="One deploy model, four platforms: declare systems, resources, credentials, roles, and grants once and generate Docker Compose, systemd, Railway, and Cloudflare configs. All seven @metaobjectsdev/pack-* deploy packs are live on npm at 0.1.0 as a preview.">
             <source src="https://metaobjects.com/video/deploy-model.mp4" type="video/mp4">
             <track kind="captions" src="/video/deploy-model.vtt" srclang="en" label="English">
             Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/deploy-model.mp4">download the deploy-model video</a>.
@@ -255,7 +255,7 @@
         <div class="video-text">
           <h2>Zero-data-loss renames, seed rows, and safe migrations</h2>
           <p>
-            Renaming a live column never wipes data: MetaObjects refuses a forgotten rename, <code>@renamedFrom</code> carries the old name through the migration, seed rows in <code>rows/</code> ship fixed or <code>once: true</code>, <code>meta migrate status</code> is read-only, and when the model declares its database roles, <code>meta verify --db</code> checks Postgres roles and grants against the model.
+            Renaming a live column never wipes data: MetaObjects refuses a forgotten rename, <code>@renamedFrom</code> carries the old name through the migration, seed rows in <code>rows/</code> ship fixed or <code>once: true</code>, <code>meta migrate status</code> is read-only, and when the model declares its database roles, <code>meta verify --db</code> checks Postgres roles and grants against the model. <a href="/video-files.html#video-09">Complete files and commands</a>
           </p>
         </div>
         <figure class="media">
@@ -275,14 +275,14 @@
         <div class="video-text">
           <h2>Opt-in call timers across all six languages</h2>
           <p>
-            Two lines of config time routes and services in all six languages, and data access in all but C#, with fixed-memory latency and failure metrics. Mount one route and set a key in an environment variable to read them over an authenticated <code>GET /timers</code> or, in TypeScript, the <code>/timers/page</code> UI. Flip them off and everything stays byte-identical.
+            Two lines of config time generated routes and services in all six languages, generated data access in TypeScript, Java, Kotlin, and Rust (plus Python's runtime <code>ObjectManager</code>; not C#), with fixed-memory latency and failure metrics (Java and Kotlin opt into <code>timers</code> via Maven <code>&lt;loader&gt;&lt;libraries&gt;</code>). Mount one route and set a key in an environment variable to read them over an authenticated <code>GET /timers</code> or, in TypeScript, the <code>/timers/page</code> UI. Flip them off and everything stays byte-identical.
           </p>
         </div>
         <figure class="media">
           <video controls preload="metadata" playsinline
                  poster="/video/call-timers-poster.png"
                  width="1280" height="720"
-                 aria-label="Opt-in call timers across all six languages: two config lines time routes and services, and data access in all but C#, with latency and failure metrics, served over an authenticated timers endpoint and a TypeScript UI.">
+                 aria-label="Opt-in call timers across all six languages: two config lines time routes and services in all six languages, and generated data access in TypeScript, Java, Kotlin, and Rust (plus Python's runtime ObjectManager; not C#), with latency and failure metrics, served over an authenticated timers endpoint and a TypeScript UI.">
             <source src="https://metaobjects.com/video/call-timers.mp4" type="video/mp4">
             <track kind="captions" src="/video/call-timers.vtt" srclang="en" label="English">
             Your browser doesn't support embedded video. <a href="https://metaobjects.com/video/call-timers.mp4">download the call-timers video</a>.

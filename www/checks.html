@@ -124,7 +124,7 @@
             <tr>
               <td>The model lives in another repo and its publisher changed it</td>
               <td><code>meta verify --deps</code> exits 1 with <code>ERR_DEPENDENCY_UPSTREAM_DRIFT</code>.</td>
-              <td><span class="fit-ship">All six languages</span> publish a shared model, load the committed, hash-locked snapshot and refuse a stale one, from a folder path or an npm, Python, Maven or NuGet package.</td>
+              <td><span class="fit-ship">All six languages</span> publish a shared model, load the committed, hash-locked snapshot and refuse a stale one from a folder path; C# and Rust check folder paths only, while checking an npm, Python, Maven or NuGet package runs in the Node <code>meta</code> CLI (which also syncs snapshots for every port).</td>
             </tr>
             <tr>
               <td>Someone hand-edits a generated file, then the model changes</td>
