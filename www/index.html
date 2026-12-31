@@ -291,14 +291,11 @@
               <p class="linkrow"><a href="/checks.html">See what fails the build</a></p>
             </div>
             <figure class="code">
-              <figcaption><b class="lang">Shell</b><span class="what">Each app runs its own check, in its own CI</span></figcaption>
-              <pre class="example-code"><code><span class="comment"># the TypeScript API</span>
-meta verify --codegen
+              <figcaption><b class="lang">Shell</b><span class="what">Each app runs its own check, in its own CI: first the TypeScript API, then the Python worker</span></figcaption>
+              <pre class="example-code"><code>meta verify --codegen
 
-<span class="comment"># the Python worker</span>
 metaobjects verify
 
-<span class="comment"># the Spring service</span>
 mvn metaobjects:verify</code></pre>
             </figure>
           </article>
