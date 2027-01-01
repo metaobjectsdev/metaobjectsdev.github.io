@@ -648,7 +648,9 @@ blockquote { padding: 2px 0 2px 20px; border-left: 3px solid var(--accent); font
 .release-head h3 { font-size: var(--fs-h2); letter-spacing: -.028em; line-height: 1; }
 .doc-sec ul.release-meta { list-style: none; padding: 0; margin: 2px 0 0; font-size: var(--fs-xs); line-height: 1.5; color: var(--muted); }
 .release-meta li { margin: 0 !important; }
+.release-body h4 { font-family: var(--display); font-weight: 800; font-size: var(--fs-md); letter-spacing: -.01em; line-height: 1.25; margin-top: 22px; }
 .release-body > :first-child { margin-top: 0; }
+.release-body h4 + ul { margin-top: 8px; }
 .release-body ul { font-size: var(--fs-sm); line-height: 1.55; }
 .release-body .linkrow { margin-top: 18px; }
 .release--active { background: var(--surface); box-shadow: 0 0 0 1px var(--line); border: 0; border-radius: var(--r-md); padding: 26px 24px; }
