@@ -178,6 +178,11 @@ jobs:
           echo "::warning::metaobjects $TAG has no site-reference/ — /reference will show only the example."
         fi
 
+    # The pages under /reference are written by other repositories, whose templates carry the
+    # old tab icon or none. Runs last, after both of the steps that fill www/reference.
+    - name: Give the reference pages the site's tab and phone icons
+      run: node scripts/set-page-icons.mjs www/reference
+
     - name: Setup Pages
       uses: actions/configure-pages@v4
 
